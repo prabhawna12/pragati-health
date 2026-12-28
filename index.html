@@ -325,9 +325,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
 .hero-trust b{color:var(--ink)}
 .hero-art{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--primary) 13%,var(--surface)),color-mix(in srgb,#7c3aed 11%,var(--surface)));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
 .hero-art .hg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}
-.hero-chip img{width:36px;height:36px;object-fit:contain}
-.hero-chip b{display:block;font-size:8.8px;margin-top:5px;color:var(--ink);font-weight:600;line-height:1.18}
+.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 7px;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;min-height:56px}
+.hero-chip b{display:block;font-size:11.5px;color:var(--ink);font-weight:700;line-height:1.22}
 @media(max-width:900px){.hero-art .hg{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:480px){.hero-art .hg{grid-template-columns:repeat(3,1fr)}}
 .lstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px 0 10px}
@@ -664,7 +663,7 @@ function buildLanding(){
       <div class="hero-cta"><button class="btn lg go-login">${L("Register free","मोफत नोंदणी","मुफ़्त पंजीकरण")} →</button><button class="btn ghost lg go-login">${L("Explore services","सेवा पहा","सेवाएँ देखें")}</button></div>
       <div class="hero-trust"><span>🛡 <b>ABHA</b> ${L("secure ID","सुरक्षित ID","सुरक्षित ID")}</span><span>🔗 <b>ABDM</b> ${L("interoperable","परस्परसंवादी","अंतरसंचालनीय")}</span><span>🔒 <b>DPDP</b> ${L("compliant","अनुपालन","अनुपालन")}</span><span>⛓ <b>${L("Blockchain","ब्लॉकचेन","ब्लॉकचेन")}</b> ${L("secured","सुरक्षित","सुरक्षित")}</span></div>
     </div>
-    <div class="hero-art"><div class="hg">${heroRoles.map(r=>`<div class="hero-chip"><img src="icons/${r[0]}.png" alt="" loading="lazy"><b>${L(r[1],r[2],r[3])}</b></div>`).join("")}</div></div>
+    <div class="hero-art"><div class="hg">${heroRoles.map(r=>`<div class="hero-chip"><b>${L(r[1],r[2],r[3])}</b></div>`).join("")}</div></div>
   </section></div>
   <div class="lwrap"><div class="lstats">${[["36",L("districts","जिल्हे","जिले")],["3.2M","ABHA"],["24×7","SAMVAAD"],["₹4,250 Cr",L("outlay","खर्च","परिव्यय")]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="lwrap" id="lsvc"><section class="sec" style="padding-top:6px"><div class="sec-head"><span class="eyebrow2">● ${L("Connected ecosystem","जोडलेली परिसंस्था","जुड़ा हुआ परिवेश")}</span><h2>${L("One platform,","एकच मंच,","एक ही मंच,")} <span class="grad">${L("many services.","अनेक सेवा.","अनेक सेवाएँ।")}</span></h2></div>
