@@ -128,7 +128,18 @@ a{color:var(--primary)}
 .otp-steps .sep{flex:1;height:2px;background:var(--line);border-radius:2px;min-width:16px}
 .otp-foot{font-size:11.5px;color:var(--faint);margin-top:15px;display:flex;align-items:center;gap:7px;max-width:430px;line-height:1.4}
 .btn.block{width:100%;justify-content:center;padding:12px}
-@media(max-width:900px){.login-split{grid-template-columns:1fr}.login-brand{display:none}}
+.login-hero-m{display:none}
+@media(max-width:900px){.login-split{grid-template-columns:1fr}.login-brand{display:none}
+.login-hero-m{display:block;background:linear-gradient(150deg,var(--primary),var(--primary-2));color:#fff;padding:20px clamp(16px,5vw,30px) 22px;position:relative;overflow:hidden}
+.login-hero-m:after{content:"";position:absolute;inset:0;background:radial-gradient(360px 200px at 92% -10%,rgba(255,255,255,.16),transparent 60%);pointer-events:none}
+.login-hero-m>*{position:relative;z-index:1}
+.lhm-logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:12px}
+.lhm-tx b{display:block;font-size:18px;font-family:var(--disp);line-height:1.2}
+.lhm-tx span{display:block;font-size:11.5px;color:rgba(255,255,255,.88);margin-top:5px;line-height:1.4}
+.lhm-stats{display:flex;gap:18px;margin-top:15px}
+.lhm-stats>div{min-width:0}
+.lhm-stats b{display:block;font-size:17px;font-family:var(--disp);font-weight:700}
+.lhm-stats span{font-size:9.5px;color:rgba(255,255,255,.82);text-transform:uppercase;letter-spacing:.05em}}
 
 /* ---------- App shell ---------- */
 #app{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:262px 1fr;grid-template-areas:"top top" "nav main"}
@@ -452,6 +463,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
         <div class="langseg" id="langseg1"><button data-lang="mr">मराठी</button><button data-lang="hi">हिंदी</button><button data-lang="en">English</button></div>
         <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Toggle theme">◐</button>
       </div>
+      <div class="login-hero-m" id="loginHeroM"></div>
       <div class="panel-body" id="loginRight"></div>
     </section>
   </div>
@@ -778,6 +790,7 @@ function buildLogin(){
  $("#lg_vitals").innerHTML=vit.map(v=>`<div><b>${v[0]}</b><span>${v[1]}</span></div>`).join("");
  $("#lg_partners").textContent=L("Government of Maharashtra · Public Health Department · Asian Development Bank · ABDM","महाराष्ट्र शासन · सार्वजनिक आरोग्य विभाग · Asian Development Bank · ABDM","महाराष्ट्र शासन · सार्वजनिक स्वास्थ्य विभाग · Asian Development Bank · ABDM");
  document.querySelectorAll("#langseg1 button, #langseg2 button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ const lhm=$("#loginHeroM");if(lhm)lhm.innerHTML=`<div class="lhm-logo">प्र</div><div class="lhm-tx"><b>${L("PRAGATI Health Platform","PRAGATI आरोग्य मंच","PRAGATI स्वास्थ्य मंच")}</b><span>${L("ABDM-interoperable · NCD + digital health · Maharashtra","ABDM-परस्परसंवादी · NCD + डिजिटल आरोग्य · महाराष्ट्र","ABDM-अंतरसंचालनीय · NCD + डिजिटल स्वास्थ्य · महाराष्ट्र")}</span></div><div class="lhm-stats"><div><b>36</b><span>${L("districts","जिल्हे","जिले")}</span></div><div><b>24×7</b><span>SAMVAAD</span></div><div><b>₹4,250 Cr</b><span>${L("outlay","खर्च","परिव्यय")}</span></div></div>`;
  renderLoginRight();
 }
 function roleGroupsHTML(){const groups={};Object.entries(ROLES).forEach(([k,r])=>{(groups[r.g]=groups[r.g]||[]).push([k,r])});
