@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRAGATI Health Platform</title>
+<meta name="claude:search" content="PRAGATI is Maharashtra's integrated public-health platform: an ABDM-interoperable system for non-communicable disease (NCD) care and a state Health Technology Mission. It has a Marathi and English interface and role-based sign-in — citizen, ASHA/ANM/CHO, medical officer, lab, pharmacist, command-centre agent, and five admin tiers — opening role-gated dashboards, patient registry and EHR, referrals, the SAMVAAD command centre, interoperability hub, governance, infrastructure and budget views. A government healthcare operations console." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+/* PRAGATI — Maharashtra integrated public-health platform. Bilingual (मराठी/English).
+   Palette: deep clinical teal primary, warm green-biased neutrals, saffron accent used sparingly.
+   Layout: fixed top bar + role-gated left rail + scrollable work console. */
+:root{
+  --bg:#eef2f0; --surface:#ffffff; --surface-2:#f4f7f5; --surface-3:#e8efec;
+  --ink:#152420; --muted:#5a6b65; --faint:#8a9a93; --line:#d7e0dc;
+  --primary:#0b6b5e; --primary-2:#0e8375; --primary-ink:#ffffff; --primary-soft:#dcefea;
+  --accent:#d9732e; --accent-soft:#f8e6d6;
+  --good:#1f8a5b; --good-soft:#dcf1e6;
+  --warn:#b5810c; --warn-soft:#f7ecd0;
+  --crit:#c23b2b; --crit-soft:#f7dfda;
+  --info:#2b6cb0; --info-soft:#dde9f6;
+  --shadow:0 1px 2px rgba(10,40,34,.06),0 6px 18px rgba(10,40,34,.06);
+  --radius:12px; --radius-s:9px;
+  --disp:"IBM Plex Sans","IBM Plex Sans Devanagari",system-ui,sans-serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Devanagari",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1513; --surface:#132019; --surface-2:#172620; --surface-3:#1f3128;
+  --ink:#e7efea; --muted:#9db0a8; --faint:#6f847b; --line:#26382f;
+  --primary:#2bb39d; --primary-2:#35c7af; --primary-ink:#042b25; --primary-soft:#113a33;
+  --accent:#e8905a; --accent-soft:#3a2518;
+  --good:#45c288; --good-soft:#123528; --warn:#dcac4a; --warn-soft:#362c10;
+  --crit:#e8705f; --crit-soft:#3a1d18; --info:#6aa8e0; --info-soft:#13283d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.35);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1513; --surface:#132019; --surface-2:#172620; --surface-3:#1f3128;
+  --ink:#e7efea; --muted:#9db0a8; --faint:#6f847b; --line:#26382f;
+  --primary:#2bb39d; --primary-2:#35c7af; --primary-ink:#042b25; --primary-soft:#113a33;
+  --accent:#e8905a; --accent-soft:#3a2518;
+  --good:#45c288; --good-soft:#123528; --warn:#dcac4a; --warn-soft:#362c10;
+  --crit:#e8705f; --crit-soft:#3a1d18; --info:#6aa8e0; --info-soft:#13283d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-family:var(--disp);text-wrap:balance;line-height:1.2}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+a{color:var(--primary)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2.5px solid var(--primary-2);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Login ---------- */
+#login{min-height:100%;display:flex;flex-direction:column;background:
+  radial-gradient(1200px 500px at 85% -10%,var(--primary-soft),transparent 60%),var(--bg)}
+.login-top{display:flex;align-items:center;gap:12px;padding:20px clamp(16px,4vw,48px)}
+.login-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:12px clamp(16px,4vw,48px) 48px}
+.login-card{width:min(980px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.login-hero{padding:28px clamp(20px,3vw,34px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--surface-2))}
+.login-body{padding:22px clamp(20px,3vw,34px) 28px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600}
+.login-hero h1{font-size:clamp(24px,4vw,34px);margin:6px 0 4px}
+.login-hero p{margin:6px 0 0;color:var(--muted);max-width:64ch}
+.vitals{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.vitals>div{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 14px;min-width:92px;box-shadow:var(--shadow)}
+.vitals b{display:block;font-size:18px;font-family:var(--disp);font-variant-numeric:tabular-nums;color:var(--primary);letter-spacing:-.01em}
+.vitals span{font-size:10.5px;color:var(--muted)}
+.partners{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--faint);letter-spacing:.02em}
+.role-groups{display:grid;gap:18px}
+.role-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.role-btn{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 13px;display:flex;gap:11px;align-items:flex-start;transition:border-color .15s,transform .05s,background .15s}
+.role-btn:hover{border-color:var(--primary);background:var(--surface-2);transform:translateY(-1px)}
+.role-btn:active{transform:translateY(0)}
+.role-btn .ri{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:15px}
+.role-btn b{display:block;font-size:13px;font-weight:600;line-height:1.25}
+.role-btn small{color:var(--muted);font-size:11px}
+.role-btn .tier{margin-top:4px;font-size:10.5px;color:var(--faint)}
+.langseg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px}
+.langseg button{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);border:0;background:none}
+.langseg button.on{background:var(--primary);color:#fff}
+/* split login + OTP */
+.login-split{min-height:100%;display:grid;grid-template-columns:1.02fr .98fr}
+.login-brand{position:relative;background:linear-gradient(165deg,var(--primary),var(--primary-2));color:#fff;padding:34px clamp(26px,3.2vw,54px);display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
+.login-brand:after{content:"";position:absolute;inset:0;background:radial-gradient(520px 320px at 88% 8%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
+.lb-art,.lb-info{position:relative;z-index:1}
+.lb-art svg{max-width:440px;width:100%;height:auto}
+.lb-info .eyebrow{color:rgba(255,255,255,.85)}
+.lb-info h1{font-size:clamp(24px,2.8vw,34px);margin:8px 0 7px}
+.lb-info p{color:rgba(255,255,255,.9);max-width:48ch;margin:0;font-size:14px}
+.login-brand .vitals>div{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);box-shadow:none}
+.login-brand .vitals b{color:#fff}.login-brand .vitals span{color:rgba(255,255,255,.82)}
+.login-brand .partners{color:rgba(255,255,255,.72);border-top-color:rgba(255,255,255,.22)}
+.login-panel{display:flex;flex-direction:column;background:var(--bg);min-height:100%}
+.panel-head{display:flex;align-items:center;gap:11px;padding:15px clamp(16px,3vw,30px);border-bottom:1px solid var(--line)}
+.panel-body{flex:1;overflow-y:auto;padding:clamp(20px,3vw,36px)}
+.panel-title{font-size:21px;margin-bottom:4px}
+.panel-sub{color:var(--muted);font-size:13px;margin-bottom:20px;max-width:46ch}
+.otp-wrap{max-width:430px}
+.otp-role{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:20px;max-width:430px}
+.otp-role .ri{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-weight:700}
+.otp-role b{font-size:13.5px}
+.link-back{color:var(--primary);font-weight:600;font-size:13px;margin-bottom:16px;display:inline-flex;gap:6px;background:none;border:0;padding:0;cursor:pointer}
+.otp-boxes{display:flex;gap:9px;margin:4px 0 16px}
+.otp-boxes input{width:46px;height:56px;text-align:center;font-size:22px;font-weight:700;font-family:var(--disp);padding:0}
+.sent-note{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.sent-note .ic{width:24px;height:24px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-size:12px;flex:none}
+.btn.block{width:100%;justify-content:center;padding:12px}
+@media(max-width:900px){.login-split{grid-template-columns:1fr}.login-brand{display:none}}
+
+/* ---------- App shell ---------- */
+#app{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:262px 1fr;grid-template-areas:"top top" "nav main"}
+.topbar{grid-area:top;display:flex;align-items:center;gap:14px;padding:0 16px;height:60px;background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.topbar:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-2),var(--accent))}
+.topbar{position:relative}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--disp);box-shadow:var(--shadow)}
+.brand .bt{min-width:0}
+.brand .bt b{font-size:15px;display:block;letter-spacing:.01em}
+.brand .bt small{color:var(--muted);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.abdm{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);background:var(--good-soft);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.abdm .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+.who{display:flex;align-items:center;gap:9px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.who .av{width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px}
+.who .wt{line-height:1.15}
+.who .wt b{font-size:12.5px}
+.who .wt small{color:var(--muted);font-size:10.5px;display:block}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center}
+.icon-btn:hover{background:var(--surface-2)}
+.ham{display:none}
+
+.sidebar{grid-area:nav;background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;overflow-y:auto}
+.nav-sec{margin-bottom:14px}
+.nav-sec>span{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:4px 10px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:500;transition:background .12s}
+.nav-item:hover{background:var(--surface-2)}
+.nav-item.active{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.nav-item .ni{width:18px;text-align:center;opacity:.9}
+.nav-item .badge{margin-left:auto;background:var(--crit);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px;font-weight:600}
+
+main{grid-area:main;overflow-y:auto;padding:0}
+.page{padding:22px clamp(16px,3vw,30px) 40px;max-width:1240px}
+.ph{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:22px}
+.ph .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.ph .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+
+.grid{display:grid;gap:14px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols-side{display:grid;grid-template-columns:1.3fr .9fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card.pad{padding:16px}
+.card h3{font-size:14px;margin-bottom:3px}
+.card .ch{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.card .ch h3{font-size:14px}
+.card .ch .right{margin-left:auto}
+.card .cb{padding:14px 16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .1s,box-shadow .1s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(10,40,34,.1)}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:27px;font-weight:700;font-family:var(--disp);margin-top:7px;letter-spacing:-.01em}
+.tile .d{font-size:11.5px;margin-top:4px;color:var(--muted)}
+.tile .d b{color:var(--good)}
+.tile .stripe{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--primary)}
+.tile.warn .stripe{background:var(--warn)} .tile.crit .stripe{background:var(--crit)} .tile.info .stripe{background:var(--info)} .tile.good .stripe{background:var(--good)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:10px}
+.spark i{flex:1;background:var(--primary-soft);border-radius:2px 2px 0 0;min-height:3px}
+.spark i.hi{background:var(--primary)}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill .pd{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)} .pill.info{background:var(--info-soft);color:var(--info)}
+.pill.mut{background:var(--surface-3);color:var(--muted)}
+
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:600;position:sticky;top:0;background:var(--surface)}
+tbody tr:hover{background:var(--surface-2)}
+td .mono{font-family:var(--mono);font-size:12px;color:var(--muted)}
+tr.click{cursor:pointer}
+
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--ink)}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13.5px}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--primary);background:var(--primary);color:var(--primary-ink);padding:9px 15px;border-radius:9px;font-weight:600;font-size:13.5px}
+.btn:hover{background:var(--primary-2);border-color:var(--primary-2)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.chk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);font-size:13px;margin-bottom:7px}
+.chk input{width:auto}
+.hint{font-size:12px;color:var(--muted)}
+
+.result{border-radius:var(--radius);padding:14px 16px;margin-top:4px;display:none}
+.result.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.result.ok{background:var(--good-soft);border:1px solid var(--good)}
+.result.warn{background:var(--warn-soft);border:1px solid var(--warn)}
+.result.crit{background:var(--crit-soft);border:1px solid var(--crit)}
+.result h4{font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.flaglist{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+
+.list-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+.list-row .av{width:36px;height:36px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.list-row .meta{min-width:0;flex:1}
+.list-row .meta b{font-size:13.5px}
+.list-row .meta small{display:block;color:var(--muted);font-size:11.5px}
+
+.timeline{position:relative;padding-left:22px}
+.timeline:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl{position:relative;padding:0 0 16px}
+.tl:before{content:"";position:absolute;left:-19px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2.5px solid var(--primary)}
+.tl .tt{font-size:11.5px;color:var(--faint)}
+.tl b{font-size:13.5px}
+.tl p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+
+.matrix{font-size:12px}
+.matrix th,.matrix td{padding:7px 9px;text-align:center;border:1px solid var(--line);white-space:normal}
+.matrix td:first-child,.matrix th:first-child{text-align:left;position:sticky;left:0;background:var(--surface);font-weight:600;min-width:150px}
+.yes{color:var(--good);font-weight:700}.no{color:var(--faint)}.ro{color:var(--info);font-weight:700}
+
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.dcell{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
+.dcell .dn{font-size:12px;font-weight:600}
+.dcell .dp{font-size:19px;font-weight:700;font-family:var(--disp)}
+.dcell .bar{height:5px;border-radius:3px;background:var(--surface-3);margin-top:6px;overflow:hidden}
+.dcell .bar i{display:block;height:100%;background:var(--good)}
+.dcell.w .bar i{background:var(--warn)}.dcell.c .bar i{background:var(--crit)}
+
+.chatlog{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;padding:4px}
+.msg{max-width:78%;padding:9px 12px;border-radius:13px;font-size:13px}
+.msg.bot{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flow .node{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:600}
+.flow .arrow{color:var(--primary);font-weight:700}
+
+.backdrop{position:fixed;inset:0;background:rgba(10,30,26,.4);display:none;z-index:40}
+
+@media (max-width:900px){
+  #app{grid-template-columns:1fr;grid-template-areas:"top" "main"}
+  .sidebar{position:fixed;top:60px;bottom:0;left:0;width:264px;transform:translateX(-102%);transition:transform .22s;z-index:50;box-shadow:var(--shadow)}
+  .sidebar.open{transform:none}
+  .ham{display:grid}
+  .cols-side{grid-template-columns:1fr}
+  .abdm{display:none}
+}
+@media (max-width:520px){.row2,.row3{grid-template-columns:1fr}.who .wt{display:none}.ph h1{font-size:19px}}
+
+/* ---------- colorful layer (goginy-inspired vibrant UI) ---------- */
+.ph{--h:var(--primary);align-items:center}
+.ph-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 16%,transparent);color:var(--h);flex:none;box-shadow:var(--shadow)}
+.ph-ic svg{width:25px;height:25px}
+.ph-ic img.pic{width:30px;height:30px;object-fit:contain}
+.ph-ic.haspic{background:color-mix(in srgb,var(--h) 13%,transparent)}
+.ph .txt h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--h) 62%,var(--ink)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-item .ni{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--h,var(--primary)) 14%,transparent);color:var(--h,var(--primary));opacity:1}
+.nav-item .ni svg{width:17px;height:17px}
+.nav-item.active{background:color-mix(in srgb,var(--h,var(--primary)) 12%,transparent);color:var(--h,var(--primary))}
+.nav-item.active .ni{background:var(--h,var(--primary));color:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
+.svc{--h:var(--primary);text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px 12px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.svc:hover{transform:translateY(-3px);box-shadow:0 12px 26px color-mix(in srgb,var(--h) 30%,transparent);border-color:color-mix(in srgb,var(--h) 40%,var(--line))}
+.svc-ic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 15%,transparent);color:var(--h)}
+.svc-ic svg{width:29px;height:29px}
+.svc-ic img.pic{width:36px;height:36px;object-fit:contain}
+.svc.haspic .svc-ic{background:color-mix(in srgb,var(--h) 9%,transparent)}
+.svc b{font-size:13px;color:var(--ink)}.svc small{color:var(--muted);font-size:11px;line-height:1.3}
+.tile{border-radius:16px}
+.tile:hover{box-shadow:0 12px 26px rgba(12,40,34,.13)}
+.tile.good .v{color:var(--good)}.tile.warn .v{color:var(--warn)}.tile.crit .v{color:var(--crit)}.tile.info .v{color:var(--info)}
+.tile .stripe{width:5px;background:linear-gradient(var(--primary),var(--primary-2))}
+.tile.good .stripe{background:linear-gradient(#3fb37f,#1f8a5b)}.tile.warn .stripe{background:linear-gradient(#e0a93a,#b5810c)}.tile.crit .stripe{background:linear-gradient(#e2685a,#c23b2b)}.tile.info .stripe{background:linear-gradient(#4b8fd6,#2b6cb0)}
+.role-btn .ri{background:color-mix(in srgb,var(--h,var(--primary)) 16%,transparent);color:var(--h,var(--primary))}
+.otp-role .ri{background:color-mix(in srgb,var(--h,var(--primary)) 16%,transparent);color:var(--h,var(--primary))}
+.topbar:before{background:linear-gradient(90deg,#ea580c,#16a34a 45%,#2563eb 72%,#7c3aed)}
+
+/* ---------- landing website ---------- */
+#landing{display:none;min-height:100%;overflow-y:auto}
+.lnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lnav:before{content:"";display:block;height:4px;background:linear-gradient(90deg,#ea580c,#16a34a 45%,#2563eb 72%,#7c3aed)}
+.lnav-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:11px clamp(16px,3vw,28px)}
+.lbrand{display:flex;align-items:center;gap:10px}
+.lbrand .logo{width:38px;height:38px}
+.lbrand b{font-size:16px;display:block;line-height:1.05}
+.lbrand small{font-size:10.5px;color:var(--muted)}
+.lnav-links{display:flex;gap:2px;margin-left:12px}
+.lnav-links a{padding:7px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;cursor:pointer}
+.lnav-links a:hover{background:var(--surface-2);color:var(--primary)}
+.lnav-cta{margin-left:auto;display:flex;align-items:center;gap:8px}
+@media(max-width:760px){.lnav-links{display:none}}
+.lwrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:clamp(28px,5vw,62px) 0 clamp(18px,3vw,34px)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--primary-soft);color:var(--primary);font-weight:600;font-size:12.5px;padding:6px 13px;border-radius:999px}
+.hero h1{font-size:clamp(29px,5vw,50px);line-height:1.08;margin:16px 0 14px;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(90deg,#0b6b5e,#2563eb 52%,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:16px;color:var(--muted);max-width:52ch;margin:0 0 22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:11px}
+.btn.lg{padding:13px 22px;font-size:15px;border-radius:12px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;color:var(--muted);font-size:12.5px}
+.hero-trust span{display:inline-flex;align-items:center;gap:6px}
+.hero-trust b{color:var(--ink)}
+.hero-art{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--primary) 13%,var(--surface)),color-mix(in srgb,#7c3aed 11%,var(--surface)));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
+.hero-art .hg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px 8px;text-align:center;box-shadow:var(--shadow)}
+.hero-chip img{width:44px;height:44px;object-fit:contain}
+.hero-chip b{display:block;font-size:10.5px;margin-top:6px;color:var(--ink);font-weight:600;line-height:1.2}
+.lstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px 0 10px}
+.lstats>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+.lstats b{display:block;font-size:25px;font-family:var(--disp);font-weight:700;color:var(--primary);letter-spacing:-.01em}
+.lstats span{font-size:12px;color:var(--muted)}
+@media(max-width:620px){.lstats{grid-template-columns:repeat(2,1fr)}}
+.sec{padding:clamp(26px,4vw,52px) 0}
+.sec-head{text-align:center;max-width:650px;margin:0 auto 26px}
+.eyebrow2{display:inline-flex;gap:7px;align-items:center;background:var(--surface-3);color:var(--primary);font-weight:600;font-size:11.5px;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.sec-head h2{font-size:clamp(23px,3.5vw,34px);margin:12px 0 8px;letter-spacing:-.01em}
+.sec-head h2 .grad,.lcta h2 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sec-head p{color:var(--muted);margin:0}
+.lsvc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:14px}
+.lsvc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:9px}
+.lsvc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,40,60,.13);border-color:color-mix(in srgb,var(--primary) 35%,var(--line))}
+.lsvc .ic-wrap{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;background:var(--surface-2)}
+.lsvc img{width:42px;height:42px;object-fit:contain}
+.lsvc b{font-size:12.5px;color:var(--ink);line-height:1.25;font-weight:600}
+.lfeat{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:16px}
+.lfeat .card{padding:20px}
+.lfeat img{width:48px;height:48px;object-fit:contain}
+.lfeat h3{font-size:15px;margin:12px 0 6px}
+.lfeat p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
+.lcta-wrap{padding:clamp(20px,3vw,30px) 0}
+.lcta{background:linear-gradient(135deg,var(--primary),var(--primary-2));border-radius:26px;padding:clamp(28px,4vw,46px);text-align:center;color:#fff;box-shadow:var(--shadow)}
+.lcta h2{font-size:clamp(22px,3vw,32px);margin:0 0 10px}
+.lcta p{opacity:.92;margin:0 auto 20px;max-width:52ch}
+.lcta .btn{background:#fff;color:var(--primary);border-color:#fff}
+.lcta .btn:hover{background:#eef5f3}
+.lfoot{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 34px;color:var(--muted);font-size:12.5px}
+.lfoot-in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.lnav-links a{cursor:pointer}
+.lnav-links a.on{color:var(--primary);font-weight:600}
+.eco-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto}
+.eco-chip{width:92px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:14px 6px;text-align:center;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+.eco-chip:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,40,60,.12)}
+.eco-chip img{width:46px;height:46px;object-fit:contain}
+.about-lead{max-width:780px;margin:0 auto 22px;color:var(--muted);text-align:center;line-height:1.65;font-size:15px}
+.obj-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
+.obj-item{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.obj-item .n{width:27px;height:27px;border-radius:8px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);font-weight:700;font-size:13px}
+.obj-item p{margin:0;font-size:13px;line-height:1.45}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.hl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:460px){.hl-row{grid-template-columns:1fr}}
+.hl-card{display:flex;gap:13px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+.hl-num{font-family:var(--disp);font-size:27px;font-weight:700;color:var(--primary);line-height:1;flex:none}
+.hl-card b{font-size:13.5px}
+.hl-card small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.35}
+.cform label{display:block;font-size:12px;color:var(--muted);margin:11px 0 4px;font-weight:600}
+.cform input,.cform textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink);font:inherit}
+.cform textarea{min-height:94px;resize:vertical}
+.cnote{margin-top:13px;padding:12px 14px;border-radius:11px;background:color-mix(in srgb,#16a34a 13%,transparent);color:#15803d;font-size:13px;font-weight:500}
+.office-row{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.office-row:last-child{border-bottom:none}
+.office-row .ic{font-size:16px;flex:none;width:22px;text-align:center}
+.lfoot-cols{display:grid;grid-template-columns:1.9fr 1fr 1fr 1.4fr;gap:26px;padding-bottom:24px}
+@media(max-width:760px){.lfoot-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.lfoot-cols{grid-template-columns:1fr}}
+.lfoot-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:0 0 10px}
+.lfoot-col a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:4px 0;cursor:pointer}
+.lfoot-col a:hover{color:var(--primary)}
+.lfoot-brand .fb-logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:700;font-family:var(--disp);margin-bottom:10px}
+.lfoot-brand p{margin:8px 0 0;max-width:32ch;line-height:1.55}
+.lfoot-bottom{border-top:1px solid var(--line);padding-top:16px}
+.proto-ribbon{background:color-mix(in srgb,#f59e0b 15%,var(--surface));color:color-mix(in srgb,#b45309 72%,var(--ink));border-bottom:1px solid color-mix(in srgb,#f59e0b 34%,var(--line));font-size:12px;line-height:1.35;text-align:center;padding:7px 14px;font-weight:500}
+.lfoot-note{text-align:center;font-size:11.5px;color:color-mix(in srgb,#b45309 58%,var(--muted));padding:0 0 13px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="proto-ribbon" id="protoRibbon" style="display:none"></div>
+
+<!-- ================= LANDING WEBSITE ================= -->
+<div id="landing">
+  <header class="lnav"><div class="lnav-in">
+    <div class="lbrand"><div class="logo">प्र</div><div><b>PRAGATI</b><small id="lnav_sub"></small></div></div>
+    <nav class="lnav-links" id="lnav_links"></nav>
+    <div class="lnav-cta">
+      <div class="langseg" id="langseg0"><button data-lang="mr">मर</button><button data-lang="hi">हिं</button><button data-lang="en">EN</button></div>
+      <button class="icon-btn" id="themeBtn0" title="Theme" aria-label="Toggle theme">◐</button>
+      <button class="btn ghost sm" id="goLogin">Login</button>
+      <button class="btn sm" id="goRegister">Register</button>
+    </div>
+  </div></header>
+  <div id="landingBody"></div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<section id="login">
+  <div class="login-split">
+    <aside class="login-brand">
+      <div class="lb-art" id="lb_art"></div>
+      <div class="lb-info">
+        <div class="eyebrow" id="lg_eyebrow"></div>
+        <h1 id="lg_title">PRAGATI Health Platform</h1>
+        <p id="lg_lead"></p>
+        <div class="vitals" id="lg_vitals"></div>
+        <div class="partners" id="lg_partners"></div>
+      </div>
+    </aside>
+    <section class="login-panel">
+      <div class="panel-head">
+        <div class="logo">प्र</div>
+        <div style="flex:1;min-width:0"><b style="font-size:15px">PRAGATI</b><div id="lg_brandsub" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div></div>
+        <div class="langseg" id="langseg1"><button data-lang="mr">मराठी</button><button data-lang="hi">हिंदी</button><button data-lang="en">English</button></div>
+        <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Toggle theme">◐</button>
+      </div>
+      <div class="panel-body" id="loginRight"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div class="backdrop" id="backdrop"></div>
+<div id="app">
+  <header class="topbar">
+    <button class="icon-btn ham" id="ham" aria-label="Menu">☰</button>
+    <div class="brand">
+      <div class="logo">प्र</div>
+      <div class="bt"><b>PRAGATI</b><small id="facilityLine">—</small></div>
+    </div>
+    <div class="top-right">
+      <span class="abdm"><span class="dot"></span><span id="abdmTxt">ABDM</span></span>
+      <div class="langseg" id="langseg2"><button data-lang="mr">मर</button><button data-lang="hi">हिं</button><button data-lang="en">EN</button></div>
+      <button class="icon-btn" id="themeBtn2" title="Theme" aria-label="Toggle theme">◐</button>
+      <div class="who"><div class="av" id="avatar">U</div><div class="wt"><b id="whoName">User</b><small id="whoRole">Role</small></div></div>
+      <button class="icon-btn" id="logout" title="Logout" aria-label="Logout">⏻</button>
+    </div>
+  </header>
+  <nav class="sidebar" id="sidebar"></nav>
+  <main><div class="page" id="page"></div></main>
+</div>
+
+<script>
+"use strict";
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=LS.get("prg_lang","mr");
+const L=(en,mr,hi)=> lang==="hi"?(hi??mr??en):(lang==="mr"?(mr??en):en);   // en / mr / hi
+const esc=(s)=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild};
+const $=(s,r=document)=>r.querySelector(s);
+const ini=(n)=>n.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
+
+/* ---------- roles ---------- */
+const ROLES={
+ citizen:{le:"Citizen",lm:"नागरिक",lh:"नागरिक",ini:"ना",g:0,tier:{en:"Public",mr:"सार्वजनिक",hi:"सार्वजनिक"},name:"Sunita Patil",fac:"ABHA 14-2290-5567-1032",nav:["phr","appointments","teleconsult","chatbot"]},
+ asha:{le:"ASHA",lm:"आशा",lh:"आशा",ini:"AS",g:1,tier:{en:"Field",mr:"क्षेत्रीय",hi:"क्षेत्रीय"},name:"Kavita More",fac:"Sub-centre Karvir, Kolhapur",nav:["screening","mypatients","homevisits"]},
+ anm:{le:"ANM",lm:"ए.एन.एम.",lh:"ए.एन.एम.",ini:"AN",g:1,tier:{en:"Field",mr:"क्षेत्रीय",hi:"क्षेत्रीय"},name:"Rekha Jadhav",fac:"HWC Shiroli",nav:["screening","mypatients"]},
+ cho:{le:"CHO — Community Health Officer",lm:"CHO — समुदाय आरोग्य अधिकारी",lh:"CHO — सामुदायिक स्वास्थ्य अधिकारी",ini:"CH",g:1,tier:{en:"Field",mr:"क्षेत्रीय",hi:"क्षेत्रीय"},name:"Pooja Deshmukh",fac:"Ayushman Arogya Mandir, Hatkanangle",nav:["ncd-dash","screening","mypatients","homevisits","referrals"]},
+ mo:{le:"Medical Officer",lm:"वैद्यकीय अधिकारी",lh:"चिकित्सा अधिकारी",ini:"MO",g:2,tier:{en:"Facility",mr:"संस्था",hi:"संस्था"},name:"Dr. Amit Kulkarni",fac:"PHC Shirol",nav:["ncd-dash","registry","screening","referrals","ehr","telemed","pharmacy"]},
+ specialist:{le:"Specialist (Referral)",lm:"तज्ज्ञ (संदर्भ)",lh:"विशेषज्ञ (रेफरल)",ini:"Sp",g:2,tier:{en:"Secondary/Tertiary",mr:"द्वितीय/तृतीय",hi:"द्वितीय/तृतीय"},name:"Dr. Neha Rao",fac:"District Hospital Kolhapur",nav:["ehr","referrals","telemed"]},
+ lab:{le:"Lab Technician",lm:"प्रयोगशाळा तंत्रज्ञ",lh:"प्रयोगशाला तकनीशियन",ini:"Lb",g:2,tier:{en:"Facility",mr:"संस्था",hi:"संस्था"},name:"Sanjay Patil",fac:"DH Kolhapur Lab",nav:["lab","registry"]},
+ pharma:{le:"Pharmacist",lm:"औषध निर्माता",lh:"फार्मासिस्ट",ini:"Ph",g:2,tier:{en:"Facility",mr:"संस्था",hi:"संस्था"},name:"Ganesh Shinde",fac:"PHC Shirol Pharmacy",nav:["pharmacy","registry"]},
+ counsellor:{le:"Counsellor — Mental health / Palliative",lm:"समुपदेशक — मानसिक/उपशामक",lh:"परामर्शदाता — मानसिक/उपशामक",ini:"Co",g:2,tier:{en:"Facility",mr:"संस्था",hi:"संस्था"},name:"Asha Gaikwad",fac:"DH Kolhapur",nav:["mypatients","homevisits","telemed"]},
+ samvaad:{le:"SAMVAAD Call-Centre Agent",lm:"संवाद कॉल-सेंटर प्रतिनिधी",lh:"संवाद कॉल-सेंटर एजेंट",ini:"Sv",g:3,tier:{en:"State CCC",mr:"राज्य केंद्र",hi:"राज्य केंद्र"},name:"Priya Nikam",fac:"State Command Centre, Mumbai",nav:["cmd-calls","grievances"]},
+ facilityadmin:{le:"Facility Admin — Med. Superintendent",lm:"संस्था प्रशासक — वैद्यकीय अधीक्षक",lh:"संस्था प्रशासक — चिकित्सा अधीक्षक",ini:"F4",g:4,tier:{en:"Tier 4 · Facility",mr:"स्तर 4 · संस्था",hi:"स्तर 4 · संस्था"},name:"Dr. R. Pawar",fac:"District Hospital Kolhapur",nav:["overview","fac-dash","staff","registry","referrals","reports"]},
+ districtadmin:{le:"District Admin — Civil Surgeon / DHO",lm:"जिल्हा प्रशासक — शल्यचिकित्सक / DHO",lh:"जिला प्रशासक — सिविल सर्जन / DHO",ini:"D3",g:4,tier:{en:"Tier 3 · District",mr:"स्तर 3 · जिल्हा",hi:"स्तर 3 · जिला"},name:"Dr. S. Mane",fac:"Kolhapur District",nav:["overview","dist-dash","facilities","users","reports"]},
+ cmdadmin:{le:"SAMVAAD Command Admin",lm:"संवाद नियंत्रण प्रशासक",lh:"संवाद कमांड प्रशासक",ini:"A2",g:4,tier:{en:"Tier 2 · Command",mr:"स्तर 2 · नियंत्रण",hi:"स्तर 2 · कमांड"},name:"V. Sawant",fac:"State Command Centre",nav:["samvaad","cmd-calls","grievances","state-dash"]},
+ stateadmin:{le:"State Program Admin — NCD + HTM",lm:"राज्य कार्यक्रम प्रशासक — NCD + HTM",lh:"राज्य कार्यक्रम प्रशासक — NCD + HTM",ini:"A1",g:4,tier:{en:"Tier 1 · State",mr:"स्तर 1 · राज्य",hi:"स्तर 1 · राज्य"},name:"Dr. M. Kadam",fac:"Aarogya Seva Aayuktalay, Mumbai",nav:["overview","state-dash","ncd-dash","samvaad","programs","interop","governance","financials","sbcc","reports"]},
+ superadmin:{le:"Super Admin — System / HTM",lm:"सुपर प्रशासक — प्रणाली / HTM",lh:"सुपर प्रशासक — सिस्टम / HTM",ini:"A0",g:4,tier:{en:"Tier 0 · Super",mr:"स्तर 0 · सुपर",hi:"स्तर 0 · सुपर"},name:"System Admin",fac:"HTM Digital Health Unit",nav:["overview","state-dash","samvaad","interop","programs","users","hfr","hpr","rbac","registry","ehr","governance","infrastructure","financials","sbcc","reports"]},
+ governance:{le:"Governance Viewer — Steering / PMU / PIU",lm:"प्रशासन निरीक्षक — सुकाणू / PMU / PIU",lh:"गवर्नेंस दर्शक — स्टीयरिंग / PMU / PIU",ini:"GV",g:4,tier:{en:"Read-only",mr:"केवळ वाचन",hi:"केवल पठन"},name:"PMU Observer",fac:"Project Management Unit",nav:["overview","state-dash","interop","programs","governance","infrastructure","financials","reports"]},
+};
+const GROUPS=[{en:"Citizen",mr:"नागरिक",hi:"नागरिक"},{en:"Field Health Workers",mr:"क्षेत्रीय आरोग्य कर्मचारी",hi:"क्षेत्रीय स्वास्थ्य कर्मचारी"},{en:"Clinical Staff",mr:"वैद्यकीय कर्मचारी",hi:"चिकित्सा कर्मचारी"},{en:"Command Centre — SAMVAAD",mr:"नियंत्रण केंद्र — संवाद",hi:"कमांड सेंटर — संवाद"},{en:"Administration",mr:"प्रशासन",hi:"प्रशासन"}];
+const CAT={project:{en:"Project",mr:"प्रकल्प",hi:"परियोजना"},citizen:{en:"Citizen",mr:"नागरिक",hi:"नागरिक"},field:{en:"Field",mr:"क्षेत्रीय",hi:"क्षेत्रीय"},ncd:{en:"NCD services",mr:"NCD सेवा",hi:"NCD सेवाएँ"},htm:{en:"HTM platform",mr:"HTM मंच",hi:"HTM मंच"},cmd:{en:"SAMVAAD",mr:"संवाद",hi:"संवाद"},admin:{en:"Administration",mr:"प्रशासन",hi:"प्रशासन"}};
+const catOrder=["project","citizen","field","ncd","htm","cmd","admin"];
+
+/* ---------- page registry (bilingual) ---------- */
+const PG={
+ overview:{cat:"project",ic:"◆",t:{en:"Project Overview",mr:"प्रकल्प आढावा",hi:"परियोजना अवलोकन"},s:{en:"PRAGATI — Comprehensive Health Reform · Health Services Commissionerate (2026–2031)",mr:"PRAGATI — सर्वसमावेशक आरोग्य सुधारणा प्रकल्प · आरोग्य सेवा आयुक्तालय (2026–2031)",hi:"PRAGATI — व्यापक स्वास्थ्य सुधार परियोजना · स्वास्थ्य सेवा आयुक्तालय (2026–2031)"},tags:["PRAGATI"]},
+ governance:{cat:"project",ic:"🏛",t:{en:"Governance & Committees",mr:"प्रशासन व समित्या",hi:"शासन व समितियाँ"},s:{en:"State Steering Committee · PMU · PIU · MITRA node",mr:"राज्यस्तरीय सुकाणू समिती · PMU · PIU · मित्रा नोड",hi:"राज्य संचालन समिति · PMU · PIU · मित्रा नोड"}},
+ infrastructure:{cat:"project",ic:"🏗",t:{en:"Infrastructure & Posts",mr:"पायाभूत सुविधा व पदे",hi:"अवसंरचना व पद"},s:{en:"Component 4.3 — new / upgraded district hospitals & posts",mr:"घटक 4.3 — नवीन / श्रेणीवर्धित जिल्हा रुग्णालये व पदनिर्मिती",hi:"घटक 4.3 — नए / उन्नत जिला अस्पताल व पद सृजन"}},
+ financials:{cat:"project",ic:"₹",t:{en:"Financials & Budget",mr:"वित्त व अर्थसंकल्प",hi:"वित्त व बजट"},s:{en:"Financial arrangement · ADB 70 : State 30",mr:"आर्थिक व्यवस्था · ADB कर्ज 70 : राज्य निधी 30",hi:"वित्तीय व्यवस्था · ADB ऋण 70 : राज्य निधि 30"}},
+ sbcc:{cat:"project",ic:"📢",t:{en:"SBCC & Capacity Building",mr:"SBCC व क्षमता बांधणी",hi:"SBCC व क्षमता निर्माण"},s:{en:"Component 4.4 — behaviour change communication & capacity building",mr:"घटक 4.4 — सामाजिक व वर्तणूक बदल संवाद आणि क्षमता बांधणी",hi:"घटक 4.4 — सामाजिक व व्यवहार परिवर्तन संचार और क्षमता निर्माण"}},
+ phr:{cat:"citizen",ic:"❤",t:{en:"My Health Record",mr:"माझे आरोग्य अभिलेख",hi:"मेरा स्वास्थ्य रिकॉर्ड"},s:{en:"Personal Health Record (PHR) · ABHA",mr:"वैयक्तिक आरोग्य अभिलेख (PHR) · ABHA",hi:"व्यक्तिगत स्वास्थ्य रिकॉर्ड (PHR) · ABHA"}},
+ appointments:{cat:"citizen",ic:"📅",t:{en:"Appointments",mr:"भेटी",hi:"अपॉइंटमेंट"},s:{en:"Book & manage",mr:"भेट नोंदवा व व्यवस्थापित करा",hi:"बुक करें व प्रबंधित करें"}},
+ teleconsult:{cat:"citizen",ic:"📹",t:{en:"Teleconsult",mr:"दूरसल्ला",hi:"टेली-परामर्श"},s:{en:"Consult a doctor from home",mr:"घरबसल्या डॉक्टरांचा सल्ला",hi:"घर बैठे डॉक्टर से परामर्श"}},
+ chatbot:{cat:"citizen",ic:"💬",t:{en:"Health Assistant",mr:"आरोग्य सहाय्यक",hi:"स्वास्थ्य सहायक"},s:{en:"Citizen support assistant",mr:"नागरिक सहाय्य",hi:"नागरिक सहायता"}},
+ "ncd-dash":{cat:"ncd",ic:"📊",t:{en:"NCD Dashboard",mr:"NCD डॅशबोर्ड",hi:"NCD डैशबोर्ड"},s:{en:"Non-communicable disease — screening, diagnosis & care continuity",mr:"असंसर्गजन्य आजार — तपासणी, निदान व उपचार सातत्य",hi:"ग़ैर-संचारी रोग — जाँच, निदान व उपचार निरंतरता"},tags:["NCD"]},
+ screening:{cat:"ncd",ic:"🩺",t:{en:"NCD Screening",mr:"NCD तपासणी",hi:"NCD जाँच"},s:{en:"BP, blood sugar & cancer screening — ABHA-based, auto risk-flag + referral",mr:"BP, रक्तशर्करा व कर्करोग तपासणी — ABHA आधारित, स्वयं जोखीम-चिन्हांकन + संदर्भ",hi:"BP, रक्त शर्करा व कैंसर जाँच — ABHA आधारित, स्वतः जोखिम-चिह्नांकन + रेफरल"},tags:["NCD"]},
+ registry:{cat:"ncd",ic:"👥",t:{en:"Patient Registry",mr:"रुग्ण नोंदणी",hi:"रोगी रजिस्ट्री"},s:{en:"ABHA-based registry — select a patient for 360° EHR",mr:"ABHA आधारित नोंदणी — 360° EHR साठी रुग्ण निवडा",hi:"ABHA आधारित रजिस्ट्री — 360° EHR के लिए रोगी चुनें"},tags:["NCD"]},
+ referrals:{cat:"ncd",ic:"🔁",t:{en:"Referrals & Follow-up",mr:"संदर्भ व पाठपुरावा",hi:"रेफरल व अनुवर्तन"},s:{en:"Referral & return linkage + treatment adherence",mr:"संदर्भ व प्रत्यावर्तन + उपचार पालन",hi:"रेफरल व वापसी लिंकेज + उपचार अनुपालन"},tags:["NCD"]},
+ mypatients:{cat:"field",ic:"👥",t:{en:"My Patients",mr:"माझे रुग्ण",hi:"मेरे रोगी"},s:{en:"Assigned cohort",mr:"नेमून दिलेला गट",hi:"सौंपा गया समूह"}},
+ homevisits:{cat:"field",ic:"🏠",t:{en:"Home Visits & Palliative",mr:"गृहभेटी व उपशामक",hi:"गृह भेंट व उपशामक"},s:{en:"Home-based palliative care",mr:"गृहआधारित उपशामक सेवा",hi:"गृह-आधारित उपशामक सेवा"}},
+ ehr:{cat:"htm",ic:"🗂",t:{en:"Patient EHR — 360°",mr:"रुग्ण EHR — 360°",hi:"रोगी EHR — 360°"},s:{en:"Continuum of Care — unified record across levels",mr:"Continuum of Care — स्तरांनुसार एकत्रित अभिलेख",hi:"Continuum of Care — सभी स्तरों पर एकीकृत रिकॉर्ड"},tags:["ABDM"]},
+ telemed:{cat:"htm",ic:"📡",t:{en:"Telemedicine",mr:"टेलिमेडिसिन",hi:"टेलीमेडिसिन"},s:{en:"Teleconsultation · tele-radiology · AI · CDSS",mr:"दूरसल्ला · टेली-रेडिओलॉजी · AI · CDSS",hi:"टेली-परामर्श · टेली-रेडियोलॉजी · AI · CDSS"},tags:["HTM"]},
+ lab:{cat:"htm",ic:"🧪",t:{en:"Lab Reports",mr:"प्रयोगशाळा अहवाल",hi:"लैब रिपोर्ट"},s:{en:"FHIR-pushed to EHR",mr:"FHIR द्वारे EHR मध्ये",hi:"FHIR द्वारा EHR में"},tags:["HTM"]},
+ pharmacy:{cat:"htm",ic:"💊",t:{en:"Pharmacy / Dispensing",mr:"औषधालय / वितरण",hi:"फार्मेसी / वितरण"},s:{en:"Digital prescription · stock",mr:"डिजिटल प्रिस्क्रिप्शन · औषध साठा",hi:"डिजिटल प्रिस्क्रिप्शन · स्टॉक"},tags:["HTM"]},
+ interop:{cat:"htm",ic:"🔗",t:{en:"Interoperability Hub",mr:"परस्परसंवाद केंद्र",hi:"अंतरसंचालनीयता हब"},s:{en:"ABDM-compliant · FHIR R4 / HL7 · DPDP Act — integrated, interoperable network",mr:"ABDM-सुसंगत · FHIR R4 / HL7 · DPDP कायदा — एकात्मिक, परस्परसंवादी जाळे",hi:"ABDM-अनुपालित · FHIR R4 / HL7 · DPDP अधिनियम — एकीकृत, अंतरसंचालनीय नेटवर्क"},tags:["ABDM"]},
+ programs:{cat:"htm",ic:"🧩",t:{en:"Health Programs",mr:"आरोग्य कार्यक्रम",hi:"स्वास्थ्य कार्यक्रम"},s:{en:"National & state programs — on one platform",mr:"राष्ट्रीय व राज्यस्तरीय कार्यक्रम — एकाच मंचावर",hi:"राष्ट्रीय व राज्य कार्यक्रम — एक ही मंच पर"},tags:["ABDM"]},
+ samvaad:{cat:"cmd",ic:"🛰",t:{en:"SAMVAAD Command Centre",mr:"संवाद नियंत्रण केंद्र",hi:"संवाद कमांड सेंटर"},s:{en:"Central Command & Control · Real-Time Operations Centre",mr:"केंद्रीय आदेश व नियंत्रण · Real-Time Operations Centre",hi:"केंद्रीय कमांड व नियंत्रण · Real-Time Operations Centre"},tags:["SAMVAAD"]},
+ "cmd-calls":{cat:"cmd",ic:"☎",t:{en:"Call Centre · 104 / 102 / 108",mr:"कॉल सेंटर · 104 / 102 / 108",hi:"कॉल सेंटर · 104 / 102 / 108"},s:{en:"Health helpline, ambulance, emergency",mr:"आरोग्य हेल्पलाईन, रुग्णवाहिका, आपत्कालीन",hi:"स्वास्थ्य हेल्पलाइन, एम्बुलेंस, आपातकाल"},tags:["SAMVAAD"]},
+ grievances:{cat:"cmd",ic:"📣",t:{en:"Grievances",mr:"तक्रारी",hi:"शिकायतें"},s:{en:"Grievance redressal — SLA tracked",mr:"तक्रार निवारण प्रणाली — SLA tracked",hi:"शिकायत निवारण प्रणाली — SLA tracked"},tags:["SAMVAAD"]},
+ "state-dash":{cat:"admin",ic:"🗺",t:{en:"State Dashboard",mr:"राज्य डॅशबोर्ड",hi:"राज्य डैशबोर्ड"},s:{en:"State-level digital dashboard — KPIs (quarterly / annual)",mr:"राज्यस्तरीय digital dashboard — KPIs (त्रैमासिक / वार्षिक)",hi:"राज्य-स्तरीय डिजिटल डैशबोर्ड — KPIs (त्रैमासिक / वार्षिक)"}},
+ "dist-dash":{cat:"admin",ic:"🏙",t:{en:"District Dashboard — Kolhapur",mr:"जिल्हा डॅशबोर्ड — कोल्हापूर",hi:"जिला डैशबोर्ड — कोल्हापुर"},s:{en:"Civil Surgeon / DHO view",mr:"शल्यचिकित्सक / DHO दृश्य",hi:"सिविल सर्जन / DHO दृश्य"}},
+ "fac-dash":{cat:"admin",ic:"🏥",t:{en:"Facility Dashboard",mr:"संस्था डॅशबोर्ड",hi:"संस्था डैशबोर्ड"},s:{en:"Medical Superintendent",mr:"वैद्यकीय अधीक्षक",hi:"चिकित्सा अधीक्षक"}},
+ facilities:{cat:"admin",ic:"🏥",t:{en:"Facilities",mr:"आरोग्य संस्था",hi:"स्वास्थ्य संस्थाएँ"},s:{en:"Health Facility Registry — ABDM",mr:"Health Facility Registry — ABDM",hi:"Health Facility Registry — ABDM"}},
+ staff:{cat:"admin",ic:"🧑‍⚕️",t:{en:"Facility Staff",mr:"संस्थेचे कर्मचारी",hi:"संस्था कर्मचारी"},s:{en:"HPR-verified",mr:"HPR-पडताळणी",hi:"HPR-सत्यापित"}},
+ users:{cat:"admin",ic:"🔑",t:{en:"User Management",mr:"वापरकर्ता व्यवस्थापन",hi:"उपयोगकर्ता प्रबंधन"},s:{en:"5 admin tiers + operational roles — provisioned via HPR",mr:"5 प्रशासन स्तर + कार्यात्मक भूमिका — HPR द्वारे",hi:"5 प्रशासन स्तर + कार्यात्मक भूमिकाएँ — HPR द्वारा"}},
+ hfr:{cat:"admin",ic:"🏷",t:{en:"Facility Registry (HFR)",mr:"संस्था नोंदणी (HFR)",hi:"संस्था रजिस्ट्री (HFR)"},s:{en:"Health Facility Registry — ABDM",mr:"Health Facility Registry — ABDM",hi:"Health Facility Registry — ABDM"},tags:["ABDM"]},
+ hpr:{cat:"admin",ic:"🪪",t:{en:"Professional Registry (HPR)",mr:"व्यावसायिक नोंदणी (HPR)",hi:"व्यावसायिक रजिस्ट्री (HPR)"},s:{en:"Health Professional Registry — ABDM",mr:"Health Professional Registry — ABDM",hi:"Health Professional Registry — ABDM"},tags:["ABDM"]},
+ rbac:{cat:"admin",ic:"🛡",t:{en:"Roles & Access (RBAC)",mr:"भूमिका व प्रवेश (RBAC)",hi:"भूमिका व पहुँच (RBAC)"},s:{en:"● full · ◐ read · scoped: Wf=facility Wd=district · req=request",mr:"● पूर्ण · ◐ वाचन · scoped: Wf=संस्था Wd=जिल्हा · req=विनंती",hi:"● पूर्ण · ◐ पठन · scoped: Wf=संस्था Wd=जिला · req=अनुरोध"}},
+ reports:{cat:"admin",ic:"📈",t:{en:"Reports & KPIs",mr:"अहवाल व KPIs",hi:"रिपोर्ट व KPIs"},s:{en:"Quarterly & annual — ADB review · Third-Party Evaluation · Financial Audit",mr:"त्रैमासिक व वार्षिक — ADB review · Third-Party Evaluation · Financial Audit",hi:"त्रैमासिक व वार्षिक — ADB review · Third-Party Evaluation · Financial Audit"}},
+};
+
+/* ---------- colorful icon system (goginy-inspired vibrant UI) ---------- */
+const HUE={indigo:"#4f46e5",emerald:"#059669",amber:"#d97706",rose:"#e11d48",violet:"#7c3aed",blue:"#2563eb",cyan:"#0891b2",teal:"#0d9488",pink:"#db2777",orange:"#ea580c",green:"#16a34a",slate:"#475569"};
+const GHUE=["emerald","amber","violet","blue","indigo"];
+const PMETA={overview:["grid","indigo"],governance:["bank","blue"],infrastructure:["building","orange"],financials:["rupee","green"],sbcc:["megaphone","pink"],phr:["heart","rose"],appointments:["calendar","blue"],teleconsult:["video","violet"],chatbot:["chat","cyan"],"ncd-dash":["activity","rose"],screening:["stethoscope","teal"],registry:["users","indigo"],referrals:["refer","orange"],mypatients:["users","emerald"],homevisits:["home","amber"],ehr:["folder","violet"],telemed:["signal","blue"],lab:["flask","cyan"],pharmacy:["pill","pink"],interop:["link","violet"],programs:["layers","indigo"],samvaad:["broadcast","blue"],"cmd-calls":["phone","teal"],grievances:["megaphone","orange"],"state-dash":["map","indigo"],"dist-dash":["building","teal"],"fac-dash":["hospital","rose"],facilities:["hospital","blue"],staff:["badge","emerald"],users:["key","violet"],hfr:["tag","cyan"],hpr:["id","indigo"],rbac:["shield","slate"],reports:["chart","green"]};
+const iconOf=(p)=>(PMETA[p]||["dot","slate"])[0];
+const hueCss=(p)=>HUE[(PMETA[p]||["dot","slate"])[1]]||HUE.slate;
+const ICONS={
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+ bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/><path d="M3 21h18"/>',
+ building:'<rect x="5" y="3" width="14" height="18" rx="1.6"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ rupee:'<path d="M7 4h9M7 8h9M15 4c0 4-3 5-6 5H8l6 7"/>',
+ megaphone:'<path d="M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M16 8a4.5 4.5 0 0 1 0 8"/>',
+ heart:'<path d="M12 20s-7-4.4-9.3-8.8A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 9.3 5.2C19 15.6 12 20 12 20z"/>',
+ calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+ video:'<rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/>',
+ chat:'<path d="M4 4h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12h5"/>',
+ activity:'<path d="M3 12h4l2-7 4 14 2-7h6"/>',
+ stethoscope:'<path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M4 3h2M12 3h2M9 15v1a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="12" r="2"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17.5" cy="9" r="2.3"/><path d="M15.5 20a6 6 0 0 0-.7-3"/>',
+ refer:'<path d="M4 7h11l-3-3M4 7l3 3M20 17H9l3-3M20 17l-3 3"/>',
+ home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ signal:'<path d="M5 13a7 7 0 0 1 0-6M19 7a7 7 0 0 1 0 6M8.5 11.5a3 3 0 0 1 0-3M15.5 8.5a3 3 0 0 1 0 3"/><circle cx="12" cy="10" r="1.6"/><path d="M12 11v9"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 20 18l-6-9V3"/><path d="M7 15h10"/>',
+ pill:'<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/>',
+ link:'<path d="M9.5 14.5l5-5"/><path d="M11 6.5l1-1a4 4 0 0 1 6 6l-2 2"/><path d="M13 17.5l-1 1a4 4 0 0 1-6-6l2-2"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',
+ broadcast:'<circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5 5L16 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/>',
+ map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+ hospital:'<rect x="4" y="7" width="16" height="14" rx="1.6"/><path d="M9 3h6v4H9z"/><path d="M12 10v6M9 13h6"/>',
+ badge:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.4"/><path d="M8 17a4 4 0 0 1 8 0"/>',
+ id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 5 0M14 9h5M14 12h5M14 15h3"/>',
+ key:'<circle cx="8" cy="8" r="4"/><path d="M10.8 10.8L19 19M16 16l2-2"/>',
+ tag:'<path d="M3 11l8-8h8v8l-8 8-8-8z"/><circle cx="15.5" cy="7.5" r="1.3"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.2 2.2L15.5 10"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ dot:'<circle cx="12" cy="12" r="4"/>'
+};
+function icon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.dot}</svg>`}
+const PNGMAP={overview:"government-dashboards-hmis",governance:"health-workforce-hr",infrastructure:"government-hospitals",financials:"insurance-govt-schemes",sbcc:"education-learning-management-system",phr:"citizen-phr-app",appointments:"health-check-up-at-doorstep",teleconsult:"e-consulation-telemedicine",chatbot:"digital-nurse","ncd-dash":"non-communicable-diseases-np-ncd",screening:"remote-monitoring-devices",registry:"master-patient-index",referrals:"health-programme-monitoring",mypatients:"anm-workers",homevisits:"home-palliative-elderly-care",ehr:"shared-health-record",telemed:"e-consulation-telemedicine",lab:"pathology-labs",pharmacy:"pharmacies",interop:"hie-interoperability-engine",programs:"health-programme-monitoring",samvaad:"command-centre","cmd-calls":"bpo-call-centre",grievances:"ngos","state-dash":"gis-health-mapping","dist-dash":"government-dashboards-hmis","fac-dash":"government-hospitals",facilities:"health-facility-registry-hfr",staff:"health-professional-registry-hpr",users:"health-workforce-hr",hfr:"health-facility-registry-hfr",hpr:"health-professional-registry-hpr",rbac:"security-compliance-blockchain",reports:"government-dashboards-hmis"};
+function phIcon(p){return PNGMAP[p]?`<img class="pic" src="icons/${PNGMAP[p]}.png" alt="" loading="lazy">`:icon(iconOf(p))}
+function svcCard(k,hue,label,sub,page,slug){const vis=slug?`<img class="pic" src="icons/${slug}.png" alt="" loading="lazy">`:icon(k);return `<button class="svc${slug?' haspic':''}" data-nav="${page}" style="--h:${HUE[hue]||HUE.slate}"><span class="svc-ic">${vis}</span><b>${label}</b>${sub?`<small>${sub}</small>`:""}</button>`}
+function svcGrid(items){const nav=(ROLES[S.role]||{nav:[]}).nav;const vis=items.filter(it=>nav.includes(it[4]));return vis.length?`<div class="svc-grid">${vis.map(it=>svcCard(it[0],it[1],it[2],it[3],it[4],it[5])).join("")}</div>`:""}
+function svcGridCard(title,items){const g=svcGrid(items);return g?`<div class="card pad" style="margin-bottom:14px"><h3 style="margin-bottom:12px">${title}</h3>${g}</div>`:""}
+
+/* ---------- seed data ---------- */
+const seedPatients=[
+ {id:"P1001",abha:"14-2290-5567-1032",name:"Sunita Patil",age:52,sex:"F",vill:"Shirol",cond:["Hypertension"],bp:"148/94",sugar:171,status:"On treatment",adh:82,fac:"PHC Shirol"},
+ {id:"P1002",abha:"11-7781-3390-7745",name:"Ramesh Gaikwad",age:61,sex:"M",vill:"Hatkanangle",cond:["Diabetes","COPD"],bp:"132/86",sugar:214,status:"Referred",adh:64,fac:"AAM Hatkanangle"},
+ {id:"P1003",abha:"91-5540-1123-8890",name:"Lata Kamble",age:44,sex:"F",vill:"Karvir",cond:["Breast screen due"],bp:"124/80",sugar:98,status:"Screening",adh:0,fac:"Sub-centre Karvir"},
+ {id:"P1004",abha:"22-9087-4521-6610",name:"Imran Shaikh",age:58,sex:"M",vill:"Ichalkaranji",cond:["Hypertension","CKD"],bp:"162/101",sugar:140,status:"Referred",adh:71,fac:"DH Kolhapur"},
+ {id:"P1005",abha:"35-1120-7788-2244",name:"Vijay More",age:36,sex:"M",vill:"Shiroli",cond:["Diabetes (Type-1)"],bp:"118/78",sugar:188,status:"On treatment",adh:90,fac:"PHC Shirol"},
+ {id:"P1006",abha:"48-6633-2200-9981",name:"Shabana Khan",age:49,sex:"F",vill:"Panhala",cond:["Cervical screen due"],bp:"130/85",sugar:102,status:"Screening",adh:0,fac:"AAM Panhala"},
+];
+function patients(){return LS.get("prg_patients",seedPatients)}
+function savePatients(p){LS.set("prg_patients",p)}
+const districts=[{n:"Kolhapur",p:94,s:"ok"},{n:"Pune",p:91,s:"ok"},{n:"Nagpur",p:78,s:"w"},{n:"Nanded",p:71,s:"w"},{n:"Latur",p:69,s:"w"},{n:"Nashik",p:88,s:"ok"},{n:"Thane",p:83,s:"ok"},{n:"Amravati",p:62,s:"c"},{n:"Solapur",p:74,s:"w"},{n:"Jalna",p:58,s:"c"},{n:"Satara",p:86,s:"ok"},{n:"Dhule",p:66,s:"w"}];
+const portals=[
+ {n:"ABHA",d:{en:"Ayushman Bharat Health Account",mr:"आयुष्मान भारत आरोग्य खाते",hi:"आयुष्मान भारत स्वास्थ्य खाता"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"3.2M linked"},
+ {n:"HFR",d:{en:"Health Facility Registry",mr:"आरोग्य संस्था नोंदणी",hi:"स्वास्थ्य संस्था रजिस्ट्री"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"12,184 facilities"},
+ {n:"HPR",d:{en:"Health Professional Registry",mr:"आरोग्य व्यावसायिक नोंदणी",hi:"स्वास्थ्य व्यावसायिक रजिस्ट्री"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"48,902 professionals"},
+ {n:"e-Sushrut",d:{en:"HMIS / hospital system",mr:"HMIS / रुग्णालय प्रणाली",hi:"HMIS / अस्पताल प्रणाली"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"FHIR R4"},
+ {n:"Nikshay",d:{en:"TB program",mr:"क्षयरोग कार्यक्रम",hi:"क्षय रोग कार्यक्रम"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"Synced"},
+ {n:"NP-NCD",d:{en:"National NCD program",mr:"राष्ट्रीय NCD कार्यक्रम",hi:"राष्ट्रीय NCD कार्यक्रम"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"Synced"},
+ {n:"RCH",d:{en:"Reproductive & Child Health",mr:"माता व बाल आरोग्य",hi:"माता व बाल स्वास्थ्य"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"Synced"},
+ {n:"Janani",d:{en:"Maternal health",mr:"माता आरोग्य",hi:"मातृ स्वास्थ्य"},s:"w",v:{en:"Partial",mr:"अंशतः",hi:"आंशिक"},r:"Mapping WIP"},
+ {n:"Sickle Cell",d:{en:"State SCD program",mr:"राज्य सिकल सेल कार्यक्रम",hi:"राज्य सिकल सेल कार्यक्रम"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"Synced"},
+ {n:"HMIS / HRMS",d:{en:"Management & HR",mr:"व्यवस्थापन व मनुष्यबळ",hi:"प्रबंधन व मानव-बल"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"Nightly"},
+ {n:"Health Insurance",d:{en:"MJPJAY / PM-JAY",mr:"MJPJAY / PM-JAY",hi:"MJPJAY / PM-JAY"},s:"w",v:{en:"Partial",mr:"अंशतः",hi:"आंशिक"},r:"Claims only"},
+ {n:"Tele-MANAS",d:{en:"Mental health helpline",mr:"मानसिक आरोग्य हेल्पलाईन",hi:"मानसिक स्वास्थ्य हेल्पलाइन"},s:"ok",v:{en:"Live",mr:"कार्यरत",hi:"कार्यरत"},r:"14416"},
+];
+
+let S={role:null,page:null,patient:null};
+
+/* ---------- helpers ---------- */
+function tile(k,v,d,cls="",spark){return `<div class="tile ${cls}"><div class="stripe"></div><div class="k">${k}</div><div class="v num">${v}</div>${d?`<div class="d">${d}</div>`:""}${spark||""}</div>`}
+function spark(arr){const m=Math.max(...arr);return `<div class="spark">${arr.map((x,i)=>`<i class="${i===arr.length-1?'hi':''}" style="height:${Math.round(x/m*100)}%"></i>`).join("")}</div>`}
+function pill(txt,cls){return `<span class="pill ${cls}"><span class="pd"></span>${txt}</span>`}
+function barRows(rows){const m=Math.max(...rows.map(r=>r[1]));return rows.map(([n,v,c])=>`<div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${n}</span><b class="num">${v.toLocaleString()}</b></div><div style="height:8px;background:var(--surface-3);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${v/m*100}%;background:${c};border-radius:5px"></i></div></div>`).join("")}
+function funnel(rows){const m=rows[0][1];return rows.map(([n,v])=>`<div style="margin-bottom:8px"><div style="height:30px;border-radius:7px;background:var(--primary-soft);width:${Math.max(28,v/m*100)}%;display:flex;align-items:center;padding:0 11px;justify-content:space-between;min-width:160px"><span style="font-size:12.5px;font-weight:600">${n}</span><b class="num" style="font-size:12.5px">${v.toLocaleString()}</b></div></div>`).join("")}
+function miniBar(v){const c=v>=80?"var(--good)":v>=60?"var(--warn)":"var(--crit)";return `<div style="display:flex;align-items:center;gap:7px"><div style="flex:1;height:6px;background:var(--surface-3);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${v}%;background:${c}"></i></div><span class="num" style="font-size:11.5px">${v}%</span></div>`}
+function statusPill(s){const map={"Referred":["crit",L("Referred","संदर्भित","रेफर किया")],"On treatment":["ok",L("On treatment","उपचारात","उपचार पर")],"Screening":["info",L("Screening","तपासणी","जाँच")]};const m=map[s]||["mut",s];return pill(m[1],m[0])}
+const CONDL={"Hypertension":["उच्च रक्तदाब","उच्च रक्तचाप"],"Diabetes":["मधुमेह","मधुमेह"],"Diabetes (Type-1)":["मधुमेह (Type-1)","मधुमेह (Type-1)"],"COPD":["COPD","COPD"],"CKD":["CKD","CKD"],"Breast screen due":["स्तन तपासणी बाकी","स्तन जाँच शेष"],"Cervical screen due":["गर्भाशयमुख तपासणी बाकी","गर्भाशय-ग्रीवा जाँच शेष"]};
+function condL(c){const m=CONDL[c];return m?L(c,m[0],m[1]):c}
+function condPill(c){const col=/Hyper|CKD|Type-1|COPD|Diabetes/.test(c)?"warn":/due|screen/.test(c)?"info":"mut";return pill(condL(c),col)}
+
+/* ---------- landing website ---------- */
+let scr="landing";
+let lview="home";
+const ECO=["abha-ehs-identity","citizen-phr-app","doctors-specialists","e-consulation-telemedicine","non-communicable-diseases-np-ncd","phc-chc","government-hospitals","pathology-labs","radiology-imaging","pharmacies","medicine-delivery-at-doorstep","ambulance-108","blood-banks","mental-health-services","home-palliative-elderly-care","national-dialysis-programme","immunization-records","command-centre","hie-interoperability-engine","insurance-govt-schemes","matrujyoti-mother-child-tracking","health-check-up-at-doorstep"];
+const LSVC=[
+ ["abha-ehs-identity","ABHA Health ID","ABHA आरोग्य ओळख","ABHA स्वास्थ्य ID"],["citizen-phr-app","My Health Record","माझे आरोग्य अभिलेख","मेरा स्वास्थ्य रिकॉर्ड"],
+ ["doctors-specialists","Doctors & Specialists","डॉक्टर व तज्ज्ञ","डॉक्टर व विशेषज्ञ"],["e-consulation-telemedicine","Teleconsultation","दूरसल्ला","टेली-परामर्श"],
+ ["non-communicable-diseases-np-ncd","NCD Care","NCD काळजी","NCD देखभाल"],["phc-chc","PHC / CHC","PHC / CHC","PHC / CHC"],
+ ["government-hospitals","Govt Hospitals","शासकीय रुग्णालये","सरकारी अस्पताल"],["pathology-labs","Pathology Labs","पॅथॉलॉजी लॅब","पैथोलॉजी लैब"],
+ ["radiology-imaging","Radiology","रेडिओलॉजी","रेडियोलॉजी"],["pharmacies","Pharmacies","औषधालये","फार्मेसी"],
+ ["medicine-delivery-at-doorstep","Medicine at Home","घरपोच औषध","घर पर दवा"],["ambulance-108","Ambulance 108","रुग्णवाहिका 108","एम्बुलेंस 108"],
+ ["blood-banks","Blood Banks","रक्तपेढी","ब्लड बैंक"],["mental-health-services","Mental Health","मानसिक आरोग्य","मानसिक स्वास्थ्य"],
+ ["home-palliative-elderly-care","Palliative Care","उपशामक सेवा","उपशामक देखभाल"],["national-dialysis-programme","Dialysis","डायलिसिस","डायलिसिस"],
+ ["immunization-records","Immunization","लसीकरण","टीकाकरण"],["command-centre","SAMVAAD Centre","संवाद केंद्र","संवाद केंद्र"]
+];
+function lname(s){const m=LSVC.find(x=>x[0]===s);return m?L(m[1],m[2],m[3]):""}
+function buildLanding(){
+ setProtoRibbon();
+ document.querySelectorAll("#langseg0 button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ $("#lnav_sub").textContent=L("Maharashtra Health Platform","महाराष्ट्र आरोग्य मंच","महाराष्ट्र स्वास्थ्य मंच");
+ $("#lnav_links").innerHTML=[["home",L("Home","मुख्यपृष्ठ","मुख्य पृष्ठ")],["svc",L("Services","सेवा","सेवाएँ")],["about",L("About","परिचय","परिचय")],["contact",L("Contact","संपर्क","संपर्क")]].map(x=>`<a data-go="${x[0]}" class="${lview===x[0]?'on':''}">${x[1]}</a>`).join("");
+ $("#goLogin").textContent=L("Login","लॉगिन","लॉगिन");$("#goRegister").textContent=L("Register","नोंदणी","पंजीकरण");
+ const heroIcons=["abha-ehs-identity","doctors-specialists","ambulance-108","e-consulation-telemedicine","non-communicable-diseases-np-ncd","pharmacies","command-centre","pathology-labs","citizen-phr-app"];
+ const FOOT=`<footer class="lfoot"><div class="lwrap">
+   <div class="lfoot-cols">
+     <div class="lfoot-col lfoot-brand"><div class="fb-logo">प्र</div><b>PRAGATI</b><p>${L("ABDM-interoperable public health platform — NCD care and the Maharashtra Health Technology Mission.","ABDM-परस्परसंवादी सार्वजनिक आरोग्य मंच — NCD सेवा व महाराष्ट्र आरोग्य तंत्रज्ञान अभियान.","ABDM-अंतरसंचालनीय सार्वजनिक स्वास्थ्य मंच — NCD देखभाल व महाराष्ट्र स्वास्थ्य तकनीक मिशन।")}</p></div>
+     <div class="lfoot-col"><h4>${L("Platform","मंच","मंच")}</h4><a data-go="svc">${L("Services","सेवा","सेवाएँ")}</a><a data-go="feat">${L("Why PRAGATI","का PRAGATI","PRAGATI क्यों")}</a><a class="go-login">${L("Login","लॉगिन","लॉगिन")}</a><a class="go-login">${L("Register","नोंदणी","पंजीकरण")}</a></div>
+     <div class="lfoot-col"><h4>${L("About","परिचय","परिचय")}</h4><a data-go="about">${L("About PRAGATI","PRAGATI विषयी","PRAGATI के बारे में")}</a><a data-go="about">${L("Objectives","उद्दिष्टे","उद्देश्य")}</a><a data-go="about">${L("Components","घटक","घटक")}</a></div>
+     <div class="lfoot-col"><h4>${L("Contact","संपर्क","संपर्क")}</h4><a data-go="contact">${L("Contact us","संपर्क साधा","संपर्क करें")}</a><a data-go="contact">104 · ${L("Health advice","आरोग्य सल्ला","स्वास्थ्य सलाह")}</a><a data-go="contact">108 · ${L("Emergency","आपत्कालीन","आपातकाल")}</a></div>
+   </div>
+   <div class="lfoot-note">${L("Unofficial prototype for demonstration — not an official Government of Maharashtra service.","प्रात्यक्षिकासाठी अनौपचारिक प्रोटोटाइप — ही महाराष्ट्र शासनाची अधिकृत सेवा नाही.","प्रदर्शन हेतु अनौपचारिक प्रोटोटाइप — यह महाराष्ट्र शासन की आधिकारिक सेवा नहीं है।")}</div>
+   <div class="lfoot-in lfoot-bottom"><div>© 2026 PRAGATI · ${L("Public Health Department, Govt of Maharashtra","सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन","सार्वजनिक स्वास्थ्य विभाग, महाराष्ट्र शासन")}</div><div>${L("ADB-assisted · 2026–2031","ADB सहाय्यित · 2026–2031","ADB सहायित · 2026–2031")} · ABDM · DPDP</div></div>
+ </div></footer>`;
+ const HOME=`
+  <div class="lwrap"><section class="hero">
+    <div>
+      <span class="hero-eyebrow">● ${L("ABDM-interoperable · Govt of Maharashtra","ABDM-परस्परसंवादी · महाराष्ट्र शासन","ABDM-अंतरसंचालनीय · महाराष्ट्र शासन")}</span>
+      <h1>${L("Healthcare for every citizen,","प्रत्येक नागरिकासाठी आरोग्य,","हर नागरिक के लिए स्वास्थ्य,")}<br><span class="grad">${L("in one connected place.","एकाच जोडलेल्या ठिकाणी.","एक ही जुड़े हुए स्थान पर।")}</span></h1>
+      <p>${L("NCD screening, doctors, medicines, ABHA records, schemes and a 24×7 command centre — one interoperable health platform for all of Maharashtra.","NCD तपासणी, डॉक्टर, औषधे, ABHA अभिलेख, योजना व 24×7 कमांड सेंटर — संपूर्ण महाराष्ट्रासाठी एकच परस्परसंवादी आरोग्य मंच.","NCD जाँच, डॉक्टर, दवाएँ, ABHA रिकॉर्ड, योजनाएँ व 24×7 कमांड सेंटर — पूरे महाराष्ट्र के लिए एक ही अंतरसंचालनीय स्वास्थ्य मंच।")}</p>
+      <div class="hero-cta"><button class="btn lg go-login">${L("Register free","मोफत नोंदणी","मुफ़्त पंजीकरण")} →</button><button class="btn ghost lg go-login">${L("Explore services","सेवा पहा","सेवाएँ देखें")}</button></div>
+      <div class="hero-trust"><span>🛡 <b>ABHA</b> ${L("secure ID","सुरक्षित ID","सुरक्षित ID")}</span><span>🔗 <b>ABDM</b> ${L("interoperable","परस्परसंवादी","अंतरसंचालनीय")}</span><span>🔒 <b>DPDP</b> ${L("compliant","अनुपालन","अनुपालन")}</span></div>
+    </div>
+    <div class="hero-art"><div class="hg">${heroIcons.map(s=>`<div class="hero-chip"><img src="icons/${s}.png" alt="" loading="lazy"><b>${lname(s)}</b></div>`).join("")}</div></div>
+  </section></div>
+  <div class="lwrap"><div class="lstats">${[["36",L("districts","जिल्हे","जिले")],["3.2M","ABHA"],["24×7","SAMVAAD"],["₹4,250 Cr",L("outlay","खर्च","परिव्यय")]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
+  <div class="lwrap"><section class="sec" style="padding-top:6px"><div class="sec-head"><span class="eyebrow2">● ${L("Connected ecosystem","जोडलेली परिसंस्था","जुड़ा हुआ परिवेश")}</span><h2>${L("One platform,","एकच मंच,","एक ही मंच,")} <span class="grad">${L("many services.","अनेक सेवा.","अनेक सेवाएँ।")}</span></h2></div>
+    <div class="eco-grid">${ECO.map(s=>`<div class="eco-chip"><img src="icons/${s}.png" alt="" loading="lazy"></div>`).join("")}</div></section></div>
+  <div class="lwrap" id="lsvc"><section class="sec"><div class="sec-head"><span class="eyebrow2">● ${L("What we offer","आम्ही काय देतो","हम क्या देते हैं")}</span><h2>${L("One platform.","एकच मंच.","एक ही मंच।")} <span class="grad">${L("Every health service.","प्रत्येक आरोग्य सेवा.","हर स्वास्थ्य सेवा।")}</span></h2><p>${L("From ABHA and doctors to medicines, labs, schemes and records — for every citizen in every district.","ABHA व डॉक्टरांपासून औषधे, लॅब, योजना व अभिलेखांपर्यंत — प्रत्येक जिल्ह्यातील प्रत्येक नागरिकासाठी.","ABHA व डॉक्टरों से लेकर दवाएँ, लैब, योजनाएँ व रिकॉर्ड तक — हर जिले के हर नागरिक के लिए।")}</p></div>
+    <div class="lsvc-grid">${LSVC.map(s=>`<button class="lsvc go-login"><span class="ic-wrap"><img src="icons/${s[0]}.png" alt="" loading="lazy"></span><b>${L(s[1],s[2],s[3])}</b></button>`).join("")}</div></section></div>
+  <div class="lwrap" id="lfeat"><section class="sec"><div class="sec-head"><span class="eyebrow2">● ${L("Why PRAGATI","का PRAGATI","PRAGATI क्यों")}</span><h2>${L("Built on trust & standards","विश्वास व मानकांवर आधारित","विश्वास व मानकों पर आधारित")}</h2></div>
+    <div class="lfeat">${[["citizen-phr-app",L("One record, everywhere","एकच अभिलेख, सर्वत्र","एक रिकॉर्ड, हर जगह"),L("Your ABHA-linked health record follows you across every facility — primary to tertiary.","तुमचा ABHA अभिलेख प्रत्येक संस्थेत तुमच्यासोबत — प्राथमिक ते तृतीय.","आपका ABHA-लिंक्ड स्वास्थ्य रिकॉर्ड हर संस्था में आपके साथ — प्राथमिक से तृतीय तक।")],["hie-interoperability-engine",L("Fully interoperable","पूर्ण परस्परसंवादी","पूर्ण अंतरसंचालनीय"),L("ABDM-compliant (FHIR R4 / HL7). Works with NP-NCD, e-Sushrut, Nikshay and more.","ABDM-सुसंगत (FHIR R4 / HL7). NP-NCD, e-Sushrut, Nikshay शी जोडलेले.","ABDM-अनुपालित (FHIR R4 / HL7). NP-NCD, e-Sushrut, Nikshay से जुड़ा।")],["security-compliance-blockchain",L("Secure & private","सुरक्षित व खाजगी","सुरक्षित व निजी"),L("DPDP Act compliant — consent-based, encrypted and auditable health data.","DPDP कायदा अनुपालन — संमती-आधारित, encrypted व auditable डेटा.","DPDP अधिनियम अनुपालन — सहमति-आधारित, encrypted व auditable डेटा।")],["command-centre",L("24×7 SAMVAAD","24×7 संवाद","24×7 संवाद"),L("Real-time command centre — 104/102/108 helplines, ambulances and grievances.","रिअल-टाइम कमांड सेंटर — 104/102/108, रुग्णवाहिका व तक्रारी.","रियल-टाइम कमांड सेंटर — 104/102/108, एम्बुलेंस व शिकायतें।")]].map(f=>`<div class="card"><img src="icons/${f[0]}.png" alt="" loading="lazy"><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("")}</div></section></div>
+  <div class="lwrap lcta-wrap" id="lcta"><div class="lcta"><h2>${L("Ready to get started?","सुरू करायला तयार?","शुरू करने के लिए तैयार?")}</h2><p>${L("Sign in with your role, or register with ABHA, to access the platform.","तुमच्या भूमिकेने साइन इन करा किंवा ABHA ने नोंदणी करा.","अपनी भूमिका से साइन इन करें या ABHA से पंजीकरण करें।")}</p><button class="btn lg go-login">${L("Login / Register","लॉगिन / नोंदणी","लॉगिन / पंजीकरण")} →</button></div></div>`;
+ const OBJ=[
+  [L("Universalise NCD prevention, screening, early diagnosis and treatment across Maharashtra.","संपूर्ण महाराष्ट्रात NCD प्रतिबंध, तपासणी, लवकर निदान व उपचार सर्वांपर्यंत पोहोचवणे.","पूरे महाराष्ट्र में NCD रोकथाम, जाँच, शीघ्र निदान व उपचार सबतक पहुँचाना।")],
+  [L("Reduce premature NCD deaths and patients' out-of-pocket expenditure (OOPE).","अकाली NCD मृत्यू व रुग्णांचा थेट आरोग्य खर्च (OOPE) कमी करणे.","असमय NCD मृत्यु व मरीज़ के प्रत्यक्ष खर्च (OOPE) को घटाना।")],
+  [L("Build a digital, interoperable health system via the Maharashtra Health Technology Mission.","महाराष्ट्र आरोग्य तंत्रज्ञान अभियानातून डिजिटल, परस्परसंवादी आरोग्य प्रणाली उभारणे.","महाराष्ट्र स्वास्थ्य तकनीक मिशन से डिजिटल, अंतरसंचालनीय स्वास्थ्य प्रणाली बनाना।")],
+  [L("Ensure a continuum of care from primary to secondary and tertiary facilities.","प्राथमिक ते द्वितीय व तृतीय संस्थांपर्यंत सलग काळजी सुनिश्चित करणे.","प्राथमिक से द्वितीय व तृतीय संस्थाओं तक सतत देखभाल सुनिश्चित करना।")],
+  [L("Strengthen existing secondary facilities and build new, high-quality hospitals.","विद्यमान द्वितीय संस्था बळकट करून नवी दर्जेदार रुग्णालये उभारणे.","मौजूदा द्वितीय संस्थाओं को मज़बूत कर नए गुणवत्तापूर्ण अस्पताल बनाना।")],
+  [L("Drive community participation and prevention through SBCC.","SBCC द्वारे लोकसहभाग व प्रतिबंधात्मक जनजागृती वाढवणे.","SBCC के ज़रिए जनभागीदारी व रोकथाम-जागरूकता बढ़ाना।")],
+  [L("Strengthen the health workforce through capacity building and HRH.","क्षमता बांधणी व मनुष्यबळ विकासातून (HRH) आरोग्य कर्मचारी बळकट करणे.","क्षमता-निर्माण व मानव-बल विकास (HRH) से स्वास्थ्य कर्मचारियों को मज़बूत करना।")]
+ ];
+ const COMP=[
+  ["non-communicable-diseases-np-ncd",L("NCD services","NCD सेवा","NCD सेवाएँ"),L("Prevention, screening, diagnosis, treatment and follow-up for hypertension, diabetes, cancers, COPD, CKD, sickle cell and mental health.","उच्च रक्तदाब, मधुमेह, कर्करोग, COPD, CKD, सिकल सेल व मानसिक आरोग्यासाठी प्रतिबंध, तपासणी, निदान, उपचार व पाठपुरावा.","उच्च रक्तचाप, मधुमेह, कैंसर, COPD, CKD, सिकल सेल व मानसिक स्वास्थ्य के लिए रोकथाम, जाँच, निदान, उपचार व अनुवर्तन।")],
+  ["hie-interoperability-engine",L("Digital health (HTM)","डिजिटल आरोग्य (HTM)","डिजिटल स्वास्थ्य (HTM)"),L("ABDM-compliant records, ABHA, FHIR R4 / HL7 exchange and the SAMVAAD command centre.","ABDM-सुसंगत अभिलेख, ABHA, FHIR R4 / HL7 देवाणघेवाण व संवाद नियंत्रण केंद्र.","ABDM-अनुपालित रिकॉर्ड, ABHA, FHIR R4 / HL7 आदान-प्रदान व संवाद कमांड सेंटर।")],
+  ["government-hospitals",L("Infrastructure","पायाभूत सुविधा","अवसंरचना"),L("Strengthened secondary facilities, new hospitals, diagnostics, labs and equipment.","बळकट द्वितीय संस्था, नवी रुग्णालये, निदान, प्रयोगशाळा व उपकरणे.","मज़बूत द्वितीय संस्थाएँ, नए अस्पताल, निदान, प्रयोगशालाएँ व उपकरण।")],
+  ["immunization-records",L("SBCC & capacity","SBCC व क्षमता","SBCC व क्षमता"),L("Social & behaviour change communication, training and human resources for health.","सामाजिक व वर्तन बदल संवाद, प्रशिक्षण व आरोग्य मनुष्यबळ.","सामाजिक व व्यवहार-परिवर्तन संचार, प्रशिक्षण व स्वास्थ्य मानव-बल।")]
+ ];
+ const ABOUT=`
+  <div class="lwrap"><section class="sec">
+    <div class="sec-head"><span class="eyebrow2">● ${L("About PRAGATI","PRAGATI विषयी","PRAGATI के बारे में")}</span><h2>${L("A comprehensive health reform","एक सर्वसमावेशक आरोग्य सुधारणा","एक व्यापक स्वास्थ्य सुधार")} <span class="grad">${L("for Maharashtra","महाराष्ट्रासाठी","महाराष्ट्र के लिए")}</span></h2></div>
+    <p class="about-lead">${L("PRAGATI is an ADB-assisted public-health reform (2026–2031) by the Public Health Department, Government of Maharashtra. It universalises non-communicable disease (NCD) services and builds a digital, interoperable health system through the Maharashtra Health Technology Mission.","PRAGATI हे सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन यांचे ADB-सहाय्यित आरोग्य सुधारणा अभियान (2026–2031) आहे. हे असंसर्गजन्य आजार (NCD) सेवा सर्वांपर्यंत पोहोचवते व महाराष्ट्र आरोग्य तंत्रज्ञान अभियानातून डिजिटल, परस्परसंवादी आरोग्य प्रणाली उभारते.","PRAGATI सार्वजनिक स्वास्थ्य विभाग, महाराष्ट्र शासन का ADB-सहायित स्वास्थ्य सुधार अभियान (2026–2031) है। यह ग़ैर-संचारी रोग (NCD) सेवाओं को सबतक पहुँचाता है और महाराष्ट्र स्वास्थ्य तकनीक मिशन के ज़रिए डिजिटल, अंतरसंचालनीय स्वास्थ्य प्रणाली बनाता है।")}</p>
+    <div class="lstats" style="margin-bottom:30px">${[["₹4,250 Cr",L("outlay","खर्च","परिव्यय")],["70 : 30",L("ADB : State","ADB : राज्य","ADB : राज्य")],["36",L("districts","जिल्हे","जिले")],["2026–31",L("mission period","अभियान कालावधी","मिशन अवधि")]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+    <div class="sec-head" style="margin-bottom:16px"><h2 style="font-size:24px">${L("Objectives","उद्दिष्टे","उद्देश्य")}</h2></div>
+    <div class="obj-list">${OBJ.map((o,i)=>`<div class="obj-item"><div class="n">${i+1}</div><p>${o[0]}</p></div>`).join("")}</div>
+    <div class="sec-head" style="margin:38px auto 16px"><h2 style="font-size:24px">${L("Components","घटक","घटक")}</h2></div>
+    <div class="lfeat">${COMP.map(c=>`<div class="card"><img src="icons/${c[0]}.png" alt="" loading="lazy"><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div>
+    <p class="about-lead" style="margin-top:30px">${L("Implementing agency: Health Services Commissionerate, Public Health Department, Government of Maharashtra — with the Maharashtra Health Technology Mission and ABDM.","अंमलबजावणी यंत्रणा: आरोग्य सेवा आयुक्तालय, सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन — महाराष्ट्र आरोग्य तंत्रज्ञान अभियान व ABDM सह.","कार्यान्वयन एजेंसी: स्वास्थ्य सेवा आयुक्तालय, सार्वजनिक स्वास्थ्य विभाग, महाराष्ट्र शासन — महाराष्ट्र स्वास्थ्य तकनीक मिशन व ABDM के साथ।")}</p>
+  </section></div>`;
+ const HL=[
+  ["104",L("Health advice","आरोग्य सल्ला","स्वास्थ्य सलाह"),L("Free medical advice & counselling","मोफत वैद्यकीय सल्ला व समुपदेशन","मुफ़्त चिकित्सा सलाह व परामर्श")],
+  ["102",L("Free ambulance","मोफत रुग्णवाहिका","मुफ़्त एम्बुलेंस"),L("For pregnant women & children","गर्भवती महिला व बालकांसाठी","गर्भवती महिलाओं व बच्चों के लिए")],
+  ["108",L("Emergency ambulance","आपत्कालीन रुग्णवाहिका","आपातकालीन एम्बुलेंस"),L("Medical, police & fire emergencies","वैद्यकीय, पोलीस व अग्निशमन आपत्काल","चिकित्सा, पुलिस व अग्नि आपातकाल")],
+  ["112",L("Emergency helpline","आपत्कालीन हेल्पलाईन","आपातकालीन हेल्पलाइन"),L("National all-in-one emergency number","राष्ट्रीय एकत्रित आपत्कालीन क्रमांक","राष्ट्रीय एकीकृत आपातकालीन नंबर")]
+ ];
+ const CONTACT=`
+  <div class="lwrap"><section class="sec">
+    <div class="sec-head"><span class="eyebrow2">● ${L("24×7 SAMVAAD support","24×7 संवाद सहाय्य","24×7 संवाद सहायता")}</span><h2>${L("Get in touch","संपर्क साधा","संपर्क करें")}</h2><p>${L("Reach the right health service, or send us a message — our SAMVAAD command centre runs round the clock.","योग्य आरोग्य सेवेपर्यंत पोहोचा किंवा आम्हाला संदेश पाठवा — आमचे संवाद नियंत्रण केंद्र चोवीस तास कार्यरत आहे.","सही स्वास्थ्य सेवा तक पहुँचें या हमें संदेश भेजें — हमारा संवाद कमांड सेंटर चौबीसों घंटे कार्यरत है।")}</p></div>
+    <div class="contact-grid">
+      <div>
+        <div class="hl-row">${HL.map(h=>`<div class="hl-card"><div class="hl-num">${h[0]}</div><div><b>${h[1]}</b><small>${h[2]}</small></div></div>`).join("")}</div>
+        <div class="card pad" style="margin-top:14px"><h3 style="margin:0 0 8px">${L("Office","कार्यालय","कार्यालय")}</h3>
+          <div class="office-row"><span class="ic">🏛</span><div>${L("Health Services Commissionerate, Public Health Department","आरोग्य सेवा आयुक्तालय, सार्वजनिक आरोग्य विभाग","स्वास्थ्य सेवा आयुक्तालय, सार्वजनिक स्वास्थ्य विभाग")}<br><span class="hint">${L("Government of Maharashtra · Mumbai / Pune","महाराष्ट्र शासन · मुंबई / पुणे","महाराष्ट्र शासन · मुंबई / पुणे")}</span></div></div>
+          <div class="office-row"><span class="ic">🕑</span><div>${L("SAMVAAD command centre — open 24×7","संवाद नियंत्रण केंद्र — 24×7 कार्यरत","संवाद कमांड सेंटर — 24×7 कार्यरत")}</div></div>
+          <div class="office-row"><span class="ic">🔗</span><div>ABDM · ABHA · FHIR R4 · DPDP ${L("compliant","अनुपालन","अनुपालन")}</div></div>
+        </div>
+      </div>
+      <div class="card pad"><h3 style="margin:0 0 4px">${L("Send a message","संदेश पाठवा","संदेश भेजें")}</h3><p class="hint" style="margin:0">${L("We'll route your query to the right desk.","आम्ही तुमची विचारणा योग्य विभागाकडे पाठवू.","हम आपकी पूछताछ सही विभाग तक पहुँचाएँगे।")}</p>
+        <form class="cform" id="cform">
+          <label>${L("Full name","पूर्ण नाव","पूरा नाम")}</label><input id="cf_name" required>
+          <label>${L("Email or mobile","ईमेल किंवा मोबाइल","ईमेल या मोबाइल")}</label><input id="cf_contact" required>
+          <label>${L("Subject","विषय","विषय")}</label><input id="cf_subj">
+          <label>${L("Message","संदेश","संदेश")}</label><textarea id="cf_msg" required></textarea>
+          <button class="btn" type="submit" style="margin-top:14px;width:100%">${L("Send message","संदेश पाठवा","संदेश भेजें")} →</button>
+          <div id="cf_note"></div>
+        </form>
+      </div>
+    </div>
+  </section></div>`;
+ $("#landingBody").innerHTML=(lview==="about"?ABOUT:lview==="contact"?CONTACT:HOME)+FOOT;
+ $("#landing").querySelectorAll(".go-login").forEach(b=>b.onclick=(e)=>{if(e&&e.preventDefault)e.preventDefault();showLogin()});
+ $("#landing").querySelectorAll("[data-go]").forEach(a=>a.onclick=(e)=>{e.preventDefault();landTo(a.dataset.go)});
+ const cf=document.getElementById("cform");
+ if(cf)cf.onsubmit=(e)=>{e.preventDefault();const n=(document.getElementById("cf_name").value||"").trim();document.getElementById("cf_note").innerHTML=`<div class="cnote">✓ ${L("Thank you","धन्यवाद","धन्यवाद")}${n?", "+esc(n):""} — ${L("your message has been received.","तुमचा संदेश प्राप्त झाला.","आपका संदेश प्राप्त हुआ।")}</div>`;cf.reset();};
+}
+function landTo(v){if(v==="svc"||v==="feat"){lview="home";buildLanding();const t=document.getElementById(v==="feat"?"lfeat":"lsvc");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return;}lview=v;buildLanding();try{$("#landing").scrollTop=0}catch(e){}try{window.scrollTo(0,0)}catch(e){}}
+function showLanding(){scr="landing";lview="home";$("#protoRibbon").style.display="block";setProtoRibbon();$("#landing").style.display="block";$("#login").style.display="none";$("#app").style.display="none";buildLanding();try{$("#landing").scrollTop=0}catch(e){}snap()}
+function showLogin(){scr="login";$("#protoRibbon").style.display="block";setProtoRibbon();$("#landing").style.display="none";$("#login").style.display="flex";$("#app").style.display="none";buildLogin();snap()}
+
+/* ---------- login ---------- */
+let LV={step:"roles",role:null,otp:false};
+function brandArt(){return `<svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <circle cx="332" cy="52" r="124" fill="#ffffff" opacity="0.07"/><circle cx="60" cy="256" r="98" fill="#ffffff" opacity="0.05"/>
+ <circle cx="300" cy="58" r="5" fill="#fff" opacity=".5"/><circle cx="296" cy="236" r="6" fill="#fff" opacity=".4"/><circle cx="52" cy="110" r="4" fill="#fff" opacity=".5"/>
+ <rect x="50" y="78" width="238" height="150" rx="20" fill="#ffffff" opacity="0.96"/>
+ <rect x="70" y="100" width="52" height="46" rx="11" fill="#0b6b5e" opacity="0.14"/>
+ <path d="M84 123 h24 M96 111 v24" stroke="#0b6b5e" stroke-width="5.5" stroke-linecap="round"/>
+ <rect x="138" y="104" width="122" height="11" rx="5.5" fill="#0b6b5e" opacity="0.26"/>
+ <rect x="138" y="124" width="90" height="9" rx="4.5" fill="#0b6b5e" opacity="0.16"/>
+ <text x="70" y="214" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0b6b5e" opacity="0.5">ABHA ••••-••••-2201</text>
+ <path d="M70 182 h40 l8 -18 l12 36 l10 -26 l7 11 h99" stroke="#0e8375" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <g stroke="#ffffff" stroke-width="2.4" opacity="0.85"><line x1="330" y1="96" x2="366" y2="120"/><line x1="330" y1="96" x2="322" y2="152"/><line x1="366" y1="120" x2="360" y2="162"/><line x1="322" y1="152" x2="360" y2="162"/></g>
+ <g fill="#ffffff"><circle cx="330" cy="96" r="8"/><circle cx="366" cy="120" r="6"/><circle cx="322" cy="152" r="6"/><circle cx="360" cy="162" r="5"/></g>
+</svg>`}
+function buildLogin(){
+ setProtoRibbon();
+ $("#lb_art").innerHTML=brandArt();
+ $("#lg_brandsub").textContent=L("Public Healthcare Reimagined · Government of Maharashtra","सार्वजनिक आरोग्य पुनर्कल्पित · महाराष्ट्र शासन","सार्वजनिक स्वास्थ्य पुनर्कल्पित · महाराष्ट्र शासन");
+ $("#lg_eyebrow").textContent=L("ADB-assisted · 2026–2031 · Public Health Department","ADB सहाय्यित · 2026–2031 · सार्वजनिक आरोग्य विभाग","ADB सहायित · 2026–2031 · सार्वजनिक स्वास्थ्य विभाग");
+ $("#lg_lead").innerHTML=L("An ABDM-interoperable platform for NCD services and the Maharashtra Health Technology Mission.","NCD सेवा आणि Maharashtra Health Technology Mission साठी ABDM-परस्परसंवादी मंच.","NCD सेवाओं और Maharashtra Health Technology Mission के लिए ABDM-अंतरसंचालनीय मंच।");
+ const vit=[["₹4,250 Cr",L("Project outlay","प्रकल्प खर्च","परियोजना व्यय")],["70 : 30",L("ADB : State","ADB : राज्य","ADB : राज्य")],["36",L("Districts","जिल्हे","जिले")],["5",L("New hospitals","नवीन रुग्णालये","नए अस्पताल")],["2026–31",L("5-year mission","5-वर्षीय अभियान","5-वर्षीय मिशन")]];
+ $("#lg_vitals").innerHTML=vit.map(v=>`<div><b>${v[0]}</b><span>${v[1]}</span></div>`).join("");
+ $("#lg_partners").textContent=L("Government of Maharashtra · Public Health Department · Asian Development Bank · ABDM","महाराष्ट्र शासन · सार्वजनिक आरोग्य विभाग · Asian Development Bank · ABDM","महाराष्ट्र शासन · सार्वजनिक स्वास्थ्य विभाग · Asian Development Bank · ABDM");
+ document.querySelectorAll("#langseg1 button, #langseg2 button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ renderLoginRight();
+}
+function roleGroupsHTML(){const groups={};Object.entries(ROLES).forEach(([k,r])=>{(groups[r.g]=groups[r.g]||[]).push([k,r])});
+ return GROUPS.map((g,gi)=>`<div class="role-group"><h3>${L(g.en,g.mr,g.hi)}</h3><div class="role-grid">${(groups[gi]||[]).map(([k,r])=>`<button class="role-btn" data-role="${k}" style="--h:${HUE[GHUE[gi]]||HUE.slate}"><div class="ri">${r.ini}</div><div><b>${esc(L(r.le,r.lm,r.lh))}</b><small>${esc(r.fac)}</small><div class="tier">${L(r.tier.en,r.tier.mr,r.tier.hi)}</div></div></button>`).join("")}</div></div>`).join("");}
+function renderLoginRight(){const R=$("#loginRight");
+ if(LV.step==="roles"){
+   R.innerHTML=`<h2 class="panel-title">${L("Sign in","साइन इन","साइन इन")}</h2><p class="panel-sub">${L("Select your role to continue. Secure ABHA / HPR sign-in with a one-time password.","पुढे जाण्यासाठी तुमची भूमिका निवडा. ABHA / HPR व OTP द्वारे सुरक्षित प्रवेश.","जारी रखने के लिए अपनी भूमिका चुनें। ABHA / HPR व OTP द्वारा सुरक्षित प्रवेश।")}</p>`+roleGroupsHTML();
+   R.querySelectorAll(".role-btn").forEach(b=>b.onclick=()=>{LV.step="otp";LV.role=b.dataset.role;LV.otp=false;renderLoginRight();R.scrollTop=0});
+ } else {
+   const r=ROLES[LV.role];const isCit=r.g===0;
+   const idl=isCit?L("ABHA number / mobile","ABHA क्रमांक / मोबाइल","ABHA नंबर / मोबाइल"):L("HPR ID / mobile","HPR ID / मोबाइल","HPR ID / मोबाइल");
+   const idv=isCit?r.fac.replace("ABHA ",""):"HPR-MH-"+String(44000+((LV.role.length*37)%5000));
+   R.innerHTML=`<button class="link-back" id="otp_back">← ${L("All roles","सर्व भूमिका","सभी भूमिकाएँ")}</button>
+     <div class="otp-role" style="--h:${HUE[GHUE[r.g]]||HUE.slate}"><div class="ri">${r.ini}</div><div><b>${esc(L(r.le,r.lm,r.lh))}</b><div class="hint">${esc(r.fac)}</div></div></div>
+     ${!LV.otp?`<h2 class="panel-title">${L("Verify your identity","तुमची ओळख पडताळा","अपनी पहचान सत्यापित करें")}</h2><p class="panel-sub">${L("A one-time password will be sent to your registered mobile (ABDM).","नोंदणीकृत मोबाइलवर OTP पाठवली जाईल (ABDM).","पंजीकृत मोबाइल पर OTP भेजा जाएगा (ABDM)।")}</p>
+       <div class="otp-wrap"><div class="field"><label>${idl}</label><input id="otp_id" value="${idv}"/></div><button class="btn block" id="otp_get">${L("Get OTP","OTP मिळवा","OTP पाएँ")}</button></div>`
+      :`<h2 class="panel-title">${L("Enter OTP","OTP प्रविष्ट करा","OTP दर्ज करें")}</h2>
+       <div class="sent-note"><span class="ic">✓</span>${L("OTP sent to registered mobile ••••2201","नोंदणीकृत मोबाइल ••••2201 वर OTP पाठवली","पंजीकृत मोबाइल ••••2201 पर OTP भेजा गया")}</div>
+       <div class="otp-wrap"><div class="otp-boxes">${[0,1,2,3,4,5].map(i=>`<input maxlength="1" inputmode="numeric" id="ob${i}" value="${[2,4,9,1,0,3][i]}"/>`).join("")}</div>
+       <button class="btn block" id="otp_verify">${L("Verify & Sign in","पडताळा व साइन इन","सत्यापित करें व साइन इन")}</button>
+       <div class="sent-note" style="margin-top:12px">${L("Resend OTP in 0:28","0:28 मध्ये पुन्हा पाठवा","0:28 में फिर भेजें")}</div></div>`}`;
+   $("#otp_back").onclick=()=>{LV.step="roles";renderLoginRight()};
+   const g=$("#otp_get");if(g)g.onclick=()=>{LV.otp=true;renderLoginRight();const f=$("#ob0");f&&f.focus()};
+   const v=$("#otp_verify");if(v){v.onclick=()=>login(LV.role);
+     for(let i=0;i<6;i++){const b=$("#ob"+i);if(!b)continue;b.oninput=()=>{if(b.value&&i<5)$("#ob"+(i+1)).focus()};b.onkeydown=(e)=>{if(e.key==="Backspace"&&!b.value&&i>0)$("#ob"+(i-1)).focus()}}}
+ }
+}
+function setProtoRibbon(){const e=$("#protoRibbon");if(e)e.innerHTML=`⚠ ${L("Unofficial prototype — not an official Government of Maharashtra service.","अनौपचारिक प्रोटोटाइप — ही महाराष्ट्र शासनाची अधिकृत सेवा नाही.","अनौपचारिक प्रोटोटाइप — यह महाराष्ट्र शासन की आधिकारिक सेवा नहीं है।")}`;}
+function login(role){
+ LV={step:"roles",role:null,otp:false};scr="app";
+ S.role=role;const r=ROLES[role];S.page=r.nav[0];S.patient=null;
+ $("#protoRibbon").style.display="none";
+ $("#landing").style.display="none";$("#login").style.display="none";$("#app").style.display="grid";
+ applyUserChrome();buildNav();render();snap();
+}
+function applyUserChrome(){const r=ROLES[S.role];$("#whoName").textContent=r.name;$("#whoRole").textContent=L(r.le,r.lm,r.lh);$("#facilityLine").textContent=r.fac;$("#avatar").textContent=r.ini;$("#abdmTxt").textContent=L("ABDM · connected","ABDM · जोडलेले","ABDM · जुड़ा हुआ");document.querySelectorAll("#langseg1 button, #langseg2 button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));}
+function logout(){S={role:null,page:null,patient:null};LV={step:"roles",role:null,otp:false};$("#app").style.display="none";showLanding()}
+
+/* ---------- nav ---------- */
+function buildNav(){
+ const nav=ROLES[S.role].nav;const byCat={};nav.forEach(p=>{const c=PG[p].cat;(byCat[c]=byCat[c]||[]).push(p)});
+ let html="";
+ catOrder.forEach(c=>{if(!byCat[c])return;
+  html+=`<div class="nav-sec"><span>${L(CAT[c].en,CAT[c].mr,CAT[c].hi)}</span>${byCat[c].map(p=>{
+   const badge=p==="cmd-calls"?`<span class="badge">3</span>`:p==="referrals"?`<span class="badge">2</span>`:p==="grievances"?`<span class="badge">5</span>`:"";
+   return `<button class="nav-item" data-page="${p}" style="--h:${hueCss(p)}"><span class="ni">${icon(iconOf(p))}</span>${L(PG[p].t.en,PG[p].t.mr,PG[p].t.hi)}${badge}</button>`}).join("")}</div>`;
+ });
+ $("#sidebar").innerHTML=html;
+ $("#sidebar").querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{S.page=b.dataset.page;S.patient=null;closeNav();render();snap()});
+}
+function markActive(){$("#sidebar").querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===S.page))}
+function closeNav(){$("#sidebar").classList.remove("open");$("#backdrop").style.display="none"}
+
+/* ---------- render ---------- */
+function pageHeader(p){const g=PG[p];const tags=(g.tags||[]).map(x=>`<span class="tag">${x}</span>`).join("");
+ return `<div class="ph" style="--h:${hueCss(p)}"><span class="ph-ic${PNGMAP[p]?' haspic':''}">${phIcon(p)}</span><div class="txt"><h1>${L(g.t.en,g.t.mr,g.t.hi)}</h1>${g.s?`<div class="sub">${L(g.s.en,g.s.mr,g.s.hi)}</div>`:""}</div>${tags?`<div class="right">${tags}</div>`:""}</div>`}
+function render(){markActive();const p=S.page,P=document.getElementById("page");
+ P.innerHTML=pageHeader(p)+(VIEWS[p]?VIEWS[p]():`<div class="card pad">—</div>`);
+ if(wire[p])wire[p]();
+ P.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{const t=b.dataset.nav;if(ROLES[S.role].nav.includes(t)){S.page=t;S.patient=null;render();snap()}});
+ document.querySelector("main").scrollTop=0;}
+
+/* ================= VIEWS (body only) ================= */
+const VIEWS={};
+
+VIEWS["ncd-dash"]=()=>`<div class="grid tiles">
+   ${tile(L("Screened today","आज तपासले","आज जाँचे गए"),"1,284",L("<b>+12%</b> vs yesterday","<b>+12%</b> कालच्या तुलनेत","<b>+12%</b> कल की तुलना में"),"good",spark([40,55,48,62,70,66,84]))}
+   ${tile(L("HT / DM positive","HT / DM सकारात्मक","HT / DM पॉज़िटिव"),"96",L("Newly flagged · auto-referred","नवीन चिन्हांकित · स्वयं-संदर्भ","नव-चिह्नित · स्वतः-रेफर"),"warn")}
+   ${tile(L("Referrals pending","प्रलंबित संदर्भ","लंबित रेफरल"),"2",L("Return-linkage awaited","प्रत्यावर्तन प्रतीक्षेत","वापसी-लिंकेज प्रतीक्षित"),"crit")}
+   ${tile(L("Treatment adherence","उपचार पालन","उपचार अनुपालन"),"78%",L("Target ≥ 80%","लक्ष्य ≥ 80%","लक्ष्य ≥ 80%"),"info",spark([70,72,71,74,76,77,78]))}
+  </div>
+  <div class="grid cols-side" style="margin-top:14px">
+   <div class="card"><div class="ch"><h3>${L("Screening by condition — last 30 days","आजारानुसार तपासणी — मागील 30 दिवस","रोग अनुसार जाँच — पिछले 30 दिन")}</h3></div><div class="cb">
+     ${barRows([[L("Hypertension (HT)","उच्च रक्तदाब (HT)","उच्च रक्तचाप (HT)"),6420,"var(--primary)"],[L("Diabetes (DM)","मधुमेह (DM)","मधुमेह (DM)"),5110,"var(--info)"],[L("Oral / Cervical / Breast cancer","मुख / गर्भाशयमुख / स्तन कर्करोग","मुख / गर्भाशय-ग्रीवा / स्तन कैंसर"),2980,"var(--accent)"],[L("COPD / Asthma","COPD / दमा","COPD / दमा"),1740,"var(--warn)"],[L("Mental health","मानसिक आरोग्य","मानसिक स्वास्थ्य"),1210,"var(--good)"],[L("CKD / Sickle cell","CKD / सिकल सेल","CKD / सिकल सेल"),820,"var(--crit)"]])}
+   </div></div>
+   <div class="card"><div class="ch"><h3>${L("Care continuum","उपचार सातत्य","उपचार निरंतरता")}</h3></div><div class="cb">
+     ${funnel([[L("Screened","तपासले","जाँचे गए"),8900],[L("Diagnosed","निदान","निदान"),2140],[L("On treatment","उपचारात","उपचार पर"),1670],[L("Adherent (≥80%)","पालन (≥80%)","अनुपालन (≥80%)"),1301],[L("Controlled","नियंत्रित","नियंत्रित"),910]])}
+   </div></div>
+  </div>`;
+
+VIEWS["screening"]=()=>{const pts=patients();return `<div class="grid cols-side">
+   <div class="card pad"><h3>${L("New screening entry","नवीन तपासणी नोंद","नई जाँच प्रविष्टि")}</h3><p class="hint" style="margin:3px 0 14px">${L("All eligible citizens 30+ — annual HT/DM; cancer every 5 years.","30+ वर्षे सर्व पात्र नागरिक — वार्षिक HT/DM; दर 5 वर्षांनी कर्करोग.","30+ सभी पात्र नागरिक — वार्षिक HT/DM; हर 5 वर्ष में कैंसर।")}</p>
+    <div class="field"><label>${L("Patient (ABHA linked)","रुग्ण (ABHA जोडलेला)","रोगी (ABHA लिंक्ड)")}</label>
+      <select id="sc_pat"><option value="">${L("— new / select —","— नवीन / निवडा —","— नया / चुनें —")}</option>${pts.map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.age}/${p.sex} · ${p.vill}</option>`).join("")}</select></div>
+    <div class="row2"><div class="field"><label>${L("Age","वय","आयु")}</label><input id="sc_age" type="number" value="52"/></div>
+      <div class="field"><label>${L("Sex","लिंग","लिंग")}</label><select id="sc_sex"><option>F</option><option>M</option></select></div></div>
+    <div class="row2"><div class="field"><label>${L("BP — systolic (mmHg)","BP — सिस्टोलिक","BP — सिस्टोलिक (mmHg)")}</label><input id="sc_sys" type="number" value="148"/></div>
+      <div class="field"><label>${L("BP — diastolic","BP — डायस्टोलिक","BP — डायस्टोलिक")}</label><input id="sc_dia" type="number" value="94"/></div></div>
+    <div class="row2"><div class="field"><label>${L("Blood sugar (mg/dL)","रक्तशर्करा (mg/dL)","रक्त शर्करा (mg/dL)")}</label><input id="sc_sug" type="number" value="171"/></div>
+      <div class="field"><label>${L("Reading","वाचन","रीडिंग")}</label><select id="sc_fast"><option>${L("Random (RBS)","रँडम (RBS)","रैंडम (RBS)")}</option><option>${L("Fasting (FBS)","उपाशी (FBS)","उपवास (FBS)")}</option></select></div></div>
+    <div class="field"><label>${L("Cancer screening (every 5 yrs)","कर्करोग तपासणी (दर 5 वर्षांनी)","कैंसर जाँच (हर 5 वर्ष)")}</label>
+      <label class="chk"><input type="checkbox" id="sc_oral"/> ${L("Oral — suspicious lesion","मुख — संशयास्पद जखम","मुख — संदिग्ध घाव")}</label>
+      <label class="chk"><input type="checkbox" id="sc_cerv"/> ${L("Cervical — VIA positive","गर्भाशयमुख — VIA सकारात्मक","गर्भाशय-ग्रीवा — VIA पॉज़िटिव")}</label>
+      <label class="chk"><input type="checkbox" id="sc_breast"/> ${L("Breast — CBE abnormal","स्तन — CBE असामान्य","स्तन — CBE असामान्य")}</label></div>
+    <div class="field"><label>${L("Other NCD flags","इतर NCD चिन्हे","अन्य NCD चिह्न")}</label>
+      <label class="chk"><input type="checkbox" id="sc_copd"/> ${L("COPD / Asthma (→ Spirometry/PFT)","COPD / दमा (→ Spirometry/PFT)","COPD / दमा (→ Spirometry/PFT)")}</label>
+      <label class="chk"><input type="checkbox" id="sc_mh"/> ${L("Mental health — PHQ-9 ≥ 10","मानसिक आरोग्य — PHQ-9 ≥ 10","मानसिक स्वास्थ्य — PHQ-9 ≥ 10")}</label></div>
+    <button class="btn" id="sc_go">🩺 ${L("Evaluate & record","मूल्यांकन व नोंद","मूल्यांकन व दर्ज करें")}</button>
+    <div class="result" id="sc_res"></div>
+   </div>
+   <div><div class="card pad"><h3>${L("How risk is scored","जोखीम कशी ठरते","जोखिम कैसे तय होती है")}</h3>
+     <div class="kv" style="margin-top:10px">
+       <dt>${L("Hypertension","उच्च रक्तदाब","उच्च रक्तचाप")}</dt><dd>${L("≥140/90 raised · ≥160/100 severe","≥140/90 वाढ · ≥160/100 तीव्र","≥140/90 बढ़ा · ≥160/100 गंभीर")}</dd>
+       <dt>${L("Diabetes","मधुमेह","मधुमेह")}</dt><dd>RBS ≥200 · FBS ≥126</dd>
+       <dt>${L("Cancer","कर्करोग","कैंसर")}</dt><dd>${L("any positive → refer","कोणतेही सकारात्मक → संदर्भ","कोई भी पॉज़िटिव → रेफर")}</dd>
+       <dt>COPD</dt><dd>${L("refer for Spirometry / PFT","Spirometry / PFT साठी संदर्भ","Spirometry / PFT हेतु रेफर")}</dd>
+       <dt>${L("Severe case","तीव्र प्रकरण","गंभीर मामला")}</dt><dd>${L("auto-referral + Golden-Hour alert","स्वयं-संदर्भ + Golden-Hour सूचना","स्वतः-रेफरल + Golden-Hour अलर्ट")}</dd>
+     </div></div>
+     <div class="card pad" style="margin-top:14px"><h3>Golden Hour</h3><p class="hint" style="margin-top:6px">${L("Suspected STEMI / Stroke → instant alert to SAMVAAD centre + 108; response time logged.","STEMI / Stroke संशय → SAMVAAD केंद्र + 108 ला तत्काळ सूचना; response-time नोंद.","STEMI / Stroke संदेह → SAMVAAD केंद्र + 108 को तत्काल अलर्ट; response-time दर्ज।")}</p>${pill(L("108 · auto-dispatch","108 · स्वयं-प्रेषण","108 · स्वतः-प्रेषण"),"crit")}</div>
+   </div>
+  </div>`;};
+
+VIEWS["registry"]=()=>{const pts=patients();return `<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn sm" id="reg_add">＋ ${L("New patient","नवीन रुग्ण","नया रोगी")}</button></div>
+  <div class="card"><div class="tbl-wrap"><table><thead><tr><th>${L("Patient","रुग्ण","रोगी")}</th><th>ABHA</th><th>${L("Age/Sex","वय/लिंग","आयु/लिंग")}</th><th>${L("Conditions","आजार","रोग")}</th><th>BP</th><th>${L("Sugar","शर्करा","शर्करा")}</th><th>${L("Adherence","पालन","अनुपालन")}</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+   ${pts.map(p=>`<tr class="click" data-pat="${p.id}"><td><b>${esc(p.name)}</b><div class="mono">${p.vill} · ${p.fac}</div></td>
+     <td class="mono">${p.abha}</td><td class="num">${p.age}/${p.sex}</td>
+     <td>${p.cond.map(condPill).join(" ")}</td><td class="num">${p.bp||"—"}</td><td class="num">${p.sugar||"—"}</td>
+     <td>${p.adh?`<div style="min-width:70px">${miniBar(p.adh)}</div>`:"—"}</td><td>${statusPill(p.status)}</td></tr>`).join("")}
+  </tbody></table></div></div>`;};
+
+VIEWS["ehr"]=()=>{const pts=patients();const p=S.patient?pts.find(x=>x.id===S.patient):pts[0];if(!p)return `<div class="card pad">—</div>`;
+ return `<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn sm ghost" id="ehr_back">← ${L("Registry","नोंदणी","रजिस्ट्री")}</button></div>
+  <div class="grid cols-side">
+   <div>
+    <div class="card pad" style="display:flex;gap:14px;align-items:center"><div class="who av" style="width:54px;height:54px;font-size:18px">${ini(p.name)}</div>
+      <div style="flex:1"><h3 style="font-size:17px">${esc(p.name)}</h3><div class="hint">${p.age}y · ${p.sex} · ${p.vill}</div><div class="mono" style="margin-top:4px">ABHA ${p.abha}</div></div>
+      <div style="text-align:right">${p.cond.map(c=>pill(c,"warn")).join("<br>")}</div></div>
+    <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Care timeline","उपचार कालरेषा","उपचार समयरेखा")}</h3><span class="right pill info">${L("cross-facility","आंतर-संस्था","अंतर-संस्था")}</span></div><div class="cb"><div class="timeline">
+      <div class="tl"><div class="tt">${L("Today · PHC Shirol","आज · PHC Shirol","आज · PHC Shirol")}</div><b>${L("NCD screening","NCD तपासणी","NCD जाँच")} — BP ${p.bp}, ${L("sugar","शर्करा","शर्करा")} ${p.sugar}</b><p>${L("Recorded by","नोंद केली","दर्ज किया")} ${ROLES[S.role].name}. ABDM linked.</p></div>
+      <div class="tl"><div class="tt">18 Dec 2026 · DH Kolhapur</div><b>${L("Specialist consult","तज्ज्ञ सल्ला","विशेषज्ञ परामर्श")} — ${p.cond[0]}</b><p>${L("Rx revised · lab ordered · teleconsult.","औषध सुधारित · लॅब · दूरसल्ला.","दवा संशोधित · लैब · टेली-परामर्श।")}</p></div>
+      <div class="tl"><div class="tt">02 Dec 2026 · AAM Hatkanangle</div><b>${L("Lab — HbA1c, lipid, creatinine","लॅब — HbA1c, lipid, creatinine","लैब — HbA1c, lipid, creatinine")}</b><p>${L("Results pushed to EHR (FHIR).","निकाल EHR मध्ये (FHIR).","परिणाम EHR में (FHIR)।")}</p></div>
+      <div class="tl"><div class="tt">20 Nov 2026 · ${L("Sub-centre (ASHA)","उपकेंद्र (आशा)","उपकेंद्र (आशा)")}</div><b>${L("Community screening + ABHA creation","समुदाय तपासणी + ABHA निर्मिती","समुदाय जाँच + ABHA निर्माण")}</b><p>${L("Enrolled in NP-NCD registry.","NP-NCD नोंदणीत समाविष्ट.","NP-NCD रजिस्ट्री में दर्ज।")}</p></div>
+    </div></div></div>
+   </div>
+   <div>
+    <div class="card pad"><h3>${L("Active prescription","सक्रिय प्रिस्क्रिप्शन","सक्रिय प्रिस्क्रिप्शन")}</h3><div class="kv" style="margin-top:9px"><dt>Amlodipine</dt><dd>5 mg · OD</dd><dt>Metformin</dt><dd>500 mg · BD</dd><dt>${L("Next refill","पुढील रिफिल","अगला रिफिल")}</dt><dd>05 Jan 2027</dd></div><button class="btn sm ghost" style="margin-top:11px">📄 ${L("Digital prescription","डिजिटल प्रिस्क्रिप्शन","डिजिटल प्रिस्क्रिप्शन")}</button></div>
+    <div class="card pad" style="margin-top:14px"><h3>${L("Linked records","जोडलेले अभिलेख","लिंक्ड रिकॉर्ड")}</h3>
+      ${["NP-NCD registry","e-Sushrut OPD/IPD","Lab (FHIR R4)","Insurance — MJPJAY"].map(x=>`<div class="list-row"><div class="av" style="background:var(--info-soft);color:var(--info)">🔗</div><div class="meta"><b>${x}</b></div>${pill(L("linked","जोडलेले","लिंक्ड"),"ok")}</div>`).join("")}</div>
+    <div class="card pad" style="margin-top:14px"><h3>${L("Follow-up","पाठपुरावा","अनुवर्तन")}</h3><div style="margin-top:8px">${pill(L("Call due · 03 Jan","कॉल · 03 Jan","कॉल · 03 Jan"),"warn")} ${pill(L("Adherence","पालन","अनुपालन")+" "+(p.adh||0)+"%","info")}</div></div>
+   </div>
+  </div>`;};
+
+VIEWS["referrals"]=()=>`<div class="grid tiles">${tile(L("Outgoing referrals","बहिर्गामी संदर्भ","बाहरी रेफरल"),"34",L("this week","या आठवड्यात","इस सप्ताह"),"info")}${tile(L("Return-linkage closed","प्रत्यावर्तन पूर्ण","वापसी-लिंकेज पूर्ण"),"28","82%","good")}${tile(L("Pending return","प्रलंबित प्रत्यावर्तन","लंबित वापसी"),"6",L("awaiting feedback","अभिप्राय प्रतीक्षेत","फ़ीडबैक प्रतीक्षित"),"warn")}${tile(L("Golden-Hour alerts","Golden-Hour सूचना","Golden-Hour अलर्ट"),"3","STEMI/Stroke · 108","crit")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Referral tracker","संदर्भ मागोवा","रेफरल ट्रैकर")}</h3></div><div class="tbl-wrap"><table><thead><tr><th>${L("Patient","रुग्ण","रोगी")}</th><th>${L("From","पासून","से")}</th><th>${L("To","कडे","को")}</th><th>${L("Reason","कारण","कारण")}</th><th>${L("Referred","संदर्भित","रेफर किया")}</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+   ${[["Imran Shaikh","PHC Shirol","DH Kolhapur","BP 162/101 · CKD","2d",L("Return pending","प्रत्यावर्तन प्रलंबित","वापसी लंबित"),"warn"],["Ramesh Gaikwad","AAM Hatkanangle","DH Kolhapur","DM uncontrolled","4d",L("Return pending","प्रत्यावर्तन प्रलंबित","वापसी लंबित"),"warn"],["Lata Kamble","Sub-centre Karvir","DH Kolhapur","Breast CBE abnormal","6d",L("Seen · back-referred","तपासले · परत संदर्भ","देखा · वापस-रेफर"),"ok"],["Anil Jadhav","PHC Panhala","GMC Miraj","STEMI · Golden Hour","1h",L("In transit · 108","मार्गावर · 108","मार्ग में · 108"),"crit"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="mono">${r[4]}</td><td>${pill(r[5],r[6])}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+
+VIEWS["mypatients"]=()=>{const pts=patients();return `<div class="card"><div class="cb">${pts.slice(0,5).map(p=>`<div class="list-row"><div class="av">${ini(p.name)}</div><div class="meta"><b>${esc(p.name)}</b><small>${p.age}y · ${p.cond.join(", ")} · ${p.vill}</small></div>${statusPill(p.status)}<button class="btn sm ghost" data-pat="${p.id}" style="margin-left:6px">${L("Open","उघडा","खोलें")}</button></div>`).join("")}</div></div>`};
+VIEWS["homevisits"]=()=>`<div class="grid tiles">${tile(L("Visits scheduled","नियोजित भेटी","निर्धारित भेंट"),"7",L("today","आज","आज"),"info")}${tile(L("Palliative — active","उपशामक — सक्रिय","उपशामक — सक्रिय"),"18",L("home-based","गृहआधारित","गृह-आधारित"),"good")}${tile(L("HPV vaccination due","HPV लसीकरण बाकी","HPV टीकाकरण शेष"),"12",L("girls 12–13y","12–13 वर्षे मुली","12–13 वर्ष की लड़कियाँ"),"warn")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Today's route","आजचा मार्ग","आज का मार्ग")}</h3></div><div class="cb">
+  ${[["Vithabai Kamble, 78",L("Palliative · bed-bound","उपशामक · अंथरुणाला खिळलेली","उपशामक · शय्याग्रस्त"),"Shirol"],[L("Baby of Sunita (12y)","सुनिताची मुलगी (12y)","सुनीता की बेटी (12y)"),"HPV dose-1","Shirol"],["Ramchandra Patil, 69",L("BP follow-up","BP पाठपुरावा","BP अनुवर्तन"),"Jaysingpur"]].map(r=>`<div class="list-row"><div class="av" style="background:var(--accent-soft);color:var(--accent)">🏠</div><div class="meta"><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></div>${pill(L("pending","प्रलंबित","लंबित"),"warn")}</div>`).join("")}
+  </div></div>`;
+
+VIEWS["telemed"]=()=>`<div class="grid tiles">${tile(L("Consults today","आजचे सल्ले","आज के परामर्श"),"42",L("hub-and-spoke","hub-and-spoke","hub-and-spoke"),"info")}${tile(L("Tele-radiology","टेली-रेडिओलॉजी","टेली-रेडियोलॉजी"),"9",L("reports pending","अहवाल प्रलंबित","रिपोर्ट लंबित"),"warn")}${tile(L("AI screening","AI तपासणी","AI जाँच"),"316",L("retina / X-ray","रेटिना / X-ray","रेटिना / X-ray"),"good")}${tile(L("Avg. wait","सरासरी प्रतीक्षा","औसत प्रतीक्षा"),"6m",L("↓ from 14m","↓ 14m वरून","↓ 14m से"),"good")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Consult queue","सल्ला रांग","परामर्श कतार")}</h3><span class="right">${pill("CDSS on","ok")}</span></div><div class="cb">
+   ${[["Sunita Patil",L("Hypertension review","उच्च रक्तदाब आढावा","उच्च रक्तचाप समीक्षा"),"PHC Shirol → Physician",L("waiting","प्रतीक्षेत","प्रतीक्षारत"),"warn"],["Vijay More","Type-1 DM · endo","PHC → Endocrinologist",L("in call","कॉलमध्ये","कॉल में"),"ok"],["X-ray #R-8821",L("Tele-radiology","टेली-रेडिओलॉजी","टेली-रेडियोलॉजी"),"AAM → Radiologist",L("reporting","अहवाल","रिपोर्टिंग"),"warn"]].map(r=>`<div class="list-row"><div class="av" style="background:var(--info-soft);color:var(--info)">📡</div><div class="meta"><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></div>${pill(r[3],r[4])}</div>`).join("")}
+  </div></div>`;
+VIEWS["lab"]=()=>`<div class="card"><div class="tbl-wrap"><table><thead><tr><th>${L("Order","ऑर्डर","ऑर्डर")}</th><th>${L("Patient","रुग्ण","रोगी")}</th><th>${L("Test","चाचणी","परीक्षण")}</th><th>${L("Result","निकाल","परिणाम")}</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+   ${[["L-9921","Ramesh Gaikwad","HbA1c","8.9%",L("Critical","गंभीर","गंभीर"),"crit"],["L-9918","Imran Shaikh","Creatinine","2.1 mg/dL",L("High","उच्च","उच्च"),"warn"],["L-9910","Sunita Patil","Lipid profile","—",L("Processing","प्रक्रियेत","प्रक्रियाधीन"),"info"],["L-9902","Vijay More","Fasting glucose","188 mg/dL",L("High","उच्च","उच्च"),"warn"]].map(r=>`<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="num">${r[3]}</td><td>${pill(r[4],r[5])}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+VIEWS["pharmacy"]=()=>`<div class="grid tiles">${tile(L("Dispensed today","आज वितरित","आज वितरित"),"207",L("digital Rx","डिजिटल Rx","डिजिटल Rx"),"good")}${tile(L("Low stock","कमी साठा","कम स्टॉक"),"4",L("reorder alert","पुनर्खरेदी सूचना","पुनः-ऑर्डर अलर्ट"),"crit")}${tile(L("Adherence refills","पालन रिफिल","अनुपालन रिफिल"),"88%",L("on-time","वेळेवर","समय पर"),"info")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Essential NCD drug stock","आवश्यक NCD औषध साठा","आवश्यक NCD दवा स्टॉक")}</h3></div><div class="cb">
+   ${[["Amlodipine 5mg",72,"ok"],["Metformin 500mg",54,"ok"],["Telmisartan 40mg",18,"w"],["Insulin (human)",9,"c"],["Salbutamol inhaler",12,"c"]].map(([n,v,s])=>`<div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${n}</span><b class="num">${v} ${L("days","दिवस","दिन")}</b></div><div style="height:7px;background:var(--surface-3);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,v)}%;background:${s==='c'?'var(--crit)':s==='w'?'var(--warn)':'var(--good)'}"></i></div></div>`).join("")}
+  </div></div>`;
+
+VIEWS["interop"]=()=>`<div class="grid tiles">${tile(L("Connected systems","जोडलेल्या प्रणाली","जुड़ी प्रणालियाँ"),"12",L("registries + programs","नोंदण्या + कार्यक्रम","रजिस्ट्री + कार्यक्रम"),"good")}${tile(L("FHIR exchanges / day","FHIR देवाणघेवाण / दिवस","FHIR विनिमय / दिन"),"1.4M",L("real-time","रिअल-टाइम","रिअल-टाइम"),"info")}${tile(L("ABHA linked","ABHA जोडलेले","ABHA लिंक्ड"),"3.2M",L("citizens","नागरिक","नागरिक"),"good")}${tile(L("DPDP consent","DPDP संमती","DPDP सहमति"),"99.6%",L("captured","नोंदवली","दर्ज"),"good")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Integrated registries & portals","एकात्मिक नोंदण्या व पोर्टल्स","एकीकृत रजिस्ट्री व पोर्टल")}</h3><span class="right hint">${L("on one unified system","एकाच संयुक्त प्रणालीवर","एक ही संयुक्त प्रणाली पर")}</span></div><div class="cb"><div class="grid cols-3">
+   ${portals.map(p=>`<div class="card pad" style="box-shadow:none"><div style="display:flex;justify-content:space-between;align-items:start"><b>${p.n}</b>${pill(L(p.v.en,p.v.mr,p.v.hi),p.s==='ok'?"ok":"warn")}</div><div class="hint" style="margin:3px 0 7px">${L(p.d.en,p.d.mr,p.d.hi)}</div><div class="mono">${p.r}</div></div>`).join("")}
+  </div></div></div>
+  <div class="card pad" style="margin-top:14px"><h3>${L("Data flow (ABDM)","डेटा प्रवाह (ABDM)","डेटा प्रवाह (ABDM)")}</h3><div class="flow" style="margin-top:10px"><span class="node">PHC / Field</span><span class="arrow">→</span><span class="node">ABHA + EHR</span><span class="arrow">→</span><span class="node">FHIR R4</span><span class="arrow">→</span><span class="node">HTM backbone</span><span class="arrow">→</span><span class="node">NP-NCD / e-Sushrut</span><span class="arrow">→</span><span class="node">SAMVAAD · Dashboards</span></div></div>
+  <div class="card pad" style="margin-top:14px"><h3>${L("Standards & compliance","मानके व अनुपालन","मानक व अनुपालन")}</h3><div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:7px">${["ABHA","HFR","HPR","FHIR R4","HL7","SNOMED-CT","LOINC","ICD-11","DPDP Act 2023","ABDM M1/M2/M3"].map(s=>pill(s,"info")).join("")}</div></div>`;
+
+VIEWS["programs"]=()=>`<div class="card"><div class="tbl-wrap"><table><thead><tr><th>${L("Program","कार्यक्रम","कार्यक्रम")}</th><th>${L("Scope","व्याप्ती","दायरा")}</th><th>${L("Integration","एकत्रीकरण","एकीकरण")}</th><th>${L("Beneficiaries","लाभार्थी","लाभार्थी")}</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+   ${[["NP-NCD","Hypertension, Diabetes, Cancer","FHIR · live","6.4M screened",L("Active","सक्रिय","सक्रिय"),"ok"],["Nikshay (TB)","TB notification & care","API · live","2.1L",L("Active","सक्रिय","सक्रिय"),"ok"],["RCH","Maternal & child","API · live","4.8L",L("Active","सक्रिय","सक्रिय"),"ok"],["Sickle Cell","Tribal screening","live","3.2L tested",L("Active","सक्रिय","सक्रिय"),"ok"],["Tele-MANAS","Mental health 14416","voice+EHR","88K calls",L("Active","सक्रिय","सक्रिय"),"ok"],["MJPJAY / PM-JAY","Insurance claims","partial","claims only",L("Partial","अंशतः","आंशिक"),"warn"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mono">${r[2]}</td><td class="num">${r[3]}</td><td>${pill(r[4],r[5])}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+
+VIEWS["samvaad"]=()=>`<div class="grid tiles">
+   ${tile(L("Live calls","सुरू कॉल","सक्रिय कॉल"),"37","104 · 102 · 108","info")}
+   ${tile(L("Ambulances active","सक्रिय रुग्णवाहिका","सक्रिय एम्बुलेंस"),"214","108 · GPS","good")}
+   ${tile(L("Emergencies","आपत्कालीन","आपातकाल"),"3","STEMI/Stroke","crit")}
+   ${tile(L("Open grievances","खुल्या तक्रारी","खुली शिकायतें"),"42","SLA 48h","warn")}
+   ${tile(L("Facilities online","संस्था ऑनलाइन","संस्थाएँ ऑनलाइन"),"97.3%",L("CCTV monitored","CCTV निरीक्षण","CCTV निगरानी"),"good")}
+   ${tile(L("Beneficiary satisfaction","लाभार्थी समाधान","लाभार्थी संतुष्टि"),"4.3/5",L("feedback","अभिप्राय","फ़ीडबैक"),"good")}
+  </div>
+  <div class="grid cols-side" style="margin-top:14px">
+   <div class="card"><div class="ch"><h3>${L("State map — district performance","राज्य नकाशा — जिल्हा कामगिरी","राज्य मानचित्र — जिला प्रदर्शन")}</h3><span class="right pill ok">${L("real-time","रिअल-टाइम","रिअल-टाइम")}</span></div><div class="cb"><div class="map-grid">
+     ${districts.map(d=>`<div class="dcell ${d.s==='c'?'c':d.s==='w'?'w':''}"><div class="dn">${d.n}</div><div class="dp num">${d.p}%</div><div class="bar"><i style="width:${d.p}%"></i></div></div>`).join("")}
+   </div></div></div>
+   <div><div class="card"><div class="ch"><h3>${L("Emergency feed","आपत्कालीन फीड","आपातकालीन फ़ीड")}</h3><span class="right pill crit">108</span></div><div class="cb">
+     ${[["STEMI · Anil Jadhav","Panhala → GMC Miraj","08 min"],[L("Stroke · suspected","Stroke · संशयित","Stroke · संदिग्ध"),"Shirol → DH Kolhapur","12 min"],["Trauma · RTA","Ichalkaranji → DH","05 min"]].map(r=>`<div class="list-row"><div class="av" style="background:var(--crit-soft);color:var(--crit)">🚑</div><div class="meta"><b>${r[0]}</b><small>${r[1]}</small></div><span class="pill crit">${r[2]}</span></div>`).join("")}
+   </div></div>
+   <div class="card pad" style="margin-top:14px"><h3>${L("Avg. response time","सरासरी प्रतिसाद काळ","औसत प्रतिक्रिया समय")}</h3>${spark([18,16,15,13,11,10,8])}<div class="hint" style="margin-top:8px">${L("Response time down","प्रतिसाद काळ घटला","प्रतिक्रिया समय घटा")} — <b style="color:var(--good)">18 → 8 min</b></div></div></div>
+  </div>`;
+
+VIEWS["cmd-calls"]=()=>`<div class="grid tiles">${tile(L("In queue","रांगेत","कतार में"),"3",L("avg wait 22s","सरासरी 22s","औसत प्रतीक्षा 22s"),"warn")}${tile(L("Handled today","आज हाताळले","आज निपटाए"),"1,902",L("all lines","सर्व लाईन्स","सभी लाइनें"),"info")}${tile(L("108 dispatched","108 प्रेषित","108 प्रेषित"),"148",L("ambulance","रुग्णवाहिका","एम्बुलेंस"),"good")}${tile("Tele-MANAS","64","14416","good")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Live queue","सुरू रांग","सक्रिय कतार")}</h3></div><div class="cb">
+   ${[["104 "+L("Health info","आरोग्य माहिती","स्वास्थ्य जानकारी"),"Kolhapur","NCD query","0:12","warn"],["108 "+L("Emergency","आपत्कालीन","आपातकाल"),"Panhala","Chest pain · STEMI","live","crit"],["102 "+L("Ambulance","रुग्णवाहिका","एम्बुलेंस"),"Sangli",L("Maternity pickup","प्रसूती","प्रसूति"),"0:40","warn"]].map(r=>`<div class="list-row"><div class="av" style="background:var(--info-soft);color:var(--info)">☎</div><div class="meta"><b>${r[0]} · ${r[1]}</b><small>${r[2]}</small></div>${r[3]==='live'?pill("LIVE","crit"):pill(r[3]+" "+L("waiting","प्रतीक्षेत","प्रतीक्षारत"),"warn")}</div>`).join("")}
+  </div></div>`;
+VIEWS["grievances"]=()=>`<div class="grid tiles">${tile(L("Open","खुल्या","खुली"),"42","","warn")}${tile(L("Breached SLA","SLA भंग","SLA भंग"),"3",">48h","crit")}${tile(L("Resolved (30d)","निवारित (30d)","निवारित (30d)"),"518","94%","good")}</div>
+  <div class="card" style="margin-top:14px"><div class="tbl-wrap"><table><thead><tr><th>ID</th><th>${L("Citizen","नागरिक","नागरिक")}</th><th>${L("Category","प्रकार","श्रेणी")}</th><th>${L("Facility","संस्था","संस्था")}</th><th>${L("Age","कालावधी","अवधि")}</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+   ${[["G-5521",L("Anonymous","निनावी","अनाम"),L("Drug stock-out","औषध संपले","दवा समाप्त"),"PHC Shirol","4h",L("Open","खुली","खुली"),"warn"],["G-5518","R. Patil",L("Long wait time","प्रतीक्षा वेळ","लंबा प्रतीक्षा समय"),"DH Kolhapur","1d",L("In progress","प्रगतीत","प्रगति में"),"info"],["G-5502","S. Khan",L("Referral delay","संदर्भ विलंब","रेफरल विलंब"),"AAM Panhala","3d",L("SLA breached","SLA भंग","SLA भंग"),"crit"],["G-5490","V. More",L("Billing","देयक","बिलिंग"),"DH","6d",L("Resolved","निवारित","निवारित"),"ok"]].map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="mono">${r[4]}</td><td>${pill(r[5],r[6])}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+
+VIEWS["state-dash"]=()=>`<div class="grid tiles">
+   ${tile(L("Population screened","लोकसंख्या तपासली","जनसंख्या जाँची"),"61.2%",L("30+ cohort · target 80%","30+ गट · लक्ष्य 80%","30+ समूह · लक्ष्य 80%"),"info",spark([42,46,51,55,58,60,61]))}
+   ${tile(L("NCD control rate","NCD नियंत्रण दर","NCD नियंत्रण दर"),"54%",L("HT+DM controlled","HT+DM नियंत्रित","HT+DM नियंत्रित"),"warn")}
+   ${tile(L("Cancer screening","कर्करोग तपासणी","कैंसर जाँच"),"2.9M",L("oral/cervix/breast","मुख/गर्भाशय/स्तन","मुख/गर्भाशय/स्तन"),"good")}
+   ${tile(L("OOP expenditure","OOP खर्च","OOP व्यय"),"↓ 18%",L("out-of-pocket","स्वखर्च","स्वयं-व्यय"),"good")}
+   ${tile(L("Digital health records","डिजिटल आरोग्य अभिलेख","डिजिटल स्वास्थ्य रिकॉर्ड"),"3.2M",L("ABHA-linked EHR","ABHA-जोडित EHR","ABHA-लिंक्ड EHR"),"good")}
+   ${tile(L("Palliative coverage","उपशामक व्याप्ती","उपशामक कवरेज"),"71%",L("home-based","गृहआधारित","गृह-आधारित"),"info")}
+  </div>
+  <div class="grid cols-side" style="margin-top:14px">
+   <div class="card"><div class="ch"><h3>${L("District-wise performance","जिल्हानिहाय कामगिरी","जिलावार प्रदर्शन")}</h3></div><div class="cb"><div class="map-grid">${districts.map(d=>`<div class="dcell ${d.s==='c'?'c':d.s==='w'?'w':''}"><div class="dn">${d.n}</div><div class="dp num">${d.p}%</div><div class="bar"><i style="width:${d.p}%"></i></div></div>`).join("")}</div></div></div>
+   <div class="card"><div class="ch"><h3>${L("Budget utilisation","अर्थसंकल्प वापर","बजट उपयोग")}</h3><span class="right hint">₹4,250 Cr · ADB 70:30</span></div><div class="cb">
+     ${barRows([[L("NCD & services (₹1,549.9 Cr)","NCD व सेवा (₹1,549.9 Cr)","NCD व सेवाएँ (₹1,549.9 Cr)"),41,"var(--primary)"],[L("HTM mission (₹1,173 Cr)","HTM mission (₹1,173 Cr)","HTM mission (₹1,173 Cr)"),33,"var(--info)"],[L("Infrastructure (₹1,500 Cr)","पायाभूत सुविधा (₹1,500 Cr)","अवसंरचना (₹1,500 Cr)"),22,"var(--accent)"],["PMU/PIU (₹27 Cr)",55,"var(--warn)"],[L("Manpower (₹147 Cr)","मनुष्यबळ (₹147 Cr)","मानव-बल (₹147 Cr)"),30,"var(--good)"]])}
+   </div></div>
+  </div>`;
+VIEWS["dist-dash"]=()=>`<div class="grid tiles">${tile(L("Facilities","संस्था","संस्थाएँ"),"214","PHC/AAM/UHC/DH","info")}${tile(L("Screened (month)","तपासले (महिना)","जाँचे (माह)"),"84,210","","good")}${tile(L("Referrals","संदर्भ","रेफरल"),"1,204",L("closure 81%","पूर्तता 81%","पूर्ति 81%"),"warn")}${tile(L("Staff vacancies","रिक्त पदे","रिक्त पद"),"37",L("of 594 posts","594 पैकी","594 में से"),"crit")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Block-wise coverage","तालुकानिहाय व्याप्ती","ब्लॉकवार कवरेज")}</h3></div><div class="cb"><div class="map-grid">${["Karvir 92","Shirol 88","Hatkanangle 79","Panhala 71","Gadhinglaj 66","Shahuwadi 61"].map(x=>{const a=x.split(" ");const p=+a[1];return `<div class="dcell ${p<70?'c':p<80?'w':''}"><div class="dn">${a[0]}</div><div class="dp num">${p}%</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join("")}</div></div></div>`;
+VIEWS["fac-dash"]=()=>`<div class="grid tiles">${tile("OPD "+L("today","आज","आज"),"612","","info")}${tile(L("IPD occupancy","IPD भरणा","IPD भराव"),"84%","420/500 "+L("beds","खाटा","बिस्तर"),"warn")}${tile(L("NCD screened","NCD तपासले","NCD जाँचे"),"318","","good")}${tile(L("Drug stock alerts","औषध साठा सूचना","दवा स्टॉक अलर्ट"),"4","","crit")}</div>
+  <div class="grid cols-2" style="margin-top:14px"><div class="card pad"><h3>${L("Staff on duty","कर्तव्यावरील कर्मचारी","ड्यूटी पर कर्मचारी")}</h3><div class="kv" style="margin-top:9px"><dt>${L("Doctors","डॉक्टर","डॉक्टर")}</dt><dd>42 / 48</dd><dt>${L("Nurses","परिचारिका","नर्स")}</dt><dd>168 / 190</dd><dt>CHO/ANM</dt><dd>${L("field","क्षेत्र","क्षेत्र")}</dd><dt>${L("Lab","लॅब","लैब")}</dt><dd>12 / 14</dd></div></div>
+  <div class="card pad"><h3>${L("Service quality","सेवा गुणवत्ता","सेवा गुणवत्ता")}</h3><div style="margin-top:9px">${barRows([[L("Avg wait time","सरासरी प्रतीक्षा","औसत प्रतीक्षा समय"),62,"var(--warn)"],[L("Patient satisfaction","रुग्ण समाधान","रोगी संतुष्टि"),86,"var(--good)"],[L("EHR completeness","EHR पूर्णता","EHR पूर्णता"),91,"var(--primary)"]])}</div></div></div>`;
+VIEWS["facilities"]=()=>VIEWS["hfr"]();
+
+VIEWS["users"]=()=>{
+ const tiers=[["A0",L("Super Admin","सुपर प्रशासक","सुपर प्रशासक"),L("System / HTM","प्रणाली / HTM","सिस्टम / HTM"),"1","Tier 0"],["A1",L("State Program Admin","राज्य कार्यक्रम प्रशासक","राज्य कार्यक्रम प्रशासक"),"NCD + HTM","6","Tier 1"],["A2",L("Command Admin","नियंत्रण प्रशासक","कमांड प्रशासक"),"SAMVAAD","4","Tier 2"],["D3",L("District Admin","जिल्हा प्रशासक","जिला प्रशासक"),"Civil Surgeon / DHO","36","Tier 3"],["F4",L("Facility Admin","संस्था प्रशासक","संस्था प्रशासक"),L("Med. Superintendent","वैद्यकीय अधीक्षक","चिकित्सा अधीक्षक"),"412","Tier 4"]];
+ const ops=[["MO",L("Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"),"2,140"],["CHO","Community Health Officer","3,980"],["ANM","ANM","11,540"],["ASHA","ASHA","62,300"],["Lab",L("Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन"),"1,870"],["Ph",L("Pharmacist","औषध निर्माता","फार्मासिस्ट"),"1,640"],["Sv",L("SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट"),"120"],["GV",L("Governance Viewer","प्रशासन निरीक्षक","गवर्नेंस दर्शक"),"48"]];
+ return `<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn sm" id="usr_add">＋ ${L("Add user","वापरकर्ता जोडा","उपयोगकर्ता जोड़ें")}</button></div>
+  <div class="card"><div class="ch"><h3>${L("Admin tiers","प्रशासन स्तर","प्रशासन स्तर")}</h3></div><div class="cb">
+   ${tiers.map(t=>`<div class="list-row"><div class="av" style="background:var(--primary-soft);color:var(--primary)">${t[0]}</div><div class="meta"><b>${t[1]}</b><small>${t[2]}</small></div><span class="pill info">${t[4]}</span><b class="num" style="margin-left:8px;min-width:46px;text-align:right">${t[3]}</b></div>`).join("")}
+  </div></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Operational logins","कार्यात्मक लॉगिन","कार्यात्मक लॉगिन")}</h3></div><div class="cb">
+   ${ops.map(o=>`<div class="list-row"><div class="av">${o[0]}</div><div class="meta"><b>${o[1]}</b></div><b class="num">${o[2]}</b></div>`).join("")}
+  </div></div>`;
+};
+VIEWS["staff"]=()=>`<div class="card"><div class="tbl-wrap"><table><thead><tr><th>${L("Name","नाव","नाम")}</th><th>${L("Role","भूमिका","भूमिका")}</th><th>HPR ID</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+  ${[["Dr. Amit Kulkarni",L("Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"),"HPR-MH-44210",L("Active","सक्रिय","सक्रिय"),"ok"],["Rekha Jadhav","ANM","HPR-MH-77120",L("Active","सक्रिय","सक्रिय"),"ok"],["Sanjay Patil",L("Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन"),"HPR-MH-33890",L("Active","सक्रिय","सक्रिय"),"ok"],["Ganesh Shinde",L("Pharmacist","औषध निर्माता","फार्मासिस्ट"),"HPR-MH-55001",L("On leave","रजेवर","अवकाश पर"),"warn"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mono">${r[2]}</td><td>${pill(r[3],r[4])}</td></tr>`).join("")}
+ </tbody></table></div></div>`;
+VIEWS["hfr"]=()=>`<div class="grid tiles">${tile(L("Facilities","संस्था","संस्थाएँ"),"12,184",L("registered","नोंदणीकृत","पंजीकृत"),"good")}${tile(L("Verified","पडताळणी","सत्यापित"),"99.1%","","good")}${tile(L("New District Hospitals","नवीन जिल्हा रुग्णालये","नए जिला अस्पताल"),"5","Kolhapur·Nanded·Nagpur·Latur·Pune","info")}</div>
+  <div class="card" style="margin-top:14px"><div class="tbl-wrap"><table><thead><tr><th>HFR ID</th><th>${L("Facility","संस्था","संस्था")}</th><th>${L("Type","प्रकार","प्रकार")}</th><th>${L("District","जिल्हा","जिला")}</th><th>${L("Beds","खाटा","बिस्तर")}</th><th>${L("Status","स्थिती","स्थिति")}</th></tr></thead><tbody>
+  ${[["HFR-MH-00124","District Hospital",L("Secondary","द्वितीय","द्वितीय"),"Kolhapur","500",L("Verified","पडताळणी","सत्यापित"),"ok"],["HFR-MH-00990","District Hospital",L("Secondary","द्वितीय","द्वितीय"),"Nanded","500",L("Verified","पडताळणी","सत्यापित"),"ok"],["HFR-MH-01220","Super-specialty Ref.",L("Tertiary","तृतीय","तृतीय"),"Pune","200",L("Under construction","बांधकामाधीन","निर्माणाधीन"),"warn"],["HFR-MH-04410","Ayushman Arogya Mandir",L("Primary","प्राथमिक","प्राथमिक"),"Hatkanangle","—",L("Verified","पडताळणी","सत्यापित"),"ok"],["HFR-MH-07781","Urban Health Centre",L("Primary","प्राथमिक","प्राथमिक"),"Ichalkaranji","—",L("Verified","पडताळणी","सत्यापित"),"ok"]].map(r=>`<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td class="num">${r[4]}</td><td>${pill(r[5],r[6])}</td></tr>`).join("")}
+ </tbody></table></div></div>`;
+VIEWS["hpr"]=()=>`<div class="grid tiles">${tile(L("Professionals","व्यावसायिक","व्यावसायिक"),"48,902",L("registered","नोंदणीकृत","पंजीकृत"),"good")}${tile(L("Doctors","डॉक्टर","डॉक्टर"),"12,440","","info")}${tile(L("Nurses / ANM","परिचारिका / ANM","नर्स / ANM"),"21,980","","info")}${tile("CHO / ASHA","—",L("field linked","क्षेत्र जोडित","क्षेत्र लिंक्ड"),"good")}</div>
+  <div class="card pad" style="margin-top:14px"><h3>${L("Why HPR matters","HPR का महत्त्वाचे","HPR क्यों ज़रूरी है")}</h3><p class="hint" style="margin-top:6px">${L("Every doctor, nurse and health professional registered in HPR gets authenticated access for digital prescriptions, teleconsults and EHR writes.","प्रत्येक वैद्यकीय अधिकारी, परिचारिका व आरोग्य व्यावसायिक HPR मध्ये नोंदवून digital prescription, teleconsult व EHR writes ला प्रमाणीकरण मिळते.","हर डॉक्टर, नर्स व स्वास्थ्य पेशेवर HPR में पंजीकृत होकर digital prescription, teleconsult व EHR writes के लिए प्रमाणित पहुँच पाता है।")}</p></div>`;
+
+VIEWS["rbac"]=()=>{
+ const mods=[L("NCD Screening","NCD तपासणी","NCD जाँच"),L("Patient EHR","रुग्ण EHR","रोगी EHR"),L("Referrals","संदर्भ","रेफरल"),L("Telemedicine","टेलिमेडिसिन","टेलीमेडिसिन"),"SAMVAAD",L("Interoperability","परस्परसंवाद","अंतरसंचालनीयता"),L("User Mgmt","वापरकर्ता","उपयोगकर्ता"),"HFR/HPR",L("Reports","अहवाल","रिपोर्ट")];
+ const roles=[[L("Citizen","नागरिक","नागरिक"),["-","own","-","req","-","-","-","-","-"]],["ASHA/ANM/CHO",["W","R","W","-","-","-","-","-","-"]],[L("Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"),["W","W","W","W","-","-","-","-","R"]],[L("Specialist","तज्ज्ञ","विशेषज्ञ"),["R","W","W","W","-","-","-","-","R"]],[L("SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट"),["-","R","R","-","W","-","-","-","-"]],[L("Facility Admin","संस्था प्रशासक","संस्था प्रशासक"),["R","R","W","-","-","-","Wf","R","W"]],[L("District Admin","जिल्हा प्रशासक","जिला प्रशासक"),["R","R","R","-","-","R","Wd","R","W"]],[L("State Admin","राज्य प्रशासक","राज्य प्रशासक"),["R","R","R","R","W","W","W","R","W"]],[L("Super Admin","सुपर प्रशासक","सुपर प्रशासक"),["W","W","W","W","W","W","W","W","W"]],[L("Governance","प्रशासन","शासन"),["-","-","-","-","R","R","-","R","R"]]];
+ const cell=(v)=>v==="W"?'<span class="yes">●</span>':v==="R"?'<span class="ro">◐</span>':v==="-"?'<span class="no">·</span>':`<span class="ro">${v}</span>`;
+ return `<div class="card"><div class="tbl-wrap"><table class="matrix"><thead><tr><th>${L("Role \\ Module","भूमिका \\ मॉड्यूल","भूमिका · मॉड्यूल")}</th>${mods.map(m=>`<th>${m}</th>`).join("")}</tr></thead><tbody>
+   ${roles.map(r=>`<tr><td>${r[0]}</td>${r[1].map(cell).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+ </tbody></table></div></div>
+ <p class="hint" style="margin-top:10px">${L("Attribute-based scoping: the same role is limited by facility/district. Super Admin has full access; Governance (Steering/PMU/PIU) sees read-only dashboards.","Attribute-based scoping: एकच भूमिका संस्था/जिल्ह्यानुसार मर्यादित. Super Admin ला पूर्ण प्रवेश; Governance (सुकाणू/PMU/PIU) फक्त read-only.","Attribute-based scoping: एक ही भूमिका संस्था/जिले अनुसार सीमित। Super Admin को पूर्ण पहुँच; Governance (स्टीयरिंग/PMU/PIU) केवल read-only डैशबोर्ड देखता है।")}</p>`;
+};
+VIEWS["reports"]=()=>`<div class="grid cols-3">
+   ${[[L("Population-based screening","लोकसंख्या-आधारित तपासणी","जनसंख्या-आधारित जाँच"),L("Quarterly","त्रैमासिक","त्रैमासिक"),1],[L("NCD control rate","NCD नियंत्रण दर","NCD नियंत्रण दर"),L("Quarterly","त्रैमासिक","त्रैमासिक"),1],[L("Cancer screening/treatment","कर्करोग तपासणी/उपचार","कैंसर जाँच/उपचार"),L("Annual","वार्षिक","वार्षिक"),1],[L("Mental health availability","मानसिक आरोग्य उपलब्धता","मानसिक स्वास्थ्य उपलब्धता"),L("Quarterly","त्रैमासिक","त्रैमासिक"),1],[L("Palliative coverage","उपशामक व्याप्ती","उपशामक कवरेज"),L("Annual","वार्षिक","वार्षिक"),0],[L("Continuum of care","उपचार सातत्य","उपचार निरंतरता"),L("Quarterly","त्रैमासिक","त्रैमासिक"),1],[L("Beneficiary satisfaction","लाभार्थी समाधान","लाभार्थी संतुष्टि"),L("Monthly","मासिक","मासिक"),1],[L("OOP expenditure","OOP खर्च","OOP व्यय"),L("Annual","वार्षिक","वार्षिक"),0],[L("District-wise performance","जिल्हानिहाय कामगिरी","जिलावार प्रदर्शन"),L("Live","थेट","लाइव"),1]].map(r=>`<div class="card pad"><h3 style="font-size:13.5px">${r[0]}</h3><div class="hint" style="margin:4px 0 9px">${r[1]} · KPI</div>${r[2]?pill(L("Export ready","निर्यात तयार","निर्यात तैयार"),"ok"):pill(L("Draft","मसुदा","मसौदा"),"warn")}</div>`).join("")}
+  </div>`;
+
+/* ---- Citizen ---- */
+VIEWS["phr"]=()=>{const p=patients()[0];return svcGridCard(L("Quick services","त्वरित सेवा","त्वरित सेवाएँ"),[["calendar","blue",L("Appointments","भेटी","अपॉइंटमेंट"),L("Book a slot","भेट नोंदवा","स्लॉट बुक करें"),"appointments","health-check-up-at-doorstep"],["video","violet",L("Teleconsult","दूरसल्ला","टेली-परामर्श"),L("See a doctor","डॉक्टर सल्ला","डॉक्टर से मिलें"),"teleconsult","e-consulation-telemedicine"],["heart","rose",L("Health record","आरोग्य अभिलेख","स्वास्थ्य रिकॉर्ड"),"ABHA","phr","citizen-phr-app"],["chat","cyan",L("Assistant","सहाय्यक","सहायक"),L("Ask health Qs","आरोग्य प्रश्न","स्वास्थ्य प्रश्न पूछें"),"chatbot","digital-nurse"]])+`<div class="grid cols-side"><div>
+   <div class="card pad"><h3>${esc(p.name)}</h3><div class="hint">${p.age}y · ${p.sex} · ${p.vill}</div>
+     <div style="margin-top:10px">${p.cond.map(c=>pill(c,"warn")).join(" ")} ${pill("BP "+p.bp,"info")} ${pill(L("Sugar","शर्करा","शर्करा")+" "+p.sugar,"info")}</div></div>
+   <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("My visits","माझ्या भेटी","मेरी भेंट")}</h3></div><div class="cb"><div class="timeline">
+     <div class="tl"><div class="tt">${L("Today","आज","आज")}</div><b>${L("Screening at PHC Shirol","PHC Shirol येथे तपासणी","PHC Shirol में जाँच")}</b><p>${L("BP & sugar recorded.","BP व शर्करा नोंद.","BP व शर्करा दर्ज।")}</p></div>
+     <div class="tl"><div class="tt">18 Dec</div><b>${L("Specialist consult · DH Kolhapur","तज्ज्ञ सल्ला · DH Kolhapur","विशेषज्ञ परामर्श · DH Kolhapur")}</b><p>${L("New prescription.","नवीन प्रिस्क्रिप्शन.","नई प्रिस्क्रिप्शन।")}</p></div></div></div></div>
+  </div><div>
+   <div class="card pad"><h3>${L("Reminders","स्मरणपत्रे","अनुस्मारक")}</h3>${pill(L("Follow-up call · 03 Jan","पाठपुरावा कॉल · 03 Jan","अनुवर्तन कॉल · 03 Jan"),"warn")}<br><br>${pill(L("Medicine refill · 05 Jan","औषध रिफिल · 05 Jan","दवा रिफिल · 05 Jan"),"info")}</div>
+   <div class="card pad" style="margin-top:14px"><h3>${L("Quick actions","त्वरित क्रिया","त्वरित क्रियाएँ")}</h3><div style="display:flex;flex-direction:column;gap:8px;margin-top:9px"><button class="btn ghost sm">📅 ${L("Book appointment","भेट नोंदवा","अपॉइंटमेंट बुक करें")}</button><button class="btn ghost sm">📹 ${L("Start teleconsult","दूरसल्ला सुरू","टेली-परामर्श शुरू करें")}</button><button class="btn ghost sm">💊 ${L("My prescriptions","माझी प्रिस्क्रिप्शन","मेरी प्रिस्क्रिप्शन")}</button></div></div>
+  </div></div>`};
+VIEWS["appointments"]=()=>`<div class="card pad"><div class="row3"><div class="field"><label>${L("Facility","संस्था","संस्था")}</label><select><option>PHC Shirol</option><option>AAM Hatkanangle</option><option>DH Kolhapur</option></select></div><div class="field"><label>${L("Service","सेवा","सेवा")}</label><select><option>${L("NCD follow-up","NCD पाठपुरावा","NCD अनुवर्तन")}</option><option>${L("General OPD","सामान्य OPD","सामान्य OPD")}</option><option>${L("Teleconsult","दूरसल्ला","टेली-परामर्श")}</option></select></div><div class="field"><label>${L("Date","दिनांक","दिनांक")}</label><input type="date"/></div></div><button class="btn">${L("Book slot","वेळ नोंदवा","स्लॉट बुक करें")}</button></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Upcoming","आगामी","आगामी")}</h3></div><div class="cb"><div class="list-row"><div class="av">📅</div><div class="meta"><b>${L("NCD follow-up · PHC Shirol","NCD पाठपुरावा · PHC Shirol","NCD अनुवर्तन · PHC Shirol")}</b><small>03 Jan 2027 · 11:00</small></div>${pill(L("confirmed","निश्चित","पुष्ट"),"ok")}</div></div></div>`;
+VIEWS["teleconsult"]=()=>`<div class="card pad" style="text-align:center;padding:30px 24px"><div style="max-width:220px;margin:0 auto 6px"><svg viewBox="0 0 220 150" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="28" y="18" width="164" height="104" rx="13" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><circle cx="84" cy="60" r="19" fill="var(--primary)" opacity=".16"/><circle cx="84" cy="53" r="8.5" fill="var(--primary)"/><path d="M69 77a15 15 0 0 1 30 0z" fill="var(--primary)"/><path d="M120 48h44M120 61h32M120 74h44" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" opacity=".45"/><rect x="150" y="96" width="30" height="20" rx="5" fill="var(--primary)"/><path d="M160 100v12l9-6z" fill="#fff"/><path d="M96 134h28" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/></svg></div><h3 style="margin-top:8px">${L("Connect to a doctor","डॉक्टरांशी संपर्क","डॉक्टर से जुड़ें")}</h3><p class="hint" style="margin:6px auto 14px;max-width:44ch">${L("Hub-and-spoke telemedicine — consult specialists directly from your PHC. Average wait 6 minutes.","हब-अँड-स्पोक टेलिमेडिसिन — PHC मधून तज्ज्ञांशी थेट संवाद. सरासरी प्रतीक्षा 6 मिनिटे.","हब-एंड-स्पोक टेलीमेडिसिन — अपने PHC से सीधे विशेषज्ञों से परामर्श। औसत प्रतीक्षा 6 मिनट।")}</p><button class="btn">${L("Start video consult","व्हिडिओ सल्ला सुरू","वीडियो परामर्श शुरू करें")}</button></div>`;
+VIEWS["chatbot"]=()=>`<div class="card pad"><div class="chatlog" id="chatlog">
+   <div class="msg bot">${L("Hello! I'm the PRAGATI health assistant. Ask about NCDs, screening, hospitals or medicines.","नमस्कार! मी PRAGATI आरोग्य सहाय्यक. NCD, तपासणी, रुग्णालय किंवा औषधांबद्दल विचारा.","नमस्ते! मैं PRAGATI स्वास्थ्य सहायक हूँ। NCD, जाँच, अस्पताल या दवाओं के बारे में पूछें।")}</div>
+   <div class="msg me">${L("My BP is 148/94, should I worry?","माझा रक्तदाब 148/94 आहे, काळजीचं आहे का?","मेरा BP 148/94 है, क्या चिंता की बात है?")}</div>
+   <div class="msg bot">${L("148/94 indicates Stage-1 hypertension. Please get checked at your nearest PHC — I can schedule a follow-up. Reduce salt and take medication regularly. 🩺","148/94 हा Stage-1 उच्च रक्तदाब दर्शवतो. जवळच्या PHC मध्ये तपासणी करा — मी follow-up शेड्यूल करू शकते. मीठ कमी करा व नियमित औषध घ्या. 🩺","148/94 Stage-1 उच्च रक्तचाप दर्शाता है। कृपया नज़दीकी PHC में जाँच कराएँ — मैं follow-up शेड्यूल कर सकती हूँ। नमक कम करें व नियमित दवा लें। 🩺")}</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px"><input id="chatin" placeholder="${L("Type a message…","संदेश टाइप करा…","संदेश टाइप करें…")}"/><button class="btn" id="chatsend">${L("Send","पाठवा","भेजें")}</button></div></div>`;
+
+/* ---- Project — PRAGATI ---- */
+VIEWS["overview"]=()=>`<div class="card" style="background:linear-gradient(140deg,var(--primary),var(--primary-2));border:0;color:#fff;margin-bottom:14px"><div style="padding:20px">
+    <div style="font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85">Primary Healthcare Reimagined with Advanced Governance & Accessible Technology Integration</div>
+    <h2 style="font-size:23px;margin:9px 0 7px">${L("NCD care + digital health transformation","असंसर्गजन्य आजार + डिजिटल आरोग्य परिवर्तन","NCD देखभाल + डिजिटल स्वास्थ्य परिवर्तन")}</h2>
+    <p style="opacity:.92;max-width:72ch;margin:0;font-size:13.5px">${L("Strengthen primary, secondary and tertiary health services in an integrated way — universalise NCD services and transform the whole health system digitally through the Maharashtra Health Technology Mission.","राज्यातील प्राथमिक, द्वितीय व तृतीय स्तरावरील आरोग्य सेवा एकात्मिक स्वरूपात बळकट करणे — NCD सेवांचे सार्वत्रिकीकरण व Maharashtra Health Technology Mission द्वारे संपूर्ण आरोग्य व्यवस्थेचे डिजिटल परिवर्तन.","राज्य की प्राथमिक, द्वितीय व तृतीय स्तर की स्वास्थ्य सेवाओं को एकीकृत रूप से मज़बूत करना — NCD सेवाओं का सार्वभौमिकरण व Maharashtra Health Technology Mission द्वारा पूरी स्वास्थ्य व्यवस्था का डिजिटल परिवर्तन।")}</p>
+  </div></div>
+  ${svcGridCard(L("Explore the platform","मंच पहा","मंच देखें"),[["activity","rose",L("NCD services","NCD सेवा","NCD सेवाएँ"),null,"ncd-dash","non-communicable-diseases-np-ncd"],["link","violet",L("Interoperability","परस्परसंवाद","अंतरसंचालनीयता"),"ABDM","interop","hie-interoperability-engine"],["broadcast","blue","SAMVAAD",null,"samvaad","command-centre"],["layers","indigo",L("Programs","कार्यक्रम","कार्यक्रम"),null,"programs","health-programme-monitoring"],["bank","teal",L("Governance","प्रशासन","शासन"),null,"governance","government-dashboards-hmis"],["rupee","green",L("Financials","वित्त","वित्त"),null,"financials","insurance-govt-schemes"],["building","orange",L("Infrastructure","पायाभूत","अवसंरचना"),null,"infrastructure","government-hospitals"],["chart","emerald",L("Reports","अहवाल","रिपोर्ट"),null,"reports","government-dashboards-hmis"]])}
+  <div class="grid tiles">
+    ${tile(L("Total outlay","एकूण खर्च","कुल व्यय"),"₹4,250 Cr",L("revised project cost","सुधारित प्रकल्प किंमत","संशोधित परियोजना लागत"),"info")}
+    ${tile(L("ADB loan","ADB कर्ज","ADB ऋण"),"₹2,975 Cr","70% share","good")}
+    ${tile(L("State share","राज्य हिस्सा","राज्य हिस्सा"),"₹1,275 Cr","30% share","good")}
+    ${tile(L("Duration","कालावधी","अवधि"),"2026–31","5 "+L("years","वर्षे","वर्ष"),"info")}
+    ${tile(L("New / upgraded DHs","नवीन / श्रेणीवर्धित","नए / उन्नत DH"),"5","Kolhapur·Nanded·Nagpur·Latur·Pune","warn")}
+    ${tile(L("Implementing agency","अंमलबजावणी यंत्रणा","कार्यान्वयन एजेंसी"),"Aarogya Seva",L("Commissionerate (IA)","आयुक्तालय (IA)","आयुक्तालय (IA)"),"info")}
+  </div>
+  <div class="grid cols-side" style="margin-top:14px">
+    <div class="card"><div class="ch"><h3>${L("Seven objectives","सात उद्दिष्टे","सात उद्देश्य")}</h3></div><div class="cb">
+      ${[["1",L("Universalise & strengthen NCD prevention, screening, diagnosis & treatment","NCD प्रतिबंध, तपासणी, निदान व उपचार सेवांचे सार्वत्रिकीकरण व बळकटीकरण","NCD रोकथाम, जाँच, निदान व उपचार सेवाओं का सार्वभौमिकरण व सुदृढ़ीकरण")],["2",L("Reduce premature deaths & out-of-pocket expenditure (OOPE)","अकाली मृत्यू व नागरिकांचा out-of-pocket खर्च (OOPE) कमी करणे","असमय मृत्यु व नागरिकों का out-of-pocket व्यय (OOPE) घटाना")],["3",L("Strengthen digital health through Maharashtra HTM","Maharashtra HTM द्वारे डिजिटल आरोग्य सुविधा मजबूत करणे","Maharashtra HTM द्वारा डिजिटल स्वास्थ्य सुविधा मज़बूत करना")],["4",L("Continuum of Care across primary→secondary→tertiary","प्राथमिक→द्वितीय→तृतीय स्तर Continuum of Care","प्राथमिक→द्वितीय→तृतीय स्तर Continuum of Care")],["5",L("Strengthen secondary facilities & build new ones","द्वितीय स्तर संस्थांचे बळकटीकरण व नवीन संस्था उभारणी","द्वितीय स्तर की संस्थाओं का सुदृढ़ीकरण व नई संस्थाओं का निर्माण")],["6",L("SBCC — community participation & preventive awareness","SBCC — समुदाय सहभाग व प्रतिबंधात्मक जनजागृती","SBCC — समुदाय सहभागिता व निवारक जागरूकता")],["7",L("Capacity building & Human Resource for Health (HRH)","क्षमता बांधणी व आरोग्य मनुष्यबळ (HRH)","क्षमता निर्माण व स्वास्थ्य मानव-बल (HRH)")]].map(o=>`<div class="list-row"><div class="av">${o[0]}</div><div class="meta"><b style="font-weight:500;font-size:13px">${o[1]}</b></div></div>`).join("")}
+    </div></div>
+    <div class="card"><div class="ch"><h3>${L("Budget by component","घटकानुसार अर्थसंकल्प","घटक अनुसार बजट")}</h3><span class="right hint">₹ Cr</span></div><div class="cb">
+      ${barRows([[L("NCD & services","NCD व सेवा","NCD व सेवाएँ"),1549.9,"var(--primary)"],["HTM mission",1173,"var(--info)"],[L("Infrastructure","पायाभूत सुविधा","अवसंरचना"),1500,"var(--accent)"],[L("Manpower (recurring)","मनुष्यबळ (आवर्ती)","मानव-बल (आवर्ती)"),147,"var(--good)"],["PMU / PIU",27,"var(--warn)"]])}
+    </div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Four components","चार घटक","चार घटक")}</h3></div><div class="cb"><div class="grid cols-2">
+    ${[["4.1 · "+L("NCD & related services","NCD व संबंधित सेवा","NCD व संबंधित सेवाएँ"),L("HT/DM, cardiac, stroke, COPD, CKD, sickle cell, cancer, mental health, palliative — screening, diagnosis, treatment, referral.","HT/DM, हृदयविकार, पक्षाघात, COPD, CKD, सिकल सेल, कर्करोग, मानसिक आरोग्य, उपशामक — तपासणी, निदान, उपचार, संदर्भ.","HT/DM, हृदय रोग, स्ट्रोक, COPD, CKD, सिकल सेल, कैंसर, मानसिक स्वास्थ्य, उपशामक — जाँच, निदान, उपचार, रेफरल।")],["4.2 · Maharashtra HTM",L("ABDM-interoperable digital backbone — EHR/ABHA, HFR/HPR, telemedicine, AI/CDSS, SAMVAAD command centre.","ABDM-परस्परसंवादी डिजिटल backbone — EHR/ABHA, HFR/HPR, telemedicine, AI/CDSS, SAMVAAD नियंत्रण केंद्र.","ABDM-अंतरसंचालनीय डिजिटल backbone — EHR/ABHA, HFR/HPR, telemedicine, AI/CDSS, SAMVAAD कमांड सेंटर।")],["4.3 · "+L("Infrastructure","पायाभूत सुविधा","अवसंरचना"),L("Civil works, DPR/BOQ, 5 new/upgraded district hospitals, post creation.","Civil works, DPR/BOQ, 5 नवीन/श्रेणीवर्धित जिल्हा रुग्णालये, पदनिर्मिती.","Civil works, DPR/BOQ, 5 नए/उन्नत जिला अस्पताल, पद सृजन।")],["4.4 · "+L("SBCC & capacity building","SBCC व क्षमता बांधणी","SBCC व क्षमता निर्माण"),L("Awareness, behaviour-change communication, health workforce training.","जनजागृती, वर्तन बदल संवाद, आरोग्य मनुष्यबळ प्रशिक्षण.","जागरूकता, व्यवहार-परिवर्तन संचार, स्वास्थ्य कर्मचारी प्रशिक्षण।")]].map(c=>`<div class="card pad" style="box-shadow:none"><div style="margin-bottom:7px"><span class="tag">${c[0]}</span></div><p class="hint" style="margin:0">${c[1]}</p></div>`).join("")}
+  </div></div></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Expected outcomes","अपेक्षित फलनिष्पत्ती","अपेक्षित परिणाम")}</h3></div><div class="cb"><div class="grid cols-2">
+    ${[L("Comprehensive primary care — early NCD diagnosis & treatment, fewer premature deaths","सर्वसमावेशक प्राथमिक आरोग्य सेवा — NCD चे लवकर निदान व उपचार, अकाली मृत्यू कमी","व्यापक प्राथमिक देखभाल — NCD का शीघ्र निदान व उपचार, कम असमय मृत्यु"),L("Reduced out-of-pocket expenditure via NCD & cancer services","कर्करोग व NCD सेवांमुळे नागरिकांचा OOPE कमी","कैंसर व NCD सेवाओं से नागरिकों का OOPE कम"),L("HTM makes care citizen-centric and far-reaching","HTM मुळे आरोग्य सेवा लोकाभिमुख व सर्वसामान्यांपर्यंत पोहोच","HTM से स्वास्थ्य सेवा नागरिक-केंद्रित व दूरगामी"),L("Higher quality, efficiency, transparency & accountability","आरोग्य सेवांची गुणवत्ता, कार्यक्षमता, पारदर्शकता व उत्तरदायित्व वाढ","स्वास्थ्य सेवाओं की गुणवत्ता, दक्षता, पारदर्शिता व जवाबदेही में वृद्धि")].map(o=>`<div class="list-row"><div class="av" style="background:var(--good-soft);color:var(--good)">✓</div><div class="meta"><b style="font-weight:500;font-size:12.5px">${o}</b></div></div>`).join("")}
+  </div></div></div>`;
+
+VIEWS["governance"]=()=>`<div class="card"><div class="ch"><h3>${L("State Level Steering Committee","राज्यस्तरीय सुकाणू समिती","राज्य स्तरीय संचालन समिति")}</h3><span class="right hint">${L("Strategic guidance","धोरणात्मक मार्गदर्शन","रणनीतिक मार्गदर्शन")}</span></div><div class="tbl-wrap"><table><thead><tr><th>${L("Position","पद","पद")}</th><th>${L("Role","भूमिका","भूमिका")}</th></tr></thead><tbody>
+    ${[[L("Minister, Public Health & Family Welfare","मा. मंत्री, सार्वजनिक आरोग्य व कुटुंब कल्याण","मा. मंत्री, सार्वजनिक स्वास्थ्य व परिवार कल्याण"),L("Chairperson","अध्यक्ष","अध्यक्ष"),"crit"],[L("Minister of State, PH & FW","मा. राज्यमंत्री, सा.आ. व कु.क.","मा. राज्यमंत्री, सा.स्वा. व प.क."),L("Co-chair","सह-अध्यक्ष","सह-अध्यक्ष"),"warn"],[L("ACS / Principal Secretary (1), PH Dept","अपर मुख्य सचिव / प्रधान सचिव (1), सा.आ. विभाग","अपर मुख्य सचिव / प्रधान सचिव (1), सा.स्वा. विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("CEO, MITRA","मुख्य कार्यकारी अधिकारी, MITRA","मुख्य कार्यकारी अधिकारी, MITRA"),L("Member","सदस्य","सदस्य"),"mut"],[L("Principal Secretary / Secretary (2), PH Dept","प्रधान सचिव / सचिव (2), सा.आ. विभाग","प्रधान सचिव / सचिव (2), सा.स्वा. विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("Secretary, Finance Dept","प्रधान सचिव / सचिव, वित्त विभाग","प्रधान सचिव / सचिव, वित्त विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("Secretary, Planning Dept","प्रधान सचिव / सचिव, नियोजन विभाग","प्रधान सचिव / सचिव, नियोजन विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("Secretary, IT Dept","प्रधान सचिव / सचिव, माहिती तंत्रज्ञान विभाग","प्रधान सचिव / सचिव, सूचना प्रौद्योगिकी विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("Secretary, Medical Education","प्रधान सचिव / सचिव, वैद्यकीय शिक्षण विभाग","प्रधान सचिव / सचिव, चिकित्सा शिक्षा विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("Commissioner Health Services & MD, NHM","आयुक्त, आरोग्य सेवा तथा अभियान संचालक, NHM","आयुक्त, स्वास्थ्य सेवाएँ तथा अभियान संचालक, NHM"),L("Member","सदस्य","सदस्य"),"mut"],[L("Commissioner, Urban Health","आयुक्त, शहरी आरोग्य","आयुक्त, शहरी स्वास्थ्य"),L("Member","सदस्य","सदस्य"),"mut"],[L("Director (2), Pune","संचालक (2), पुणे","संचालक (2), पुणे"),L("Member","सदस्य","सदस्य"),"mut"],[L("Joint / Deputy Secretary, PH Dept","सहसचिव / उपसचिव, सा.आ. विभाग","सहसचिव / उपसचिव, सा.स्वा. विभाग"),L("Member","सदस्य","सदस्य"),"mut"],[L("Director (1) & Project Director, Commissionerate","संचालक (1) तथा प्रकल्प संचालक, आयुक्तालय","संचालक (1) तथा परियोजना संचालक, आयुक्तालय"),L("Member Secretary","सदस्य सचिव","सदस्य सचिव"),"info"]].map(r=>`<tr><td><b style="font-weight:500">${r[0]}</b></td><td>${pill(r[1],r[2])}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="grid cols-side" style="margin-top:14px">
+    <div class="card pad"><h3>Project Management Unit (PMU)</h3><p class="hint" style="margin:5px 0 10px">${L("Head — Director-1, Mumbai & Project Director. Coordinates with ADB and MITRA.","प्रमुख — संचालक-1, मुंबई तथा प्रकल्प संचालक. ADB व मित्रा यांच्याशी समन्वय.","प्रमुख — संचालक-1, मुंबई तथा परियोजना संचालक। ADB व मित्रा से समन्वय।")}</p>
+      ${[L("Project Implementation Plan & annual work plans","Project Implementation Plan व वार्षिक कार्य योजना","Project Implementation Plan व वार्षिक कार्य योजना"),L("Coordinate with ADB, DEA, Finance & Planning","ADB, DEA, वित्त व नियोजन विभाग समन्वय","ADB, DEA, वित्त व नियोजन विभाग से समन्वय"),L("Procurement, financial management & contract oversight","खरेदी, वित्तीय व्यवस्थापन, करार पर्यवेक्षण","खरीद, वित्तीय प्रबंधन, अनुबंध पर्यवेक्षण"),L("Coordinate the PIUs","PIUs च्या कामकाजाचे समन्वय","PIUs के कार्य का समन्वय"),L("Third-Party Evaluation, Financial Audit, KPIs","Third-Party Evaluation, Financial Audit, KPIs","Third-Party Evaluation, Financial Audit, KPIs"),L("Budget provisioning & approvals","अर्थसंकल्पीय तरतूद व मान्यता प्रस्ताव","बजट प्रावधान व अनुमोदन")].map(x=>`<div class="list-row"><div class="av" style="background:var(--info-soft);color:var(--info)">▸</div><div class="meta"><b style="font-weight:500;font-size:12.5px">${x}</b></div></div>`).join("")}
+    </div>
+    <div class="card pad"><h3>${L("“MITRA” technical node","“मित्रा” तांत्रिक सहाय्य नोड","“मित्रा” तकनीकी नोड")}</h3><p class="hint" style="margin:5px 0 10px">${L("4 technical officers posted at MITRA — technical support, appraisal & ADB coordination.","PMU/PIU मधील 4 तांत्रिक अधिकारी मित्रा येथे — तांत्रिक सहाय्य, मूल्यांकन व ADB समन्वय.","PMU/PIU के 4 तकनीकी अधिकारी मित्रा में — तकनीकी सहायता, मूल्यांकन व ADB समन्वय।")}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">${["EHR / ABHA",L("Dashboards","डॅशबोर्ड","डैशबोर्ड"),L("Telehealth","दूरआरोग्य","टेली-स्वास्थ्य"),L("NCD / Cancer","NCD / कर्करोग","NCD / कैंसर"),"AI",L("Procurement","खरेदी","खरीद"),L("Capacity","क्षमता","क्षमता")].map(s=>pill(s,"info")).join("")}</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Project Implementation Units (PIU) — 4","प्रकल्प अंमलबजावणी कक्ष (PIU) — 4","परियोजना कार्यान्वयन कक्ष (PIU) — 4")}</h3><span class="right hint">${L("IA: Health Services Commissionerate","अंमलबजावणी: आरोग्य सेवा आयुक्तालय","कार्यान्वयन: स्वास्थ्य सेवा आयुक्तालय")}</span></div><div class="tbl-wrap"><table><thead><tr><th>PIU</th><th>${L("Scope","कार्यक्षेत्र","कार्यक्षेत्र")}</th></tr></thead><tbody>
+    ${[["Infrastructure PIU","DPR / design / BOQ, civil works, tender, construction quality, commissioning, accounts"],["Procurement PIU","Procurement planning, bidding, evaluation support, contract management, compliance"],["Digital Health PIU","Digital ecosystem, EHR/ABHA integration, applications, interoperability, state dashboards, telemedicine, AI, cyber security"],["Technical PIU","Technical appraisal, NCD screening equipment innovation, AI, infrastructure technical support, ADB coordination"]].map(r=>`<tr><td><b>${r[0]}</b></td><td style="white-space:normal">${r[1]}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+
+VIEWS["infrastructure"]=()=>`<div class="grid tiles">${tile(L("New / upgraded DHs","नवीन / श्रेणीवर्धित","नए / उन्नत DH"),"5",L("districts","जिल्हे","जिले"),"info")}${tile(L("New posts","नवीन पदे","नए पद"),"2,430",L("sanctioned","मंजूर","स्वीकृत"),"good")}${tile(L("Infra budget","पायाभूत अर्थसंकल्प","अवसंरचना बजट"),"₹1,500 Cr",L("civil + strengthening","बांधकाम + सक्षमीकरण","निर्माण + सुदृढ़ीकरण"),"warn")}${tile(L("Process","प्रक्रिया","प्रक्रिया"),"DPR → Commission",L("per ADB & govt rules","ADB + शासन नियम","ADB + शासन नियमानुसार"),"info")}</div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Sanctioned hospitals & posts","मंजूर रुग्णालये व पदे","स्वीकृत अस्पताल व पद")}</h3></div><div class="tbl-wrap"><table><thead><tr><th>${L("District","जिल्हा","जिला")}</th><th>${L("Facility","संस्था","संस्था")}</th><th>${L("Posts required","आवश्यक पदे","आवश्यक पद")}</th><th>${L("Existing","अस्तित्वातील","मौजूदा")}</th><th>${L("New posts","नवीन पदे","नए पद")}</th><th>${L("Est. cost (₹)","अपेक्षित खर्च (₹)","अनुमानित लागत (₹)")}</th></tr></thead><tbody>
+    ${[["Kolhapur","500-bed District Hospital","594","0","594","31,25,30,250"],["Nanded","500-bed District Hospital","594","0","594","31,25,30,250"],["Nagpur","100→300-bed District Hospital","445","210","235","12,10,15,500"],["Latur","100→300-bed District Hospital","445","210","235","12,10,15,500"],["Pune","200-bed Specialist Referral Hospital","772","0","772","60,33,58,032"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num mono">${r[5]}</td></tr>`).join("")}
+    <tr style="background:var(--surface-2);font-weight:600"><td colspan="4">${L("Total new posts","एकूण नवीन पदे","कुल नए पद")}</td><td class="num">2,430</td><td class="num mono">—</td></tr>
+  </tbody></table></div></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>${L("Civil works pipeline","बांधकाम प्रक्रिया","निर्माण प्रक्रिया")}</h3></div><div class="cb">
+    <div class="flow">${[L("Selection","कामांची निवड","कार्य चयन"),"DPR","Design","BOQ",L("Approval","मान्यता","अनुमोदन"),L("Tender","निविदा","निविदा"),L("Construction","बांधकाम","निर्माण"),"QC","Commissioning"].map((s,i,a)=>`<span class="node">${i+1}. ${s}</span>${i<a.length-1?'<span class="arrow">→</span>':''}`).join("")}</div>
+  </div></div>`;
+
+VIEWS["financials"]=()=>`<div class="grid tiles">${tile(L("Total outlay","एकूण खर्च","कुल व्यय"),"₹4,250 Cr",L("revised cost","सुधारित किंमत","संशोधित लागत"),"info")}${tile(L("ADB loan","ADB कर्ज","ADB ऋण"),"₹2,975 Cr","70%","good")}${tile(L("State share","राज्य हिस्सा","राज्य हिस्सा"),"₹1,275 Cr","30%","good")}</div>
+  <div class="grid cols-side" style="margin-top:14px">
+   <div class="card"><div class="ch"><h3>${L("Allocation by component","घटकानुसार तरतूद","घटक अनुसार आवंटन")}</h3><span class="right hint">₹ Cr</span></div><div class="cb">
+     ${barRows([[L("NCD & services","NCD व सेवा","NCD व सेवाएँ"),1549.9,"var(--primary)"],["HTM mission",1173,"var(--info)"],[L("Infrastructure & strengthening","पायाभूत सुविधा व सक्षमीकरण","अवसंरचना व सुदृढ़ीकरण"),1500,"var(--accent)"],[L("Manpower (recurring)","मनुष्यबळ (आवर्ती)","मानव-बल (आवर्ती)"),147,"var(--good)"],["PMU / PIU",27,"var(--warn)"]])}
+   </div></div>
+   <div class="card pad"><h3>${L("Funding & accounting","निधी व लेखा","निधि व लेखा")}</h3><div class="kv" style="margin-top:10px">
+     <dt>${L("Loan ratio","कर्ज प्रमाण","ऋण अनुपात")}</dt><dd>ADB 70 : State 30</dd>
+     <dt>${L("ADB loan","ADB कर्ज","ADB ऋण")}</dt><dd>₹2,975 ${L("Cr","कोटी","करोड़")}</dd>
+     <dt>${L("State funds","राज्य निधी","राज्य निधि")}</dt><dd>₹1,275 ${L("Cr","कोटी","करोड़")}</dd>
+     <dt>${L("Budget heads","लेखाशीर्ष","लेखाशीर्ष")}</dt><dd>${L("separate heads with Planning + Finance + AG","नियोजन + वित्त + महालेखापाल सहमतीने स्वतंत्र लेखाशीर्ष","नियोजन + वित्त + महालेखाकार सहमति से पृथक लेखाशीर्ष")}</dd>
+     <dt>${L("Regular posts' pay","नियमित पदांचे वेतन","नियमित पदों का वेतन")}</dt><dd>${L("from sanctioned grant of relevant head","संबंधित लेखाशीर्षातील मंजूर अनुदानातून","संबंधित शीर्ष के स्वीकृत अनुदान से")}</dd>
+   </div></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>${L("Assurance & review","हमी व आढावा","आश्वासन व समीक्षा")}</h3><p class="hint" style="margin:5px 0 9px">${L("Per ADB guidelines","ADB मार्गदर्शक सूचनांनुसार","ADB दिशानिर्देशों अनुसार")}</p><div style="display:flex;flex-wrap:wrap;gap:7px">${["Third-Party Evaluation","Financial Audit","Social & Environmental Monitoring","Outcome Evaluation","ADB Review Missions",L("Quarterly / annual review","त्रैमासिक / वार्षिक आढावा","त्रैमासिक / वार्षिक समीक्षा")].map(s=>pill(s,"info")).join("")}</div></div>`;
+
+VIEWS["sbcc"]=()=>`<div class="grid cols-side">
+   <div class="card"><div class="ch"><h3>${L("SBCC / IEC campaigns","SBCC / IEC मोहिमा","SBCC / IEC अभियान")}</h3></div><div class="cb"><div class="grid cols-2">
+     ${[L("Promote healthy lifestyle","निरोगी जीवनशैलीचा प्रसार","स्वस्थ जीवनशैली का प्रसार"),L("Tobacco & alcohol prevention","तंबाखू व मद्य सेवन प्रतिबंध","तंबाकू व मद्य सेवन रोकथाम"),L("Regular exercise & balanced diet","नियमित व्यायाम व संतुलित आहार","नियमित व्यायाम व संतुलित आहार"),L("HT/DM & cancer screening awareness","HT/DM व कर्करोग तपासणी जनजागृती","HT/DM व कैंसर जाँच जागरूकता"),L("Mental health awareness","मानसिक आरोग्य जनजागृती","मानसिक स्वास्थ्य जागरूकता"),L("HPV vaccination (girls 12–13y)","HPV लसीकरण (12–13 वर्षे मुली)","HPV टीकाकरण (12–13 वर्ष की लड़कियाँ)"),L("Maternal & child health awareness","माता व बाल आरोग्य जागरूकता","माता व बाल स्वास्थ्य जागरूकता"),L("Increase use of public health facilities","सार्वजनिक आरोग्य सुविधा वापर वाढ","सार्वजनिक स्वास्थ्य सुविधाओं का उपयोग बढ़ाना")].map(x=>`<div class="list-row"><div class="av" style="background:var(--accent-soft);color:var(--accent)">📢</div><div class="meta"><b style="font-weight:500;font-size:12.5px">${x}</b></div></div>`).join("")}
+   </div></div></div>
+   <div><div class="card pad"><h3>${L("Capacity Building","क्षमता बांधणी","क्षमता निर्माण")}</h3><p class="hint" style="margin:5px 0 10px">${L("Strengthen health workforce (HRH) at all levels.","सर्व स्तरावरील आरोग्य मनुष्यबळ (HRH) सक्षमीकरण.","सभी स्तरों पर स्वास्थ्य मानव-बल (HRH) का सुदृढ़ीकरण।")}</p>
+     ${[L("Use of digital health systems","डिजिटल आरोग्य प्रणाली वापर","डिजिटल स्वास्थ्य प्रणालियों का उपयोग"),L("Use of Artificial Intelligence (AI)","Artificial Intelligence (AI) वापर","Artificial Intelligence (AI) का उपयोग"),L("Telemedicine","Telemedicine वापर","Telemedicine का उपयोग"),L("NCD diagnosis & treatment protocols","NCD निदान व उपचार प्रोटोकॉल","NCD निदान व उपचार प्रोटोकॉल"),L("Mental health","मानसिक आरोग्य","मानसिक स्वास्थ्य"),L("Palliative care","पॅलिएटिव्ह केअर","उपशामक देखभाल"),L("Use of biomedical equipment","जैववैद्यकीय उपकरणांचा वापर","जैव-चिकित्सा उपकरणों का उपयोग")].map(x=>`<div class="list-row"><div class="av" style="background:var(--primary-soft);color:var(--primary)">▸</div><div class="meta"><b style="font-weight:500;font-size:12.5px">${x}</b></div></div>`).join("")}
+   </div>
+   <div class="card pad" style="margin-top:14px"><h3>${L("Community participation","समुदाय सहभाग","समुदाय सहभागिता")}</h3><p class="hint" style="margin-top:6px">${L("Build community participation and trust in public health services — a people-led preventive ecosystem.","समुदाय सहभाग व शासकीय आरोग्य सेवांवरील विश्वास वाढवणे — जनभागीदारी आधारित प्रतिबंधात्मक इकोसिस्टीम.","समुदाय सहभागिता व सरकारी स्वास्थ्य सेवाओं में विश्वास बढ़ाना — जन-भागीदारी आधारित निवारक इकोसिस्टम।")}</p></div></div>
+  </div>`;
+
+/* ---------------- wiring per page ---------------- */
+const wire={
+ screening(){const g=$("#sc_go");if(!g)return;
+   $("#sc_pat").onchange=(e)=>{const p=patients().find(x=>x.id===e.target.value);if(p){$("#sc_age").value=p.age;$("#sc_sex").value=p.sex;if(p.bp){$("#sc_sys").value=p.bp.split("/")[0];$("#sc_dia").value=p.bp.split("/")[1];}if(p.sugar)$("#sc_sug").value=p.sugar;}};
+   g.onclick=()=>{
+     const sys=+$("#sc_sys").value,dia=+$("#sc_dia").value,sug=+$("#sc_sug").value,age=+$("#sc_age").value,fast=$("#sc_fast").value.includes("FBS")||$("#sc_fast").value.includes("उपाशी");
+     const flags=[];let sev=false;
+     if(sys>=160||dia>=100){flags.push([L("Severe hypertension","तीव्र उच्च रक्तदाब","गंभीर उच्च रक्तचाप"),"crit"]);sev=true}
+     else if(sys>=140||dia>=90)flags.push([L("Hypertension (raised)","उच्च रक्तदाब (वाढ)","उच्च रक्तचाप (बढ़ा)"),"warn"]);
+     if((fast&&sug>=126)||(!fast&&sug>=200)){flags.push([L("Diabetes — high","मधुमेह — उच्च","मधुमेह — उच्च"),"warn"]);if(sug>=300)sev=true}
+     if($("#sc_oral").checked)flags.push([L("Oral cancer — refer","मुख कर्करोग — संदर्भ","मुख कैंसर — रेफर"),"crit"]);
+     if($("#sc_cerv").checked)flags.push([L("Cervical — VIA+ refer","गर्भाशयमुख — VIA+ संदर्भ","गर्भाशय-ग्रीवा — VIA+ रेफर"),"crit"]);
+     if($("#sc_breast").checked)flags.push([L("Breast — refer","स्तन — संदर्भ","स्तन — रेफर"),"crit"]);
+     if($("#sc_copd").checked)flags.push([L("COPD — Spirometry/PFT","COPD — Spirometry/PFT","COPD — Spirometry/PFT"),"warn"]);
+     if($("#sc_mh").checked)flags.push([L("Mental health — counsel","मानसिक आरोग्य — समुपदेशन","मानसिक स्वास्थ्य — परामर्श"),"info"]);
+     const r=$("#sc_res");r.className="result show "+(sev?"crit":flags.length?"warn":"ok");
+     r.innerHTML=`<h4>${sev?L("🚨 Severe — auto-referral triggered","🚨 तीव्र — स्वयं-संदर्भ","🚨 गंभीर — स्वतः-रेफरल"):flags.length?L("⚠ Flags detected","⚠ चिन्हे आढळली","⚠ चिह्न मिले"):L("✓ Normal — no NCD flag","✓ सामान्य — NCD चिन्ह नाही","✓ सामान्य — कोई NCD चिह्न नहीं")}</h4>
+       <div class="hint">BP ${sys}/${dia} · ${L("sugar","शर्करा","शर्करा")} ${sug} (${fast?"FBS":"RBS"}) · ${L("age","वय","आयु")} ${age}</div>
+       <div class="flaglist">${flags.length?flags.map(f=>pill(f[0],f[1])).join(""):pill(L("Re-screen in 12 months","12 महिन्यांत पुनःतपासणी","12 माह में पुनः जाँच"),"ok")}</div>
+       ${sev?`<div style="margin-top:10px">${pill(L("Referral created → DH Kolhapur","संदर्भ तयार → DH Kolhapur","रेफरल बना → DH Kolhapur"),"crit")} ${pill(L("SAMVAAD alert sent","SAMVAAD सूचना","SAMVAAD अलर्ट भेजा"),"info")}</div>`:""}
+       <div class="hint" style="margin-top:9px">${L("✅ Recorded to EHR · pushed to NP-NCD (FHIR) · follow-up scheduled.","✅ EHR मध्ये नोंद · NP-NCD (FHIR) · पाठपुरावा निश्चित.","✅ EHR में दर्ज · NP-NCD (FHIR) · अनुवर्तन निर्धारित।")}</div>`;
+   };
+ },
+ registry(){$("#reg_add")&&($("#reg_add").onclick=addPatient);document.querySelectorAll("tr[data-pat]").forEach(tr=>tr.onclick=()=>{S.patient=tr.dataset.pat;S.page="ehr";render();snap()});},
+ ehr(){$("#ehr_back")&&($("#ehr_back").onclick=()=>{S.page="registry";render();snap()})},
+ mypatients(){document.querySelectorAll("[data-pat]").forEach(b=>b.onclick=()=>{S.patient=b.dataset.pat;if(ROLES[S.role].nav.includes("ehr")){S.page="ehr"}render();snap()})},
+ chatbot(){
+   const send=()=>{const i=$("#chatin"),t=i.value.trim();if(!t)return;const log=$("#chatlog");
+     log.appendChild(el(`<div class="msg me">${esc(t)}</div>`));i.value="";
+     setTimeout(()=>{log.appendChild(el(`<div class="msg bot">${L("The assistant uses AI + CDSS to guide you by your symptoms and refers you to a PHC when needed. 🙂","सहाय्यक AI + CDSS वापरून तुमच्या लक्षणांनुसार मार्गदर्शन करतो व गरजेनुसार PHC मध्ये संदर्भ देतो. 🙂","सहायक AI + CDSS का उपयोग कर आपके लक्षणों अनुसार मार्गदर्शन करता है व आवश्यकता होने पर PHC में रेफर करता है। 🙂")}</div>`));log.scrollTop=log.scrollHeight},350);
+     log.scrollTop=log.scrollHeight};
+   $("#chatsend")&&($("#chatsend").onclick=send);$("#chatin")&&($("#chatin").onkeydown=e=>{if(e.key==="Enter")send()});
+ },
+};
+function addPatient(){
+ const P=document.getElementById("page");
+ const form=el(`<div class="card pad" style="margin-bottom:14px"><h3>${L("New patient","नवीन रुग्ण","नया रोगी")}</h3>
+   <div class="row3"><div class="field"><label>${L("Name","नाव","नाम")}</label><input id="np_name" placeholder="${L("Full name","पूर्ण नाव","पूरा नाम")}"/></div>
+   <div class="field"><label>${L("Age","वय","आयु")}</label><input id="np_age" type="number" value="45"/></div>
+   <div class="field"><label>${L("Sex","लिंग","लिंग")}</label><select id="np_sex"><option>F</option><option>M</option></select></div></div>
+   <div class="row3"><div class="field"><label>${L("Village","गाव","गाँव")}</label><input id="np_vill"/></div>
+   <div class="field"><label>${L("Phone","फोन","फ़ोन")}</label><input id="np_ph" placeholder="98XXXXXXXX"/></div>
+   <div class="field"><label>ABHA</label><input id="np_abha" placeholder="${L("auto","स्वयं","स्वतः")}"/></div></div>
+   <button class="btn" id="np_save">${L("Save & create ABHA","जतन करा व ABHA तयार","सहेजें व ABHA बनाएँ")}</button> <button class="btn ghost" id="np_cancel">${L("Cancel","रद्द","रद्द करें")}</button></div>`);
+ P.insertBefore(form,P.querySelector(".card"));
+ $("#np_cancel").onclick=()=>render();
+ $("#np_save").onclick=()=>{
+   const name=$("#np_name").value.trim()||L("New Patient","नवीन रुग्ण","नया रोगी");
+   const abha=$("#np_abha").value.trim()||(Math.floor(10+Math.random()*80)+"-"+Math.floor(1000+Math.random()*9000)+"-"+Math.floor(1000+Math.random()*9000)+"-"+Math.floor(1000+Math.random()*9000));
+   const pts=patients();
+   pts.unshift({id:"P"+Date.now(),abha,name,age:+$("#np_age").value,sex:$("#np_sex").value,vill:$("#np_vill").value||"—",phone:$("#np_ph").value,cond:[L("New — screen","नवीन — तपासणी","नया — जाँच")],bp:"",sugar:"",status:"Screening",adh:0,fac:ROLES[S.role].fac});
+   savePatients(pts);render();
+ };
+}
+
+/* ---------- theme + lang ---------- */
+function toggleTheme(){const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;document.documentElement.setAttribute("data-theme",dark?"light":"dark");LS.set("prg_theme",dark?"light":"dark")}
+(function(){const t=LS.get("prg_theme");if(t)document.documentElement.setAttribute("data-theme",t)})();
+function setLang(l){lang=l;LS.set("prg_lang",l);document.documentElement.lang=l;
+ if(scr==="app"){applyUserChrome();buildNav();render()}else if(scr==="login"){buildLogin()}else{buildLanding()}snap()}
+
+/* ---------- boot ---------- */
+function snap(){window.claude?.hot?.snapshot?.(()=>({role:S.role,page:S.page,patient:S.patient,theme:document.documentElement.getAttribute("data-theme"),lang,scr}))}
+function start(data){
+ if(data&&data.theme)document.documentElement.setAttribute("data-theme",data.theme);
+ if(data&&data.lang)lang=data.lang;document.documentElement.lang=lang;
+ $("#themeBtn").onclick=toggleTheme;$("#themeBtn2").onclick=toggleTheme;$("#themeBtn0").onclick=toggleTheme;$("#logout").onclick=logout;
+ $("#goLogin").onclick=()=>showLogin();$("#goRegister").onclick=()=>showLogin();
+ document.querySelectorAll("#langseg0 button, #langseg1 button, #langseg2 button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+ $("#ham").onclick=()=>{const s=$("#sidebar");s.classList.toggle("open");$("#backdrop").style.display=s.classList.contains("open")?"block":"none"};
+ $("#backdrop").onclick=closeNav;
+ if(data&&data.role&&ROLES[data.role]){S.role=data.role;S.page=data.page&&PG[data.page]?data.page:ROLES[data.role].nav[0];S.patient=data.patient||null;scr="app";
+   $("#landing").style.display="none";$("#login").style.display="none";$("#app").style.display="grid";applyUserChrome();buildNav();render();}
+ else if(data&&data.scr==="login"){showLogin();}
+ else{showLanding();}
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
+</script>
+</body>
+</html>
