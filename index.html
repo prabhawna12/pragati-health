@@ -324,10 +324,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
 .hero-trust span{display:inline-flex;align-items:center;gap:6px}
 .hero-trust b{color:var(--ink)}
 .hero-art{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--primary) 13%,var(--surface)),color-mix(in srgb,#7c3aed 11%,var(--surface)));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
-.hero-art .hg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px 8px;text-align:center;box-shadow:var(--shadow)}
-.hero-chip img{width:44px;height:44px;object-fit:contain}
-.hero-chip b{display:block;font-size:10.5px;margin-top:6px;color:var(--ink);font-weight:600;line-height:1.2}
+.hero-art .hg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}
+.hero-chip img{width:36px;height:36px;object-fit:contain}
+.hero-chip b{display:block;font-size:8.8px;margin-top:5px;color:var(--ink);font-weight:600;line-height:1.18}
+@media(max-width:900px){.hero-art .hg{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){.hero-art .hg{grid-template-columns:repeat(3,1fr)}}
 .lstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px 0 10px}
 .lstats>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center;box-shadow:var(--shadow)}
 .lstats b{display:block;font-size:25px;font-family:var(--disp);font-weight:700;color:var(--primary);letter-spacing:-.01em}
@@ -641,7 +643,7 @@ function buildLanding(){
  $("#lnav_sub").textContent=L("Maharashtra Health Platform","महाराष्ट्र आरोग्य मंच","महाराष्ट्र स्वास्थ्य मंच");
  $("#lnav_links").innerHTML=[["home",L("Home","मुख्यपृष्ठ","मुख्य पृष्ठ")],["svc",L("Services","सेवा","सेवाएँ")],["about",L("About","परिचय","परिचय")],["contact",L("Contact","संपर्क","संपर्क")]].map(x=>`<a data-go="${x[0]}" class="${lview===x[0]?'on':''}">${x[1]}</a>`).join("");
  $("#goLogin").textContent=L("Login","लॉगिन","लॉगिन");$("#goRegister").textContent=L("Register","नोंदणी","पंजीकरण");
- const heroRoles=[["citizen-phr-app","Citizen","नागरिक","नागरिक"],["digital-nurse","ASHA","आशा","आशा"],["anm-workers","ANM","ए.एन.एम.","ए.एन.एम."],["health-check-up-at-doorstep","CHO","CHO","CHO"],["doctors-specialists","Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"],["specialty-centres","Specialist","तज्ज्ञ","विशेषज्ञ"],["pathology-labs","Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन"],["pharmacies","Pharmacist","औषध निर्माता","फार्मासिस्ट"],["command-centre","SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट"]];
+ const heroRoles=[["citizen-phr-app","Citizen","नागरिक","नागरिक"],["health-check-up-at-doorstep","ASHA","आशा","आशा"],["anm-workers","ANM","ए.एन.एम.","ए.एन.एम."],["digital-nurse","CHO","CHO","CHO"],["doctors-specialists","Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"],["specialty-centres","Specialist","तज्ज्ञ","विशेषज्ञ"],["pathology-labs","Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन"],["pharmacies","Pharmacist","औषध निर्माता","फार्मासिस्ट"],["mental-health-services","Counsellor","समुपदेशक","परामर्शदाता"],["command-centre","SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट"],["government-hospitals","Facility Admin","संस्था प्रशासक","संस्था प्रशासक"],["gis-health-mapping","District Admin","जिल्हा प्रशासक","जिला प्रशासक"],["remote-monitoring-devices","Command Admin","नियंत्रण प्रशासक","कमांड प्रशासक"],["government-dashboards-hmis","State Admin","राज्य प्रशासक","राज्य प्रशासक"],["security-compliance-blockchain","Super Admin","सुपर प्रशासक","सुपर प्रशासक"],["health-programme-monitoring","Governance","प्रशासन दर्शक","गवर्नेंस दर्शक"]];
  const FOOT=`<footer class="lfoot"><div class="lwrap">
    <div class="lfoot-cols">
      <div class="lfoot-col lfoot-brand"><div class="fb-logo">प्र</div><b>PRAGATI</b><p>${L("ABDM-interoperable public health platform — NCD care and the Maharashtra Health Technology Mission.","ABDM-परस्परसंवादी सार्वजनिक आरोग्य मंच — NCD सेवा व महाराष्ट्र आरोग्य तंत्रज्ञान अभियान.","ABDM-अंतरसंचालनीय सार्वजनिक स्वास्थ्य मंच — NCD देखभाल व महाराष्ट्र स्वास्थ्य तकनीक मिशन।")}</p></div>
