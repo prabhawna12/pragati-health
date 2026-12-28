@@ -641,7 +641,7 @@ function buildLanding(){
  $("#lnav_sub").textContent=L("Maharashtra Health Platform","महाराष्ट्र आरोग्य मंच","महाराष्ट्र स्वास्थ्य मंच");
  $("#lnav_links").innerHTML=[["home",L("Home","मुख्यपृष्ठ","मुख्य पृष्ठ")],["svc",L("Services","सेवा","सेवाएँ")],["about",L("About","परिचय","परिचय")],["contact",L("Contact","संपर्क","संपर्क")]].map(x=>`<a data-go="${x[0]}" class="${lview===x[0]?'on':''}">${x[1]}</a>`).join("");
  $("#goLogin").textContent=L("Login","लॉगिन","लॉगिन");$("#goRegister").textContent=L("Register","नोंदणी","पंजीकरण");
- const heroIcons=["abha-ehs-identity","doctors-specialists","ambulance-108","e-consulation-telemedicine","non-communicable-diseases-np-ncd","pharmacies","command-centre","pathology-labs","citizen-phr-app"];
+ const heroRoles=[["citizen-phr-app","Citizen","नागरिक","नागरिक"],["digital-nurse","ASHA","आशा","आशा"],["anm-workers","ANM","ए.एन.एम.","ए.एन.एम."],["health-check-up-at-doorstep","CHO","CHO","CHO"],["doctors-specialists","Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"],["specialty-centres","Specialist","तज्ज्ञ","विशेषज्ञ"],["pathology-labs","Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन"],["pharmacies","Pharmacist","औषध निर्माता","फार्मासिस्ट"],["command-centre","SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट"]];
  const FOOT=`<footer class="lfoot"><div class="lwrap">
    <div class="lfoot-cols">
      <div class="lfoot-col lfoot-brand"><div class="fb-logo">प्र</div><b>PRAGATI</b><p>${L("ABDM-interoperable public health platform — NCD care and the Maharashtra Health Technology Mission.","ABDM-परस्परसंवादी सार्वजनिक आरोग्य मंच — NCD सेवा व महाराष्ट्र आरोग्य तंत्रज्ञान अभियान.","ABDM-अंतरसंचालनीय सार्वजनिक स्वास्थ्य मंच — NCD देखभाल व महाराष्ट्र स्वास्थ्य तकनीक मिशन।")}</p></div>
@@ -661,7 +661,7 @@ function buildLanding(){
       <div class="hero-cta"><button class="btn lg go-login">${L("Register free","मोफत नोंदणी","मुफ़्त पंजीकरण")} →</button><button class="btn ghost lg go-login">${L("Explore services","सेवा पहा","सेवाएँ देखें")}</button></div>
       <div class="hero-trust"><span>🛡 <b>ABHA</b> ${L("secure ID","सुरक्षित ID","सुरक्षित ID")}</span><span>🔗 <b>ABDM</b> ${L("interoperable","परस्परसंवादी","अंतरसंचालनीय")}</span><span>🔒 <b>DPDP</b> ${L("compliant","अनुपालन","अनुपालन")}</span></div>
     </div>
-    <div class="hero-art"><div class="hg">${heroIcons.map(s=>`<div class="hero-chip"><img src="icons/${s}.png" alt="" loading="lazy"><b>${lname(s)}</b></div>`).join("")}</div></div>
+    <div class="hero-art"><div class="hg">${heroRoles.map(r=>`<div class="hero-chip"><img src="icons/${r[0]}.png" alt="" loading="lazy"><b>${L(r[1],r[2],r[3])}</b></div>`).join("")}</div></div>
   </section></div>
   <div class="lwrap"><div class="lstats">${[["36",L("districts","जिल्हे","जिले")],["3.2M","ABHA"],["24×7","SAMVAAD"],["₹4,250 Cr",L("outlay","खर्च","परिव्यय")]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="lwrap"><section class="sec" style="padding-top:6px"><div class="sec-head"><span class="eyebrow2">● ${L("Connected ecosystem","जोडलेली परिसंस्था","जुड़ा हुआ परिवेश")}</span><h2>${L("One platform,","एकच मंच,","एक ही मंच,")} <span class="grad">${L("many services.","अनेक सेवा.","अनेक सेवाएँ।")}</span></h2></div>
