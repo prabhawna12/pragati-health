@@ -75,15 +75,19 @@ a{color:var(--primary)}
 .vitals span{font-size:10.5px;color:var(--muted)}
 .partners{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--faint);letter-spacing:.02em}
 .role-groups{display:grid;gap:18px}
-.role-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
-.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.role-btn{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 13px;display:flex;gap:11px;align-items:flex-start;transition:border-color .15s,transform .05s,background .15s}
-.role-btn:hover{border-color:var(--primary);background:var(--surface-2);transform:translateY(-1px)}
+.role-group h3{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:11px;font-weight:700;display:flex;align-items:center;gap:11px}
+.role-group h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:11px}
+.role-btn{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;gap:12px;align-items:center;transition:border-color .15s,transform .08s,box-shadow .15s,background .15s;position:relative}
+.role-btn:hover{border-color:color-mix(in srgb,var(--h,var(--primary)) 55%,var(--line));background:var(--surface-2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,60,.1)}
 .role-btn:active{transform:translateY(0)}
-.role-btn .ri{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:15px}
+.role-btn:after{content:"→";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--h,var(--primary));opacity:0;transition:opacity .15s,right .15s;font-weight:700}
+.role-btn:hover:after{opacity:1;right:12px}
+.role-btn .ri{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:15px}
+.role-btn .rtx{min-width:0;flex:1;padding-right:16px}
 .role-btn b{display:block;font-size:13px;font-weight:600;line-height:1.25}
-.role-btn small{color:var(--muted);font-size:11px}
-.role-btn .tier{margin-top:4px;font-size:10.5px;color:var(--faint)}
+.role-btn small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.role-btn .tier{margin-top:4px;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
 .langseg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px}
 .langseg button{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);border:0;background:none}
 .langseg button.on{background:var(--primary);color:#fff}
@@ -110,9 +114,19 @@ a{color:var(--primary)}
 .otp-role b{font-size:13.5px}
 .link-back{color:var(--primary);font-weight:600;font-size:13px;margin-bottom:16px;display:inline-flex;gap:6px;background:none;border:0;padding:0;cursor:pointer}
 .otp-boxes{display:flex;gap:9px;margin:4px 0 16px}
-.otp-boxes input{width:46px;height:56px;text-align:center;font-size:22px;font-weight:700;font-family:var(--disp);padding:0}
+.otp-boxes input{width:48px;height:58px;text-align:center;font-size:23px;font-weight:700;font-family:var(--disp);padding:0;border-radius:12px;transition:border-color .12s,box-shadow .12s}
+.otp-boxes input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);outline:none}
 .sent-note{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .sent-note .ic{width:24px;height:24px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-size:12px;flex:none}
+.secure-strip{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.secure-strip span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.otp-steps{display:flex;align-items:center;gap:9px;margin:2px 0 20px;max-width:430px}
+.otp-steps .st{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--faint)}
+.otp-steps .st.on{color:var(--primary)}
+.otp-steps .st .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-size:11px}
+.otp-steps .st.on .n{background:var(--primary);color:#fff;border-color:var(--primary)}
+.otp-steps .sep{flex:1;height:2px;background:var(--line);border-radius:2px;min-width:16px}
+.otp-foot{font-size:11.5px;color:var(--faint);margin-top:15px;display:flex;align-items:center;gap:7px;max-width:430px;line-height:1.4}
 .btn.block{width:100%;justify-content:center;padding:12px}
 @media(max-width:900px){.login-split{grid-template-columns:1fr}.login-brand{display:none}}
 
@@ -767,10 +781,10 @@ function buildLogin(){
  renderLoginRight();
 }
 function roleGroupsHTML(){const groups={};Object.entries(ROLES).forEach(([k,r])=>{(groups[r.g]=groups[r.g]||[]).push([k,r])});
- return GROUPS.map((g,gi)=>`<div class="role-group"><h3>${L(g.en,g.mr,g.hi)}</h3><div class="role-grid">${(groups[gi]||[]).map(([k,r])=>`<button class="role-btn" data-role="${k}" style="--h:${HUE[GHUE[gi]]||HUE.slate}"><div class="ri">${r.ini}</div><div><b>${esc(L(r.le,r.lm,r.lh))}</b><small>${esc(r.fac)}</small><div class="tier">${L(r.tier.en,r.tier.mr,r.tier.hi)}</div></div></button>`).join("")}</div></div>`).join("");}
+ return GROUPS.map((g,gi)=>`<div class="role-group"><h3>${L(g.en,g.mr,g.hi)}</h3><div class="role-grid">${(groups[gi]||[]).map(([k,r])=>`<button class="role-btn" data-role="${k}" style="--h:${HUE[GHUE[gi]]||HUE.slate}"><div class="ri">${r.ini}</div><div class="rtx"><b>${esc(L(r.le,r.lm,r.lh))}</b><small>${esc(r.fac)}</small><div class="tier">${L(r.tier.en,r.tier.mr,r.tier.hi)}</div></div></button>`).join("")}</div></div>`).join("");}
 function renderLoginRight(){const R=$("#loginRight");
  if(LV.step==="roles"){
-   R.innerHTML=`<h2 class="panel-title">${L("Sign in","साइन इन","साइन इन")}</h2><p class="panel-sub">${L("Select your role to continue. Secure ABHA / HPR sign-in with a one-time password.","पुढे जाण्यासाठी तुमची भूमिका निवडा. ABHA / HPR व OTP द्वारे सुरक्षित प्रवेश.","जारी रखने के लिए अपनी भूमिका चुनें। ABHA / HPR व OTP द्वारा सुरक्षित प्रवेश।")}</p>`+roleGroupsHTML();
+   R.innerHTML=`<h2 class="panel-title">${L("Sign in","साइन इन","साइन इन")}</h2><p class="panel-sub">${L("Select your role to continue.","पुढे जाण्यासाठी तुमची भूमिका निवडा.","जारी रखने के लिए अपनी भूमिका चुनें।")}</p><div class="secure-strip"><span>🔒 ${L("ABDM secure","ABDM सुरक्षित","ABDM सुरक्षित")}</span><span>📱 ${L("OTP sign-in","OTP प्रवेश","OTP साइन-इन")}</span><span>🛡 ${L("DPDP compliant","DPDP अनुपालन","DPDP अनुपालन")}</span></div>`+roleGroupsHTML();
    R.querySelectorAll(".role-btn").forEach(b=>b.onclick=()=>{LV.step="otp";LV.role=b.dataset.role;LV.otp=false;renderLoginRight();R.scrollTop=0});
  } else {
    const r=ROLES[LV.role];const isCit=r.g===0;
@@ -778,13 +792,15 @@ function renderLoginRight(){const R=$("#loginRight");
    const idv=isCit?r.fac.replace("ABHA ",""):"HPR-MH-"+String(44000+((LV.role.length*37)%5000));
    R.innerHTML=`<button class="link-back" id="otp_back">← ${L("All roles","सर्व भूमिका","सभी भूमिकाएँ")}</button>
      <div class="otp-role" style="--h:${HUE[GHUE[r.g]]||HUE.slate}"><div class="ri">${r.ini}</div><div><b>${esc(L(r.le,r.lm,r.lh))}</b><div class="hint">${esc(r.fac)}</div></div></div>
+     <div class="otp-steps"><span class="st on"><span class="n">1</span>${L("Identity","ओळख","पहचान")}</span><span class="sep"></span><span class="st ${LV.otp?'on':''}"><span class="n">2</span>${L("OTP","OTP","OTP")}</span></div>
      ${!LV.otp?`<h2 class="panel-title">${L("Verify your identity","तुमची ओळख पडताळा","अपनी पहचान सत्यापित करें")}</h2><p class="panel-sub">${L("A one-time password will be sent to your registered mobile (ABDM).","नोंदणीकृत मोबाइलवर OTP पाठवली जाईल (ABDM).","पंजीकृत मोबाइल पर OTP भेजा जाएगा (ABDM)।")}</p>
-       <div class="otp-wrap"><div class="field"><label>${idl}</label><input id="otp_id" value="${idv}"/></div><button class="btn block" id="otp_get">${L("Get OTP","OTP मिळवा","OTP पाएँ")}</button></div>`
+       <div class="otp-wrap"><div class="field"><label>${idl}</label><input id="otp_id" value="${idv}"/></div><button class="btn block" id="otp_get">${L("Get OTP","OTP मिळवा","OTP पाएँ")} →</button><div class="otp-foot">🔒 ${L("Secured with an ABDM one-time password.","ABDM OTP द्वारे सुरक्षित.","ABDM OTP द्वारा सुरक्षित।")}</div></div>`
       :`<h2 class="panel-title">${L("Enter OTP","OTP प्रविष्ट करा","OTP दर्ज करें")}</h2>
        <div class="sent-note"><span class="ic">✓</span>${L("OTP sent to registered mobile ••••2201","नोंदणीकृत मोबाइल ••••2201 वर OTP पाठवली","पंजीकृत मोबाइल ••••2201 पर OTP भेजा गया")}</div>
        <div class="otp-wrap"><div class="otp-boxes">${[0,1,2,3,4,5].map(i=>`<input maxlength="1" inputmode="numeric" id="ob${i}" value="${[2,4,9,1,0,3][i]}"/>`).join("")}</div>
        <button class="btn block" id="otp_verify">${L("Verify & Sign in","पडताळा व साइन इन","सत्यापित करें व साइन इन")}</button>
-       <div class="sent-note" style="margin-top:12px">${L("Resend OTP in 0:28","0:28 मध्ये पुन्हा पाठवा","0:28 में फिर भेजें")}</div></div>`}`;
+       <div class="sent-note" style="margin-top:12px">${L("Resend OTP in 0:28","0:28 मध्ये पुन्हा पाठवा","0:28 में फिर भेजें")}</div>
+       <div class="otp-foot">🔒 ${L("Never share your OTP. ABDM / DPDP compliant.","तुमचा OTP कोणाशी शेअर करू नका. ABDM / DPDP अनुपालन.","अपना OTP किसी से साझा न करें। ABDM / DPDP अनुपालन।")}</div></div>`}`;
    $("#otp_back").onclick=()=>{LV.step="roles";renderLoginRight()};
    const g=$("#otp_get");if(g)g.onclick=()=>{LV.otp=true;renderLoginRight();const f=$("#ob0");f&&f.focus()};
    const v=$("#otp_verify");if(v){v.onclick=()=>login(LV.role);
