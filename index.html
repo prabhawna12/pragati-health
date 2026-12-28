@@ -325,7 +325,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
 .hero-trust b{color:var(--ink)}
 .hero-art{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--primary) 13%,var(--surface)),color-mix(in srgb,#7c3aed 11%,var(--surface)));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow)}
 .hero-art .hg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 7px;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;min-height:56px}
+.hero-chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 7px;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;min-height:56px;cursor:pointer;font-family:inherit;width:100%;transition:transform .12s,box-shadow .12s,border-color .12s}
+.hero-chip:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,40,60,.14);border-color:color-mix(in srgb,var(--primary) 38%,var(--line))}
 .hero-chip b{display:block;font-size:11.5px;color:var(--ink);font-weight:700;line-height:1.22}
 @media(max-width:900px){.hero-art .hg{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:480px){.hero-art .hg{grid-template-columns:repeat(3,1fr)}}
@@ -643,7 +644,7 @@ function buildLanding(){
  $("#lnav_sub").textContent=L("Maharashtra Health Platform","महाराष्ट्र आरोग्य मंच","महाराष्ट्र स्वास्थ्य मंच");
  $("#lnav_links").innerHTML=[["home",L("Home","मुख्यपृष्ठ","मुख्य पृष्ठ")],["svc",L("Services","सेवा","सेवाएँ")],["about",L("About","परिचय","परिचय")],["contact",L("Contact","संपर्क","संपर्क")]].map(x=>`<a data-go="${x[0]}" class="${lview===x[0]?'on':''}">${x[1]}</a>`).join("");
  $("#goLogin").textContent=L("Login","लॉगिन","लॉगिन");$("#goRegister").textContent=L("Register","नोंदणी","पंजीकरण");
- const heroRoles=[["citizen-phr-app","Citizen","नागरिक","नागरिक"],["health-check-up-at-doorstep","ASHA","आशा","आशा"],["anm-workers","ANM","ए.एन.एम.","ए.एन.एम."],["digital-nurse","CHO","CHO","CHO"],["doctors-specialists","Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी"],["specialty-centres","Specialist","तज्ज्ञ","विशेषज्ञ"],["pathology-labs","Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन"],["pharmacies","Pharmacist","औषध निर्माता","फार्मासिस्ट"],["mental-health-services","Counsellor","समुपदेशक","परामर्शदाता"],["command-centre","SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट"],["government-hospitals","Facility Admin","संस्था प्रशासक","संस्था प्रशासक"],["gis-health-mapping","District Admin","जिल्हा प्रशासक","जिला प्रशासक"],["remote-monitoring-devices","Command Admin","नियंत्रण प्रशासक","कमांड प्रशासक"],["government-dashboards-hmis","State Admin","राज्य प्रशासक","राज्य प्रशासक"],["security-compliance-blockchain","Super Admin","सुपर प्रशासक","सुपर प्रशासक"],["health-programme-monitoring","Governance","प्रशासन दर्शक","गवर्नेंस दर्शक"]];
+ const heroRoles=[["citizen-phr-app","Citizen","नागरिक","नागरिक","citizen"],["health-check-up-at-doorstep","ASHA","आशा","आशा","asha"],["anm-workers","ANM","ए.एन.एम.","ए.एन.एम.","anm"],["digital-nurse","CHO","CHO","CHO","cho"],["doctors-specialists","Medical Officer","वैद्यकीय अधिकारी","चिकित्सा अधिकारी","mo"],["specialty-centres","Specialist","तज्ज्ञ","विशेषज्ञ","specialist"],["pathology-labs","Lab Technician","प्रयोगशाळा तंत्रज्ञ","प्रयोगशाला तकनीशियन","lab"],["pharmacies","Pharmacist","औषध निर्माता","फार्मासिस्ट","pharma"],["mental-health-services","Counsellor","समुपदेशक","परामर्शदाता","counsellor"],["command-centre","SAMVAAD Agent","संवाद प्रतिनिधी","संवाद एजेंट","samvaad"],["government-hospitals","Facility Admin","संस्था प्रशासक","संस्था प्रशासक","facilityadmin"],["gis-health-mapping","District Admin","जिल्हा प्रशासक","जिला प्रशासक","districtadmin"],["remote-monitoring-devices","Command Admin","नियंत्रण प्रशासक","कमांड प्रशासक","cmdadmin"],["government-dashboards-hmis","State Admin","राज्य प्रशासक","राज्य प्रशासक","stateadmin"],["security-compliance-blockchain","Super Admin","सुपर प्रशासक","सुपर प्रशासक","superadmin"],["health-programme-monitoring","Governance","प्रशासन दर्शक","गवर्नेंस दर्शक","governance"]];
  const FOOT=`<footer class="lfoot"><div class="lwrap">
    <div class="lfoot-cols">
      <div class="lfoot-col lfoot-brand"><div class="fb-logo">प्र</div><b>PRAGATI</b><p>${L("ABDM-interoperable public health platform — NCD care and the Maharashtra Health Technology Mission.","ABDM-परस्परसंवादी सार्वजनिक आरोग्य मंच — NCD सेवा व महाराष्ट्र आरोग्य तंत्रज्ञान अभियान.","ABDM-अंतरसंचालनीय सार्वजनिक स्वास्थ्य मंच — NCD देखभाल व महाराष्ट्र स्वास्थ्य तकनीक मिशन।")}</p></div>
@@ -663,7 +664,7 @@ function buildLanding(){
       <div class="hero-cta"><button class="btn lg go-login">${L("Register free","मोफत नोंदणी","मुफ़्त पंजीकरण")} →</button><button class="btn ghost lg go-login">${L("Explore services","सेवा पहा","सेवाएँ देखें")}</button></div>
       <div class="hero-trust"><span>🛡 <b>ABHA</b> ${L("secure ID","सुरक्षित ID","सुरक्षित ID")}</span><span>🔗 <b>ABDM</b> ${L("interoperable","परस्परसंवादी","अंतरसंचालनीय")}</span><span>🔒 <b>DPDP</b> ${L("compliant","अनुपालन","अनुपालन")}</span><span>⛓ <b>${L("Blockchain","ब्लॉकचेन","ब्लॉकचेन")}</b> ${L("secured","सुरक्षित","सुरक्षित")}</span></div>
     </div>
-    <div class="hero-art"><div class="hg">${heroRoles.map(r=>`<div class="hero-chip"><b>${L(r[1],r[2],r[3])}</b></div>`).join("")}</div></div>
+    <div class="hero-art"><div class="hg">${heroRoles.map(r=>`<button type="button" class="hero-chip role-go" data-role="${r[4]}"><b>${L(r[1],r[2],r[3])}</b></button>`).join("")}</div></div>
   </section></div>
   <div class="lwrap"><div class="lstats">${[["36",L("districts","जिल्हे","जिले")],["3.2M","ABHA"],["24×7","SAMVAAD"],["₹4,250 Cr",L("outlay","खर्च","परिव्यय")]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="lwrap" id="lsvc"><section class="sec" style="padding-top:6px"><div class="sec-head"><span class="eyebrow2">● ${L("Connected ecosystem","जोडलेली परिसंस्था","जुड़ा हुआ परिवेश")}</span><h2>${L("One platform,","एकच मंच,","एक ही मंच,")} <span class="grad">${L("many services.","अनेक सेवा.","अनेक सेवाएँ।")}</span></h2></div>
@@ -728,7 +729,8 @@ function buildLanding(){
     </div>
   </section></div>`;
  $("#landingBody").innerHTML=(lview==="about"?ABOUT:lview==="contact"?CONTACT:HOME)+FOOT;
- $("#landing").querySelectorAll(".go-login").forEach(b=>b.onclick=(e)=>{if(e&&e.preventDefault)e.preventDefault();showLogin()});
+ $("#landing").querySelectorAll(".go-login").forEach(b=>b.onclick=(e)=>{if(e&&e.preventDefault)e.preventDefault();LV={step:"roles",role:null,otp:false};showLogin()});
+ $("#landing").querySelectorAll(".role-go").forEach(b=>b.onclick=(e)=>{if(e&&e.preventDefault)e.preventDefault();LV={step:"otp",role:b.dataset.role,otp:false};showLogin()});
  $("#landing").querySelectorAll("[data-go]").forEach(a=>a.onclick=(e)=>{e.preventDefault();landTo(a.dataset.go)});
  const cf=document.getElementById("cform");
  if(cf)cf.onsubmit=(e)=>{e.preventDefault();const n=(document.getElementById("cf_name").value||"").trim();document.getElementById("cf_note").innerHTML=`<div class="cnote">✓ ${L("Thank you","धन्यवाद","धन्यवाद")}${n?", "+esc(n):""} — ${L("your message has been received.","तुमचा संदेश प्राप्त झाला.","आपका संदेश प्राप्त हुआ।")}</div>`;cf.reset();};
@@ -1187,7 +1189,7 @@ function start(data){
  if(data&&data.theme)document.documentElement.setAttribute("data-theme",data.theme);
  if(data&&data.lang)lang=data.lang;document.documentElement.lang=lang;
  $("#themeBtn").onclick=toggleTheme;$("#themeBtn2").onclick=toggleTheme;$("#themeBtn0").onclick=toggleTheme;$("#logout").onclick=logout;
- $("#goLogin").onclick=()=>showLogin();$("#goRegister").onclick=()=>showLogin();
+ $("#goLogin").onclick=()=>{LV={step:"roles",role:null,otp:false};showLogin()};$("#goRegister").onclick=()=>{LV={step:"roles",role:null,otp:false};showLogin()};
  document.querySelectorAll("#langseg0 button, #langseg1 button, #langseg2 button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
  $("#ham").onclick=()=>{const s=$("#sidebar");s.classList.toggle("open");$("#backdrop").style.display=s.classList.contains("open")?"block":"none"};
  $("#backdrop").onclick=closeNav;
