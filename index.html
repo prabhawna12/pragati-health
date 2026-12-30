@@ -393,10 +393,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
 .lnav-links a{cursor:pointer}
 .lnav-links a.on{color:var(--primary);font-weight:600}
 .eco-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto}
-.eco-chip{width:98px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px 7px;text-align:center;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;align-items:center}
+.eco-chip{width:98px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px 7px;text-align:center;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;color:inherit}
 .eco-chip:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,40,60,.12)}
 .eco-chip img{width:42px;height:42px;object-fit:contain}
 .eco-chip b{display:block;font-size:11.4px;margin-top:7px;color:var(--ink);font-weight:600;line-height:1.2}
+.modal-ov{position:fixed;inset:0;background:rgba(15,30,45,.52);backdrop-filter:blur(3px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .18s}
+.modal-ov.show{opacity:1}
+.eco-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;max-width:420px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.32);padding:28px 24px 24px;text-align:center;transform:translateY(12px) scale(.98);transition:transform .18s}
+.modal-ov.show .eco-card{transform:none}
+.eco-card .eco-ic{width:74px;height:74px;margin:2px auto 15px;border-radius:19px;background:var(--primary-soft);display:grid;place-items:center}
+.eco-card .eco-ic img{width:46px;height:46px;object-fit:contain}
+.eco-card h3{font-size:20.4px;margin:0 0 5px;color:var(--ink)}
+.eco-card .eco-tag{font-size:12px;color:var(--primary);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:13px}
+.eco-card p{color:var(--faint);font-size:15.6px;line-height:1.5;margin:0 0 20px}
+.eco-card .eco-x{position:absolute;top:13px;right:14px;width:31px;height:31px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);color:var(--faint);cursor:pointer;font-size:14px;line-height:1;display:grid;place-items:center;font-family:inherit}
+.eco-card .eco-x:hover{background:var(--surface-3)}
 .about-lead{max-width:780px;margin:0 auto 22px;color:var(--muted);text-align:center;line-height:1.65;font-size:18px}
 .obj-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
 .obj-item{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
@@ -657,6 +668,30 @@ function condPill(c){const col=/Hyper|CKD|Type-1|COPD|Diabetes/.test(c)?"warn":/
 let scr="landing";
 let lview="home";
 const ECO=[["abha-ehs-identity","ABHA Health ID","ABHA आरोग्य ओळख","ABHA स्वास्थ्य ID"],["citizen-phr-app","My Health Record","माझे आरोग्य अभिलेख","मेरा स्वास्थ्य रिकॉर्ड"],["doctors-specialists","Doctors & Specialists","डॉक्टर व तज्ज्ञ","डॉक्टर व विशेषज्ञ"],["e-consulation-telemedicine","Teleconsultation","दूरसल्ला","टेली-परामर्श"],["non-communicable-diseases-np-ncd","NCD Care","NCD काळजी","NCD देखभाल"],["phc-chc","Health Centres (PHC/CHC)","आरोग्य केंद्रे (PHC/CHC)","स्वास्थ्य केंद्र (PHC/CHC)"],["government-hospitals","Govt Hospitals","शासकीय रुग्णालये","सरकारी अस्पताल"],["pathology-labs","Pathology Labs","पॅथॉलॉजी लॅब","पैथोलॉजी लैब"],["radiology-imaging","Radiology & Imaging","रेडिओलॉजी व इमेजिंग","रेडियोलॉजी व इमेजिंग"],["pharmacies","Pharmacies","औषधालये","फार्मेसी"],["medicine-delivery-at-doorstep","Medicine Delivery","औषध घरपोच","दवा होम-डिलीवरी"],["ambulance-108","Ambulance 108","रुग्णवाहिका 108","एम्बुलेंस 108"],["blood-banks","Blood Banks","रक्तपेढी","ब्लड बैंक"],["mental-health-services","Mental Health","मानसिक आरोग्य","मानसिक स्वास्थ्य"],["home-palliative-elderly-care","Home & Elderly Care","घरगुती व वृद्ध काळजी","घरेलू व वृद्ध देखभाल"],["national-dialysis-programme","Dialysis Programme","डायलिसिस कार्यक्रम","डायलिसिस कार्यक्रम"],["immunization-records","Immunization","लसीकरण","टीकाकरण"],["command-centre","SAMVAAD Centre","संवाद केंद्र","संवाद केंद्र"],["hie-interoperability-engine","Health Exchange (HIE)","आरोग्य देवाणघेवाण (HIE)","स्वास्थ्य विनिमय (HIE)"],["insurance-govt-schemes","Insurance & Schemes","विमा व योजना","बीमा व योजनाएँ"],["matrujyoti-mother-child-tracking","Mother & Child","माता व बाल","माता व शिशु"],["health-check-up-at-doorstep","Doorstep Check-up","घरपोच तपासणी","घर-पहुँच जाँच"]];
+const ECODESC={
+ "abha-ehs-identity":{en:"Your unique ABHA number links every health record across facilities.",mr:"तुमचा ABHA क्रमांक सर्व संस्थांमधील आरोग्य अभिलेख जोडतो.",hi:"आपका ABHA नंबर सभी संस्थाओं के स्वास्थ्य रिकॉर्ड जोड़ता है।"},
+ "citizen-phr-app":{en:"View prescriptions, lab reports and visit history in one app.",mr:"प्रिस्क्रिप्शन, लॅब अहवाल व भेटींचा इतिहास एकाच अॅपमध्ये.",hi:"प्रिस्क्रिप्शन, लैब रिपोर्ट व भेंट इतिहास एक ही ऐप में।"},
+ "doctors-specialists":{en:"Consult medical officers and district-hospital specialists, in person or online.",mr:"वैद्यकीय अधिकारी व जिल्हा रुग्णालय तज्ज्ञांचा सल्ला — प्रत्यक्ष वा ऑनलाइन.",hi:"चिकित्सा अधिकारी व जिला अस्पताल विशेषज्ञों से परामर्श — प्रत्यक्ष या ऑनलाइन।"},
+ "e-consulation-telemedicine":{en:"Hub-and-spoke video consults from your nearest PHC. Average wait 6 minutes.",mr:"जवळच्या PHC मधून हब-अँड-स्पोक व्हिडिओ सल्ला. सरासरी प्रतीक्षा 6 मिनिटे.",hi:"नज़दीकी PHC से हब-एंड-स्पोक वीडियो परामर्श। औसत प्रतीक्षा 6 मिनट।"},
+ "non-communicable-diseases-np-ncd":{en:"Screening and treatment for hypertension, diabetes, cancer and more.",mr:"उच्च रक्तदाब, मधुमेह, कर्करोग व अधिकची तपासणी व उपचार.",hi:"उच्च रक्तचाप, मधुमेह, कैंसर व अन्य की जाँच व उपचार।"},
+ "phc-chc":{en:"Primary and community health centres across all 36 districts.",mr:"सर्व 36 जिल्ह्यांतील प्राथमिक व सामुदायिक आरोग्य केंद्रे.",hi:"सभी 36 जिलों में प्राथमिक व सामुदायिक स्वास्थ्य केंद्र।"},
+ "government-hospitals":{en:"District and sub-district hospitals with secondary & tertiary care.",mr:"द्वितीय व तृतीय सेवेसह जिल्हा व उपजिल्हा रुग्णालये.",hi:"द्वितीय व तृतीय सेवा सहित जिला व उप-जिला अस्पताल।"},
+ "pathology-labs":{en:"Book lab tests; results flow straight into your EHR via FHIR.",mr:"लॅब चाचण्या नोंदवा; निकाल FHIR द्वारे थेट EHR मध्ये.",hi:"लैब परीक्षण बुक करें; परिणाम FHIR द्वारा सीधे EHR में।"},
+ "radiology-imaging":{en:"X-ray, ultrasound and tele-radiology reporting with AI support.",mr:"X-ray, सोनोग्राफी व AI सहाय्यासह टेली-रेडिओलॉजी अहवाल.",hi:"X-ray, सोनोग्राफी व AI सहायता सहित टेली-रेडियोलॉजी रिपोर्ट।"},
+ "pharmacies":{en:"Digital prescriptions dispensed with real-time NCD drug stock.",mr:"रिअल-टाइम NCD औषध साठ्यासह डिजिटल प्रिस्क्रिप्शन वितरण.",hi:"रीयल-टाइम NCD दवा स्टॉक सहित डिजिटल प्रिस्क्रिप्शन वितरण।"},
+ "medicine-delivery-at-doorstep":{en:"Essential NCD medicines delivered to your doorstep.",mr:"आवश्यक NCD औषधे थेट घरपोच.",hi:"आवश्यक NCD दवाएँ सीधे आपके घर।"},
+ "ambulance-108":{en:"GPS-tracked 108 ambulances with Golden-Hour emergency dispatch.",mr:"गोल्डन-अवर आपत्कालीन प्रेषणासह GPS-ट्रॅक 108 रुग्णवाहिका.",hi:"गोल्डन-ऑवर आपातकालीन प्रेषण सहित GPS-ट्रैक 108 एम्बुलेंस।"},
+ "blood-banks":{en:"Live blood availability across linked government blood banks.",mr:"जोडलेल्या शासकीय रक्तपेढ्यांमधील थेट रक्त उपलब्धता.",hi:"जुड़े सरकारी ब्लड बैंकों में लाइव रक्त उपलब्धता।"},
+ "mental-health-services":{en:"Tele-MANAS (14416) counselling and PHQ-9 screening support.",mr:"टेली-मानस (14416) समुपदेशन व PHQ-9 तपासणी सहाय्य.",hi:"टेली-मानस (14416) परामर्श व PHQ-9 जाँच सहायता।"},
+ "home-palliative-elderly-care":{en:"Home-based palliative and elderly care by ASHA/ANM teams.",mr:"आशा/ANM संघांकडून गृहआधारित उपशामक व वृद्ध काळजी.",hi:"आशा/ANM टीमों द्वारा गृह-आधारित उपशामक व वृद्ध देखभाल।"},
+ "national-dialysis-programme":{en:"Free dialysis sessions under the National Dialysis Programme.",mr:"राष्ट्रीय डायलिसिस कार्यक्रमांतर्गत मोफत डायलिसिस सत्रे.",hi:"राष्ट्रीय डायलिसिस कार्यक्रम के तहत निःशुल्क डायलिसिस सत्र।"},
+ "immunization-records":{en:"Digital vaccination records including HPV for girls aged 12–13.",mr:"12–13 वर्षे मुलींच्या HPV सह डिजिटल लसीकरण अभिलेख.",hi:"12–13 वर्ष की लड़कियों के HPV सहित डिजिटल टीकाकरण रिकॉर्ड।"},
+ "command-centre":{en:"24×7 state command centre — 104/102/108 helplines and monitoring.",mr:"24×7 राज्य नियंत्रण केंद्र — 104/102/108 हेल्पलाइन व निरीक्षण.",hi:"24×7 राज्य कमांड सेंटर — 104/102/108 हेल्पलाइन व निगरानी।"},
+ "hie-interoperability-engine":{en:"ABDM-compliant FHIR engine exchanging records across systems.",mr:"प्रणालींमध्ये अभिलेख देवाणघेवाण करणारे ABDM-सुसंगत FHIR इंजिन.",hi:"प्रणालियों में रिकॉर्ड विनिमय करने वाला ABDM-संगत FHIR इंजन।"},
+ "insurance-govt-schemes":{en:"MJPJAY / PM-JAY cashless cover and government health schemes.",mr:"MJPJAY / PM-JAY कॅशलेस कवच व शासकीय आरोग्य योजना.",hi:"MJPJAY / PM-JAY कैशलेस कवर व सरकारी स्वास्थ्य योजनाएँ।"},
+ "matrujyoti-mother-child-tracking":{en:"Maternal and child health tracking under the RCH programme.",mr:"RCH कार्यक्रमांतर्गत माता व बाल आरोग्य मागोवा.",hi:"RCH कार्यक्रम के तहत माता व शिशु स्वास्थ्य ट्रैकिंग।"},
+ "health-check-up-at-doorstep":{en:"Community screening and ABHA creation right at your doorstep.",mr:"घरपोच समुदाय तपासणी व ABHA निर्मिती.",hi:"घर-पहुँच समुदाय जाँच व ABHA निर्माण।"}
+};
 const LSVC=[
  ["abha-ehs-identity","ABHA Health ID","ABHA आरोग्य ओळख","ABHA स्वास्थ्य ID"],["citizen-phr-app","My Health Record","माझे आरोग्य अभिलेख","मेरा स्वास्थ्य रिकॉर्ड"],
  ["doctors-specialists","Doctors & Specialists","डॉक्टर व तज्ज्ञ","डॉक्टर व विशेषज्ञ"],["e-consulation-telemedicine","Teleconsultation","दूरसल्ला","टेली-परामर्श"],
@@ -699,7 +734,7 @@ function buildLanding(){
   </section></div>
   <div class="lwrap"><div class="lstats">${[["36",L("districts","जिल्हे","जिले")],["3.2M","ABHA"],["24×7","SAMVAAD"],["₹4,250 Cr",L("outlay","खर्च","परिव्यय")]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
   <div class="lwrap" id="lsvc"><section class="sec" style="padding-top:6px"><div class="sec-head"><span class="eyebrow2">● ${L("Connected ecosystem","जोडलेली परिसंस्था","जुड़ा हुआ परिवेश")}</span><h2>${L("One platform,","एकच मंच,","एक ही मंच,")} <span class="grad">${L("many services.","अनेक सेवा.","अनेक सेवाएँ।")}</span></h2></div>
-    <div class="eco-grid">${ECO.map(e=>`<div class="eco-chip"><img src="icons/${e[0]}.png" alt="" loading="lazy"><b>${L(e[1],e[2],e[3])}</b></div>`).join("")}</div></section></div>
+    <div class="eco-grid">${ECO.map(e=>`<button type="button" class="eco-chip" data-eco="${e[0]}"><img src="icons/${e[0]}.png" alt="" loading="lazy"><b>${L(e[1],e[2],e[3])}</b></button>`).join("")}</div></section></div>
   <div class="lwrap" id="lfeat"><section class="sec"><div class="sec-head"><span class="eyebrow2">● ${L("Why PRAGATI","का PRAGATI","PRAGATI क्यों")}</span><h2>${L("Built on trust & standards","विश्वास व मानकांवर आधारित","विश्वास व मानकों पर आधारित")}</h2></div>
     <div class="lfeat">${[["citizen-phr-app",L("One record, everywhere","एकच अभिलेख, सर्वत्र","एक रिकॉर्ड, हर जगह"),L("Your ABHA-linked health record follows you across every facility — primary to tertiary.","तुमचा ABHA अभिलेख प्रत्येक संस्थेत तुमच्यासोबत — प्राथमिक ते तृतीय.","आपका ABHA-लिंक्ड स्वास्थ्य रिकॉर्ड हर संस्था में आपके साथ — प्राथमिक से तृतीय तक।")],["hie-interoperability-engine",L("Fully interoperable","पूर्ण परस्परसंवादी","पूर्ण अंतरसंचालनीय"),L("ABDM-compliant (FHIR R4 / HL7). Works with NP-NCD, e-Sushrut, Nikshay and more.","ABDM-सुसंगत (FHIR R4 / HL7). NP-NCD, e-Sushrut, Nikshay शी जोडलेले.","ABDM-अनुपालित (FHIR R4 / HL7). NP-NCD, e-Sushrut, Nikshay से जुड़ा।")],["security-compliance-blockchain",L("Blockchain-secured & private","ब्लॉकचेन-सुरक्षित व खाजगी","ब्लॉकचेन-सुरक्षित व निजी"),L("DPDP Act compliant — consent-based, encrypted and blockchain-backed auditable health data.","DPDP कायदा अनुपालन — संमती-आधारित, encrypted व ब्लॉकचेन-आधारित auditable डेटा.","DPDP अधिनियम अनुपालन — सहमति-आधारित, encrypted व ब्लॉकचेन-आधारित auditable डेटा।")],["command-centre",L("24×7 SAMVAAD","24×7 संवाद","24×7 संवाद"),L("Real-time command centre — 104/102/108 helplines, ambulances and grievances.","रिअल-टाइम कमांड सेंटर — 104/102/108, रुग्णवाहिका व तक्रारी.","रियल-टाइम कमांड सेंटर — 104/102/108, एम्बुलेंस व शिकायतें।")]].map(f=>`<div class="card"><img src="icons/${f[0]}.png" alt="" loading="lazy"><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("")}</div></section></div>
   <div class="lwrap lcta-wrap" id="lcta"><div class="lcta"><h2>${L("Ready to get started?","सुरू करायला तयार?","शुरू करने के लिए तैयार?")}</h2><p>${L("Sign in with your role, or register with ABHA, to access the platform.","तुमच्या भूमिकेने साइन इन करा किंवा ABHA ने नोंदणी करा.","अपनी भूमिका से साइन इन करें या ABHA से पंजीकरण करें।")}</p><button class="btn lg go-login">${L("Login / Register","लॉगिन / नोंदणी","लॉगिन / पंजीकरण")} →</button></div></div>`;
@@ -762,12 +797,29 @@ function buildLanding(){
  $("#landingBody").innerHTML=(lview==="about"?ABOUT:lview==="contact"?CONTACT:HOME)+FOOT;
  $("#landing").querySelectorAll(".go-login").forEach(b=>b.onclick=(e)=>{if(e&&e.preventDefault)e.preventDefault();LV={step:"roles",role:null,otp:false};showLogin()});
  $("#landing").querySelectorAll(".role-go").forEach(b=>b.onclick=(e)=>{if(e&&e.preventDefault)e.preventDefault();LV={step:"otp",role:b.dataset.role,otp:false};showLogin()});
+ $("#landing").querySelectorAll(".eco-chip").forEach(b=>b.onclick=()=>openEco(b.dataset.eco));
  $("#landing").querySelectorAll("[data-go]").forEach(a=>a.onclick=(e)=>{e.preventDefault();landTo(a.dataset.go)});
  const cf=document.getElementById("cform");
  if(cf)cf.onsubmit=(e)=>{e.preventDefault();const n=(document.getElementById("cf_name").value||"").trim();document.getElementById("cf_note").innerHTML=`<div class="cnote">✓ ${L("Thank you","धन्यवाद","धन्यवाद")}${n?", "+esc(n):""} — ${L("your message has been received.","तुमचा संदेश प्राप्त झाला.","आपका संदेश प्राप्त हुआ।")}</div>`;cf.reset();};
 }
 function landTo(v){if(v==="svc"||v==="feat"){lview="home";buildLanding();const t=document.getElementById(v==="feat"?"lfeat":"lsvc");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return;}lview=v;buildLanding();try{$("#landing").scrollTop=0}catch(e){}try{window.scrollTo(0,0)}catch(e){}}
 function showLanding(){scr="landing";lview="home";$("#protoRibbon").style.display="block";setProtoRibbon();$("#landing").style.display="block";$("#login").style.display="none";$("#app").style.display="none";buildLanding();try{$("#landing").scrollTop=0}catch(e){}snap()}
+function openEco(slug){
+ const e=ECO.find(x=>x[0]===slug);if(!e)return;const d=ECODESC[slug]||{};
+ const ov=el(`<div class="modal-ov" id="ecoModal"><div class="eco-card"><button class="eco-x" aria-label="${L("Close","बंद","बंद")}">✕</button>
+   <div class="eco-ic"><img src="icons/${e[0]}.png" alt=""></div>
+   <h3>${esc(L(e[1],e[2],e[3]))}</h3>
+   <div class="eco-tag">● ${L("Connected service","जोडलेली सेवा","जुड़ी हुई सेवा")}</div>
+   <p>${esc(L(d.en||"",d.mr||d.en||"",d.hi||d.en||""))}</p>
+   <button class="btn block" id="ecoSignin">${L("Sign in to access","प्रवेशासाठी साइन इन","एक्सेस के लिए साइन इन")} →</button></div></div>`);
+ document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add("show"));
+ const onKey=(ev)=>{if(ev.key==="Escape")close();};
+ const close=()=>{ov.classList.remove("show");document.removeEventListener("keydown",onKey);setTimeout(()=>ov.remove(),200);};
+ ov.addEventListener("click",(ev)=>{if(ev.target===ov)close();});
+ ov.querySelector(".eco-x").onclick=close;
+ ov.querySelector("#ecoSignin").onclick=()=>{close();LV={step:"roles",role:null,otp:false};showLogin();};
+ document.addEventListener("keydown",onKey);
+}
 function showLogin(){scr="login";$("#protoRibbon").style.display="block";setProtoRibbon();$("#landing").style.display="none";$("#login").style.display="flex";$("#app").style.display="none";buildLogin();snap()}
 
 /* ---------- login ---------- */
